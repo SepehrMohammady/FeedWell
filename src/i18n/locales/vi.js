@@ -694,15 +694,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "Mỗi lần một lời nhắc",
   "whatsNew.oneReminderBody": "Nhắc nhở đọc bài có thể đến hai lần. Giờ chỉ đến một lần.",
-  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Tìm trong cài đặt...",
   "settings.searchNoResults": "Không có cài đặt nào khớp",
   "settings.searchClear": "Xóa tìm kiếm",
   "settings.theme": "Chủ đề",
-  // 1.21.4: Settings search
+  // 1.22.0: Settings search
   "whatsNew.settingsSearchTitle": "Tìm kiếm trong Cài đặt",
   "whatsNew.settingsSearchBody": "Phía trên Cài đặt giờ có ô tìm kiếm. Nhập một từ rồi nhấn vào kết quả để đến thẳng cài đặt đó.",
-  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "Biểu tượng mới",
   "whatsNew.newIconBody": "FeedWell có biểu tượng mới: logo màu xám nhạt trên nền tối. Nếu bạn dùng biểu tượng theo chủ đề, biểu tượng vẫn trông như trước.",
 };

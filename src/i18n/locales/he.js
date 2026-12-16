@@ -713,15 +713,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "תזכורת אחת בכל פעם",
   "whatsNew.oneReminderBody": "תזכורת הקריאה הייתה עלולה להגיע פעמיים. עכשיו היא מגיעה פעם אחת.",
-  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "חיפוש בהגדרות...",
   "settings.searchNoResults": "אין הגדרות מתאימות",
   "settings.searchClear": "ניקוי החיפוש",
   "settings.theme": "ערכת נושא",
-  // 1.21.4: Settings search
+  // 1.22.0: Settings search
   "whatsNew.settingsSearchTitle": "חיפוש בהגדרות",
   "whatsNew.settingsSearchBody": "בראש ההגדרות יש עכשיו שדה חיפוש. אפשר להקליד מילה ולהקיש על תוצאה כדי לעבור ישר להגדרה הזאת.",
-  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "סמל חדש",
   "whatsNew.newIconBody": "ל-FeedWell יש סמל חדש: הלוגו באפור בהיר על רקע כהה. עם סמלים בצבעי ערכת הנושא, הוא נראה כמו קודם.",
 };

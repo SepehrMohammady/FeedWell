@@ -4,7 +4,7 @@
 // locale (titles may reuse existing keys, such as the Settings row names).
 export const WHATS_NEW_RELEASES = [
   {
-    version: '1.21.4',
+    version: '1.22.0',
     items: [
       { icon: 'search', title: 'whatsNew.settingsSearchTitle', body: 'whatsNew.settingsSearchBody' },
       { icon: 'color-palette', title: 'whatsNew.newIconTitle', body: 'whatsNew.newIconBody' },

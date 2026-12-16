@@ -658,15 +658,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "Tek bir hatırlatma",
   "whatsNew.oneReminderBody": "Okuma hatırlatıcısı iki kez gelebiliyordu. Artık bir kez geliyor.",
-  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Ayarlarda ara...",
   "settings.searchNoResults": "Eşleşen ayar yok",
   "settings.searchClear": "Aramayı temizle",
   "settings.theme": "Tema",
-  // 1.21.4: Settings search
+  // 1.22.0: Settings search
   "whatsNew.settingsSearchTitle": "Ayarlarda arama",
   "whatsNew.settingsSearchBody": "Ayarlar'ın en üstünde artık bir arama alanı var. Bir kelime yaz, ardından bir sonuca dokunarak doğrudan o ayara git.",
-  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "Yeni simge",
   "whatsNew.newIconBody": "FeedWell'in yeni bir simgesi var: koyu arka plan üzerinde açık gri logo. Temalı simgeler kullanıyorsan eskisi gibi görünür.",
 };

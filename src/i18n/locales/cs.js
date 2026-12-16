@@ -712,15 +712,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "Jedno připomenutí",
   "whatsNew.oneReminderBody": "Připomenutí čtení mohlo přijít dvakrát. Teď přijde jednou.",
-  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Hledat v nastavení...",
   "settings.searchNoResults": "Žádné odpovídající nastavení",
   "settings.searchClear": "Vymazat hledání",
   "settings.theme": "Motiv",
-  // 1.21.4: Settings search
+  // 1.22.0: Settings search
   "whatsNew.settingsSearchTitle": "Hledání v nastavení",
   "whatsNew.settingsSearchBody": "Nahoře v Nastavení je teď pole pro hledání. Napište slovo a klepnutím na výsledek přejdete rovnou k danému nastavení.",
-  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "Nová ikona",
   "whatsNew.newIconBody": "FeedWell má novou ikonu: logo ve světle šedé barvě na tmavém pozadí. Pokud používáte ikony s motivem, vypadá stejně jako dřív.",
 };

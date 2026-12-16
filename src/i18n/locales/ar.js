@@ -733,15 +733,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "تذكير واحد فقط",
   "whatsNew.oneReminderBody": "كان تذكير القراءة يصل أحيانًا مرتين. صار يصل مرة واحدة.",
-  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "البحث في الإعدادات...",
   "settings.searchNoResults": "لا توجد إعدادات مطابقة",
   "settings.searchClear": "مسح البحث",
   "settings.theme": "السمة",
-  // 1.21.4: Settings search
+  // 1.22.0: Settings search
   "whatsNew.settingsSearchTitle": "البحث في الإعدادات",
   "whatsNew.settingsSearchBody": "صار في أعلى الإعدادات حقل للبحث. اكتب كلمة واضغط على نتيجة لتنتقل مباشرة إلى ذلك الإعداد.",
-  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "أيقونة جديدة",
   "whatsNew.newIconBody": "صارت لـ FeedWell أيقونة جديدة: الشعار باللون الرمادي الفاتح على خلفية داكنة. وإذا كنت تستخدم الأيقونات بألوان الهاتف، فستبدو كما كانت.",
 };

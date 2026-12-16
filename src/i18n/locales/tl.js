@@ -703,15 +703,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "Isang paalala lang",
   "whatsNew.oneReminderBody": "Maaaring dumating nang dalawang beses ang Paalala sa Pagbabasa. Isang beses na lang ito darating ngayon.",
-  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Maghanap sa mga setting...",
   "settings.searchNoResults": "Walang tugmang setting",
   "settings.searchClear": "I-clear ang paghahanap",
   "settings.theme": "Theme",
-  // 1.21.4: Settings search
+  // 1.22.0: Settings search
   "whatsNew.settingsSearchTitle": "Paghahanap sa Mga Setting",
   "whatsNew.settingsSearchBody": "May search field na sa itaas ng Mga Setting. Mag-type ng salita at i-tap ang isang resulta para direktang pumunta sa setting na iyon.",
-  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "Bagong icon",
   "whatsNew.newIconBody": "May bagong icon ang FeedWell: ang logo na kulay light gray sa madilim na background. Kung gumagamit ka ng themed icons, mukha itong gaya ng dati.",
 };

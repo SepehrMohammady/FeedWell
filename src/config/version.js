@@ -5,7 +5,7 @@
 
 export const APP_VERSION = {
   // Main version number (semantic versioning: major.minor.patch)
-  version: '1.21.4',
+  version: '1.22.0',
 
   // Build/version code for app stores (increment for each release)
   buildNumber: 151,

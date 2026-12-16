@@ -649,15 +649,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "เตือนครั้งเดียว",
   "whatsNew.oneReminderBody": "การเตือนให้อ่านเคยมาซ้ำสองครั้ง ตอนนี้มาเพียงครั้งเดียว",
-  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "ค้นหาการตั้งค่า...",
   "settings.searchNoResults": "ไม่มีการตั้งค่าที่ตรงกัน",
   "settings.searchClear": "ล้างการค้นหา",
   "settings.theme": "ธีม",
-  // 1.21.4: Settings search
+  // 1.22.0: Settings search
   "whatsNew.settingsSearchTitle": "ค้นหาในการตั้งค่า",
   "whatsNew.settingsSearchBody": "ตอนนี้ด้านบนของการตั้งค่ามีช่องค้นหาแล้ว พิมพ์คำแล้วแตะผลลัพธ์เพื่อไปยังการตั้งค่านั้นได้ทันที",
-  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "ไอคอนใหม่",
   "whatsNew.newIconBody": "FeedWell มีไอคอนใหม่ เป็นโลโก้สีเทาอ่อนบนพื้นหลังสีเข้ม หากใช้ไอคอนตามธีม ไอคอนจะดูเหมือนเดิม",
 };

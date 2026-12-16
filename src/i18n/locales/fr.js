@@ -703,15 +703,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "Un seul rappel",
   "whatsNew.oneReminderBody": "Le rappel de lecture pouvait arriver deux fois. Il n'arrive plus qu'une fois.",
-  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Rechercher un réglage...",
   "settings.searchNoResults": "Aucun réglage ne correspond",
   "settings.searchClear": "Effacer la recherche",
   "settings.theme": "Thème",
-  // 1.21.4: Settings search
+  // 1.22.0: Settings search
   "whatsNew.settingsSearchTitle": "Recherche dans les Réglages",
   "whatsNew.settingsSearchBody": "Les Réglages ont maintenant un champ de recherche en haut. Saisissez un mot et touchez un résultat pour aller directement à ce réglage.",
-  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "Une nouvelle icône",
   "whatsNew.newIconBody": "FeedWell a une nouvelle icône : le logo en gris clair sur un fond sombre. Si vous utilisez les icônes à thème, elle reste comme avant.",
 };

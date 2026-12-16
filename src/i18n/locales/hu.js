@@ -703,15 +703,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "Egyszerre egy emlékeztető",
   "whatsNew.oneReminderBody": "Az olvasási emlékeztető néha kétszer jött meg. Most már csak egyszer jön.",
-  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Keresés a beállításokban...",
   "settings.searchNoResults": "Nincs egyező beállítás",
   "settings.searchClear": "Keresés törlése",
   "settings.theme": "Téma",
-  // 1.21.4: Settings search
+  // 1.22.0: Settings search
   "whatsNew.settingsSearchTitle": "Keresés a Beállításokban",
   "whatsNew.settingsSearchBody": "A Beállítások tetején most keresőmező van. Írj be egy szót, és koppints egy találatra, hogy egyenesen ahhoz a beállításhoz juss.",
-  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "Új ikon",
   "whatsNew.newIconBody": "A FeedWell új ikont kapott: világosszürke logó sötét háttéren. Ha témás ikonokat használsz, ugyanúgy néz ki, mint eddig.",
 };

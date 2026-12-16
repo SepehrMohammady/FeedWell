@@ -703,15 +703,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "Μία υπενθύμιση τη φορά",
   "whatsNew.oneReminderBody": "Η υπενθύμιση ανάγνωσης μπορούσε να έρθει δύο φορές. Τώρα έρχεται μία.",
-  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Αναζήτηση ρυθμίσεων...",
   "settings.searchNoResults": "Καμία ρύθμιση δεν ταιριάζει",
   "settings.searchClear": "Απαλοιφή αναζήτησης",
   "settings.theme": "Θέμα",
-  // 1.21.4: Settings search
+  // 1.22.0: Settings search
   "whatsNew.settingsSearchTitle": "Αναζήτηση στις Ρυθμίσεις",
   "whatsNew.settingsSearchBody": "Στο πάνω μέρος των Ρυθμίσεων υπάρχει τώρα πεδίο αναζήτησης. Πληκτρολογήστε μια λέξη και πατήστε ένα αποτέλεσμα για να μεταβείτε κατευθείαν σε αυτή τη ρύθμιση.",
-  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "Νέο εικονίδιο",
   "whatsNew.newIconBody": "Το FeedWell έχει νέο εικονίδιο: το λογότυπο σε ανοιχτό γκρι πάνω σε σκούρο φόντο. Αν χρησιμοποιείτε θεματικά εικονίδια, φαίνεται όπως πριν.",
 };

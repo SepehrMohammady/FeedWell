@@ -714,15 +714,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "Одно напоминание за раз",
   "whatsNew.oneReminderBody": "Напоминание о чтении могло прийти дважды. Теперь оно приходит один раз.",
-  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Поиск настроек...",
   "settings.searchNoResults": "Нет подходящих настроек",
   "settings.searchClear": "Очистить поиск",
   "settings.theme": "Тема",
-  // 1.21.4: Settings search
+  // 1.22.0: Settings search
   "whatsNew.settingsSearchTitle": "Поиск в настройках",
   "whatsNew.settingsSearchBody": "Вверху настроек теперь есть поле поиска. Введите слово и нажмите на результат, чтобы сразу перейти к этой настройке.",
-  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "Новый значок",
   "whatsNew.newIconBody": "У FeedWell новый значок: светло-серый логотип на тёмном фоне. Если вы используете тематические значки, он выглядит как раньше.",
 };

@@ -2,7 +2,7 @@
   "expo": {
     "name": "FeedWell",
     "slug": "feedwell",
-    "version": "1.21.4",
+    "version": "1.22.0",
     "sdkVersion": "54.0.0",
     "orientation": "default",
     "icon": "./assets/icon-dark-wash.png",

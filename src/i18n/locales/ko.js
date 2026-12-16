@@ -694,15 +694,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "알림은 한 번만",
   "whatsNew.oneReminderBody": "독서 알림이 두 번 올 때가 있었습니다. 이제는 한 번만 옵니다.",
-  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "설정 검색...",
   "settings.searchNoResults": "맞는 설정이 없습니다",
   "settings.searchClear": "검색어 지우기",
   "settings.theme": "테마",
-  // 1.21.4: Settings search
+  // 1.22.0: Settings search
   "whatsNew.settingsSearchTitle": "설정 검색",
   "whatsNew.settingsSearchBody": "이제 설정 맨 위에 검색창이 있습니다. 단어를 입력하고 결과를 누르면 그 설정으로 바로 이동합니다.",
-  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "새 아이콘",
   "whatsNew.newIconBody": "FeedWell 아이콘이 바뀌었습니다. 어두운 배경에 밝은 회색 로고입니다. 테마 아이콘을 사용 중이라면 예전과 똑같이 보입니다.",
 };

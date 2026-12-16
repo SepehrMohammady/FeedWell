@@ -703,15 +703,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "Én påmindelse ad gangen",
   "whatsNew.oneReminderBody": "Læsepåmindelsen kunne komme to gange. Nu kommer den én gang.",
-  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Søg i indstillinger...",
   "settings.searchNoResults": "Ingen indstillinger passer",
   "settings.searchClear": "Ryd søgning",
   "settings.theme": "Tema",
-  // 1.21.4: Settings search
+  // 1.22.0: Settings search
   "whatsNew.settingsSearchTitle": "Søg i Indstillinger",
   "whatsNew.settingsSearchBody": "Øverst i Indstillinger er der nu et søgefelt. Skriv et ord, og tryk på et resultat for at gå direkte til den indstilling.",
-  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "Et nyt ikon",
   "whatsNew.newIconBody": "FeedWell har fået et nyt ikon: logoet i lysegråt på en mørk baggrund. Bruger du ikoner med tema, ser det ud som før.",
 };

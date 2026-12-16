@@ -694,15 +694,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "リマインダーは1回だけ",
   "whatsNew.oneReminderBody": "読書リマインダーが2回届くことがありました。今は1回だけ届きます。",
-  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "設定を検索...",
   "settings.searchNoResults": "一致する設定はありません",
   "settings.searchClear": "検索をクリア",
   "settings.theme": "テーマ",
-  // 1.21.4: Settings search
+  // 1.22.0: Settings search
   "whatsNew.settingsSearchTitle": "設定の検索",
   "whatsNew.settingsSearchBody": "設定の上部に検索欄ができました。言葉を入力して結果をタップすると、その設定に直接移動します。",
-  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "新しいアイコン",
   "whatsNew.newIconBody": "FeedWell のアイコンが新しくなりました。暗い背景に薄いグレーのロゴです。テーマアイコンを使っている場合は、これまでどおりに表示されます。",
 };

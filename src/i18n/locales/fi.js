@@ -703,15 +703,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "Yksi muistutus kerrallaan",
   "whatsNew.oneReminderBody": "Lukumuistutus saattoi tulla kahdesti. Nyt se tulee kerran.",
-  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Hae asetuksista...",
   "settings.searchNoResults": "Ei osuvia asetuksia",
   "settings.searchClear": "Tyhjennä haku",
   "settings.theme": "Teema",
-  // 1.21.4: Settings search
+  // 1.22.0: Settings search
   "whatsNew.settingsSearchTitle": "Haku asetuksissa",
   "whatsNew.settingsSearchBody": "Asetusten yläreunassa on nyt hakukenttä. Kirjoita sana ja napauta tulosta, niin pääset suoraan siihen asetukseen.",
-  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "Uusi kuvake",
   "whatsNew.newIconBody": "FeedWellillä on uusi kuvake: logo vaaleanharmaana tummalla taustalla. Jos käytät teemakuvakkeita, se näyttää samalta kuin ennen.",
 };

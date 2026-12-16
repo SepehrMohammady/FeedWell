@@ -649,15 +649,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "提醒只来一次",
   "whatsNew.oneReminderBody": "阅读提醒有时会收到两次。现在只会收到一次。",
-  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "搜索设置...",
   "settings.searchNoResults": "没有符合的设置",
   "settings.searchClear": "清除搜索",
   "settings.theme": "主题",
-  // 1.21.4: Settings search
+  // 1.22.0: Settings search
   "whatsNew.settingsSearchTitle": "在设置中搜索",
   "whatsNew.settingsSearchBody": "设置顶部现在有搜索框。输入一个词，点按结果即可直接前往该设置。",
-  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "新图标",
   "whatsNew.newIconBody": "FeedWell 换了新图标：深色背景上的浅灰色标志。如果你使用主题图标，它看起来和以前一样。",
 };

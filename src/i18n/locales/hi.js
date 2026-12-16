@@ -678,15 +678,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "एक बार में एक अनुस्मारक",
   "whatsNew.oneReminderBody": "पढ़ने का अनुस्मारक कभी-कभी दो बार आता था। अब यह एक ही बार आता है।",
-  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "सेटिंग्स खोजें...",
   "settings.searchNoResults": "कोई सेटिंग मेल नहीं खाती",
   "settings.searchClear": "खोज साफ़ करें",
   "settings.theme": "थीम",
-  // 1.21.4: Settings search
+  // 1.22.0: Settings search
   "whatsNew.settingsSearchTitle": "सेटिंग्स में खोज",
   "whatsNew.settingsSearchBody": "अब सेटिंग्स में सबसे ऊपर खोजने का बॉक्स है। कोई शब्द लिखें और किसी नतीजे पर टैप करके सीधे उस सेटिंग पर पहुँचें।",
-  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "नया आइकन",
   "whatsNew.newIconBody": "FeedWell का आइकन नया है: गहरे बैकग्राउंड पर हल्के स्लेटी रंग का लोगो। अगर आप थीम वाले आइकन इस्तेमाल करते हैं, तो यह पहले जैसा दिखता है।",
 };
