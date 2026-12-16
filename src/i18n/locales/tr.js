@@ -447,7 +447,7 @@ export default {
   "settings.version": "Sürüm",
   "settings.developer": "Geliştirici",
   "settings.privacy": "Gizlilik",
-  "settings.privacyDesc": "Hiçbir veri toplanmaz veya paylaşılmaz",
+  "settings.privacyDesc": "SeMo Lab hiçbir şey toplamaz",
   "settings.sectionMoreApps": "SeMo Lab'den Daha Fazlası",
   "settings.appLedgerWellDesc": "Kişisel borç ve alacaklarını birden çok para biriminde takip et.",
   "settings.appThinkWellDesc": "Çevrimdışı yapay zekâ sohbeti. Yerel modeller, tamamen gizli.",
@@ -649,12 +649,6 @@ export default {
   "feedFilter.clear": "Filtreleri temizle",
   "feedFilter.noMatchTitle": "Eşleşen makale yok",
   "feedFilter.noMatchBody": "Başka seçenekler dene ya da filtreleri temizle.",
-  // 1.21.2: a site's feed found from a pasted website address, through the feed links the page lists
-  "whatsNew.findFeedTitle": "Sitenin akışını bulma",
-  "whatsNew.findFeedBody": "Bir web sitesi adresi yapıştır. FeedWell artık sitenin kendi belirttiği akış bağlantılarını okuyarak çok daha fazla sitede akışı buluyor.",
-  // 1.21.2: feeds with small XML errors (two from NASA) that never refreshed
-  "whatsNew.feedFixTitle": "Yenilenmeyen akışlar",
-  "whatsNew.feedFixBody": "NASA'nın iki akışı gibi küçük bir hata içeren bazı akışlar hiç yenilenmiyordu. Artık yenileniyorlar.",
   // 1.21.3: an address typed without https:// (npr.org) gets it added
   "whatsNew.shortAddressTitle": "Daha kısa adresler",
   "whatsNew.shortAddressBody": "Bir sitenin adresini https:// olmadan yaz, örneğin npr.org, FeedWell onu senin için ekler.",
@@ -664,4 +658,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "Tek bir hatırlatma",
   "whatsNew.oneReminderBody": "Okuma hatırlatıcısı iki kez gelebiliyordu. Artık bir kez geliyor.",
+  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  "settings.searchPlaceholder": "Ayarlarda ara...",
+  "settings.searchNoResults": "Eşleşen ayar yok",
+  "settings.searchClear": "Aramayı temizle",
+  "settings.theme": "Tema",
+  // 1.21.4: Settings search
+  "whatsNew.settingsSearchTitle": "Ayarlarda arama",
+  "whatsNew.settingsSearchBody": "Ayarlar'ın en üstünde artık bir arama alanı var. Bir kelime yaz, ardından bir sonuca dokunarak doğrudan o ayara git.",
+  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  "whatsNew.newIconTitle": "Yeni simge",
+  "whatsNew.newIconBody": "FeedWell'in yeni bir simgesi var: koyu arka plan üzerinde açık gri logo. Temalı simgeler kullanıyorsan eskisi gibi görünür.",
 };

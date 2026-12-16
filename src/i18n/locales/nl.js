@@ -484,7 +484,7 @@ export default {
   "settings.version": "Versie",
   "settings.developer": "Ontwikkelaar",
   "settings.privacy": "Privacy",
-  "settings.privacyDesc": "Er worden geen gegevens verzameld of gedeeld",
+  "settings.privacyDesc": "SeMo Lab verzamelt niets",
   "settings.sectionMoreApps": "Meer van SeMo Lab",
   "settings.appLedgerWellDesc": "Houd persoonlijke schulden en tegoeden bij, in meerdere valuta.",
   "settings.appThinkWellDesc": "Offline AI-chat. Lokale modellen, volledig privé.",
@@ -694,12 +694,6 @@ export default {
   "feedFilter.clear": "Filters wissen",
   "feedFilter.noMatchTitle": "Geen artikelen gevonden",
   "feedFilter.noMatchBody": "Probeer andere keuzes, of wis de filters.",
-  // 1.21.2: a site's feed found from a pasted website address, through the feed links the page lists
-  "whatsNew.findFeedTitle": "De feed van een site vinden",
-  "whatsNew.findFeedBody": "Plak een websiteadres en FeedWell vindt nu op veel meer sites de feed, doordat het de feedlinks leest die de site zelf opgeeft.",
-  // 1.21.2: feeds with small XML errors (two from NASA) that never refreshed
-  "whatsNew.feedFixTitle": "Feeds die niet vernieuwden",
-  "whatsNew.feedFixBody": "Sommige feeds met een kleine fout, zoals twee van NASA, werden nooit vernieuwd. Nu wel.",
   // 1.21.3: an address typed without https:// (npr.org) gets it added
   "whatsNew.shortAddressTitle": "Kortere adressen",
   "whatsNew.shortAddressBody": "Typ het adres van een site zonder https://, zoals npr.org, en FeedWell vult het voor je aan.",
@@ -709,4 +703,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "Eén herinnering tegelijk",
   "whatsNew.oneReminderBody": "De leesherinnering kon twee keer binnenkomen. Nu komt hij één keer.",
+  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  "settings.searchPlaceholder": "Instellingen zoeken...",
+  "settings.searchNoResults": "Geen instellingen gevonden",
+  "settings.searchClear": "Zoekopdracht wissen",
+  "settings.theme": "Thema",
+  // 1.21.4: Settings search
+  "whatsNew.settingsSearchTitle": "Zoeken in Instellingen",
+  "whatsNew.settingsSearchBody": "Bovenaan Instellingen staat nu een zoekveld. Typ een woord en tik op een resultaat om meteen naar die instelling te gaan.",
+  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  "whatsNew.newIconTitle": "Een nieuw pictogram",
+  "whatsNew.newIconBody": "FeedWell heeft een nieuw pictogram: het logo in lichtgrijs op een donkere achtergrond. Gebruik je pictogrammen met thema, dan ziet het eruit zoals voorheen.",
 };

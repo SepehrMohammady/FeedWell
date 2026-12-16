@@ -484,7 +484,7 @@ export default {
   "settings.version": "Verze",
   "settings.developer": "Vývojář",
   "settings.privacy": "Soukromí",
-  "settings.privacyDesc": "Nesbíráme ani nesdílíme žádná data",
+  "settings.privacyDesc": "SeMo Lab nic neshromažďuje",
   "settings.sectionMoreApps": "Další od SeMo Lab",
   "settings.appLedgerWellDesc": "Sledujte osobní dluhy a pohledávky ve více měnách.",
   "settings.appThinkWellDesc": "Offline AI chat. Místní modely, plné soukromí.",
@@ -703,12 +703,6 @@ export default {
   "feedFilter.clear": "Vymazat filtry",
   "feedFilter.noMatchTitle": "Žádné odpovídající články",
   "feedFilter.noMatchBody": "Zkuste jiné volby, nebo filtry vymažte.",
-  // 1.21.2: a site's feed found from a pasted website address, through the feed links the page lists
-  "whatsNew.findFeedTitle": "Hledání kanálu webu",
-  "whatsNew.findFeedBody": "Vložte adresu webu a FeedWell teď najde jeho kanál na mnohem více webech, protože čte odkazy na kanály, které web sám uvádí.",
-  // 1.21.2: feeds with small XML errors (two from NASA) that never refreshed
-  "whatsNew.feedFixTitle": "Kanály, které se neobnovovaly",
-  "whatsNew.feedFixBody": "Některé kanály s drobnou chybou, například dva od NASA, se nikdy neobnovily. Teď už ano.",
   // 1.21.3: an address typed without https:// (npr.org) gets it added
   "whatsNew.shortAddressTitle": "Kratší adresy",
   "whatsNew.shortAddressBody": "Napište adresu webu bez https://, například npr.org, a FeedWell ji doplní za vás.",
@@ -718,4 +712,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "Jedno připomenutí",
   "whatsNew.oneReminderBody": "Připomenutí čtení mohlo přijít dvakrát. Teď přijde jednou.",
+  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  "settings.searchPlaceholder": "Hledat v nastavení...",
+  "settings.searchNoResults": "Žádné odpovídající nastavení",
+  "settings.searchClear": "Vymazat hledání",
+  "settings.theme": "Motiv",
+  // 1.21.4: Settings search
+  "whatsNew.settingsSearchTitle": "Hledání v nastavení",
+  "whatsNew.settingsSearchBody": "Nahoře v Nastavení je teď pole pro hledání. Napište slovo a klepnutím na výsledek přejdete rovnou k danému nastavení.",
+  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  "whatsNew.newIconTitle": "Nová ikona",
+  "whatsNew.newIconBody": "FeedWell má novou ikonu: logo ve světle šedé barvě na tmavém pozadí. Pokud používáte ikony s motivem, vypadá stejně jako dřív.",
 };

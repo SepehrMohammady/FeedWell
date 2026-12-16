@@ -484,7 +484,7 @@ export default {
   "settings.version": "Έκδοση",
   "settings.developer": "Προγραμματιστής",
   "settings.privacy": "Απόρρητο",
-  "settings.privacyDesc": "Δεν συλλέγονται ούτε κοινοποιούνται δεδομένα",
+  "settings.privacyDesc": "Η SeMo Lab δεν συλλέγει τίποτα",
   "settings.sectionMoreApps": "Περισσότερα από τη SeMo Lab",
   "settings.appLedgerWellDesc": "Παρακολουθήστε προσωπικά χρέη και απαιτήσεις, σε πολλά νομίσματα.",
   "settings.appThinkWellDesc": "Συνομιλία AI εκτός σύνδεσης. Τοπικά μοντέλα, πλήρης ιδιωτικότητα.",
@@ -694,12 +694,6 @@ export default {
   "feedFilter.clear": "Απαλοιφή φίλτρων",
   "feedFilter.noMatchTitle": "Κανένα άρθρο δεν ταιριάζει",
   "feedFilter.noMatchBody": "Δοκιμάστε άλλες επιλογές ή καθαρίστε τα φίλτρα.",
-  // 1.21.2: a site's feed found from a pasted website address, through the feed links the page lists
-  "whatsNew.findFeedTitle": "Εύρεση της ροής ενός ιστότοπου",
-  "whatsNew.findFeedBody": "Επικολλήστε τη διεύθυνση ενός ιστότοπου και το FeedWell βρίσκει πλέον τη ροή του σε πολύ περισσότερους ιστότοπους, διαβάζοντας τους συνδέσμους ροών που δηλώνει ο ίδιος ο ιστότοπος.",
-  // 1.21.2: feeds with small XML errors (two from NASA) that never refreshed
-  "whatsNew.feedFixTitle": "Ροές που δεν ανανεώνονταν",
-  "whatsNew.feedFixBody": "Ορισμένες ροές με ένα μικρό σφάλμα, όπως δύο της NASA, δεν ανανεώνονταν ποτέ. Τώρα ανανεώνονται.",
   // 1.21.3: an address typed without https:// (npr.org) gets it added
   "whatsNew.shortAddressTitle": "Συντομότερες διευθύνσεις",
   "whatsNew.shortAddressBody": "Πληκτρολογήστε τη διεύθυνση ενός ιστότοπου χωρίς https://, όπως npr.org, και το FeedWell το προσθέτει για εσάς.",
@@ -709,4 +703,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "Μία υπενθύμιση τη φορά",
   "whatsNew.oneReminderBody": "Η υπενθύμιση ανάγνωσης μπορούσε να έρθει δύο φορές. Τώρα έρχεται μία.",
+  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  "settings.searchPlaceholder": "Αναζήτηση ρυθμίσεων...",
+  "settings.searchNoResults": "Καμία ρύθμιση δεν ταιριάζει",
+  "settings.searchClear": "Απαλοιφή αναζήτησης",
+  "settings.theme": "Θέμα",
+  // 1.21.4: Settings search
+  "whatsNew.settingsSearchTitle": "Αναζήτηση στις Ρυθμίσεις",
+  "whatsNew.settingsSearchBody": "Στο πάνω μέρος των Ρυθμίσεων υπάρχει τώρα πεδίο αναζήτησης. Πληκτρολογήστε μια λέξη και πατήστε ένα αποτέλεσμα για να μεταβείτε κατευθείαν σε αυτή τη ρύθμιση.",
+  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  "whatsNew.newIconTitle": "Νέο εικονίδιο",
+  "whatsNew.newIconBody": "Το FeedWell έχει νέο εικονίδιο: το λογότυπο σε ανοιχτό γκρι πάνω σε σκούρο φόντο. Αν χρησιμοποιείτε θεματικά εικονίδια, φαίνεται όπως πριν.",
 };

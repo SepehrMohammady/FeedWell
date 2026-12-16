@@ -484,7 +484,7 @@ export default {
   "settings.version": "Toleo",
   "settings.developer": "Msanidi",
   "settings.privacy": "Faragha",
-  "settings.privacyDesc": "Hakuna data inayokusanywa au kushirikiwa",
+  "settings.privacyDesc": "SeMo Lab haikusanyi chochote",
   "settings.sectionMoreApps": "Zaidi kutoka SeMo Lab",
   "settings.appLedgerWellDesc": "Fuatilia madeni na mikopo yako binafsi, kwa sarafu nyingi.",
   "settings.appThinkWellDesc": "Gumzo la AI nje ya mtandao. Miundo ya ndani, faragha kamili.",
@@ -694,12 +694,6 @@ export default {
   "feedFilter.clear": "Futa vichujio",
   "feedFilter.noMatchTitle": "Hakuna makala zinazolingana",
   "feedFilter.noMatchBody": "Jaribu machaguo mengine, au futa vichujio.",
-  // 1.21.2: a site's feed found from a pasted website address, through the feed links the page lists
-  "whatsNew.findFeedTitle": "Kupata mpasho wa tovuti",
-  "whatsNew.findFeedBody": "Bandika anwani ya tovuti na sasa FeedWell hupata mpasho wake kwenye tovuti nyingi zaidi, kwa kusoma viungo vya mipasho ambavyo tovuti yenyewe inaonyesha.",
-  // 1.21.2: feeds with small XML errors (two from NASA) that never refreshed
-  "whatsNew.feedFixTitle": "Mipasho ambayo haikuonyeshwa upya",
-  "whatsNew.feedFixBody": "Baadhi ya mipasho yenye kosa dogo, kama miwili ya NASA, haikuwahi kuonyeshwa upya. Sasa inaonyeshwa upya.",
   // 1.21.3: an address typed without https:// (npr.org) gets it added
   "whatsNew.shortAddressTitle": "Anwani fupi zaidi",
   "whatsNew.shortAddressBody": "Andika anwani ya tovuti bila https://, kama npr.org, na FeedWell itaiongeza kwa ajili yako.",
@@ -709,4 +703,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "Kikumbusho kimoja tu",
   "whatsNew.oneReminderBody": "Kikumbusho cha kusoma kingeweza kufika mara mbili. Sasa kinafika mara moja.",
+  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  "settings.searchPlaceholder": "Tafuta mipangilio...",
+  "settings.searchNoResults": "Hakuna mipangilio inayolingana",
+  "settings.searchClear": "Futa utafutaji",
+  "settings.theme": "Mandhari",
+  // 1.21.4: Settings search
+  "whatsNew.settingsSearchTitle": "Kutafuta katika Mipangilio",
+  "whatsNew.settingsSearchBody": "Sasa kuna kisanduku cha kutafuta juu ya Mipangilio. Andika neno kisha uguse tokeo ili uende moja kwa moja kwenye mpangilio huo.",
+  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  "whatsNew.newIconTitle": "Aikoni mpya",
+  "whatsNew.newIconBody": "FeedWell ina aikoni mpya: nembo ya rangi ya kijivu hafifu kwenye mandharinyuma meusi. Ukitumia aikoni zenye mandhari, inaonekana kama awali.",
 };

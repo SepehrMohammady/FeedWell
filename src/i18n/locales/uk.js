@@ -484,7 +484,7 @@ export default {
   "settings.version": "Версія",
   "settings.developer": "Розробник",
   "settings.privacy": "Конфіденційність",
-  "settings.privacyDesc": "Жодні дані не збираються й не передаються",
+  "settings.privacyDesc": "SeMo Lab нічого не збирає",
   "settings.sectionMoreApps": "Інші застосунки SeMo Lab",
   "settings.appLedgerWellDesc": "Облік особистих боргів і позик у різних валютах.",
   "settings.appThinkWellDesc": "Офлайн-чат зі ШІ. Локальні моделі, повна приватність.",
@@ -705,12 +705,6 @@ export default {
   "feedFilter.clear": "Скинути фільтри",
   "feedFilter.noMatchTitle": "Немає відповідних статей",
   "feedFilter.noMatchBody": "Виберіть щось інше або скиньте фільтри.",
-  // 1.21.2: a site's feed found from a pasted website address, through the feed links the page lists
-  "whatsNew.findFeedTitle": "Пошук стрічки сайту",
-  "whatsNew.findFeedBody": "Вставте адресу сайту, і FeedWell тепер знайде його стрічку на значно більшій кількості сайтів: він читає посилання на стрічки, які вказує сам сайт.",
-  // 1.21.2: feeds with small XML errors (two from NASA) that never refreshed
-  "whatsNew.feedFixTitle": "Стрічки, що не оновлювалися",
-  "whatsNew.feedFixBody": "Деякі стрічки з невеликою помилкою, як-от дві стрічки NASA, ніколи не оновлювалися. Тепер оновлюються.",
   // 1.21.3: an address typed without https:// (npr.org) gets it added
   "whatsNew.shortAddressTitle": "Коротші адреси",
   "whatsNew.shortAddressBody": "Вводьте адресу сайту без https://, наприклад npr.org, і FeedWell додасть його сам.",
@@ -720,4 +714,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "Одне нагадування за раз",
   "whatsNew.oneReminderBody": "Нагадування про читання могло прийти двічі. Тепер воно приходить один раз.",
+  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  "settings.searchPlaceholder": "Пошук налаштувань...",
+  "settings.searchNoResults": "Немає відповідних налаштувань",
+  "settings.searchClear": "Очистити пошук",
+  "settings.theme": "Тема",
+  // 1.21.4: Settings search
+  "whatsNew.settingsSearchTitle": "Пошук у налаштуваннях",
+  "whatsNew.settingsSearchBody": "Угорі налаштувань тепер є поле пошуку. Введіть слово й торкніться результату, щоб одразу перейти до цього налаштування.",
+  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  "whatsNew.newIconTitle": "Новий значок",
+  "whatsNew.newIconBody": "У FeedWell новий значок: світло-сірий логотип на темному тлі. Якщо ви користуєтеся тематичними значками, він має такий самий вигляд, як раніше.",
 };

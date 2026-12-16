@@ -447,7 +447,7 @@ export default {
   "settings.version": "نسخه",
   "settings.developer": "توسعه‌دهنده",
   "settings.privacy": "حریم خصوصی",
-  "settings.privacyDesc": "هیچ داده‌ای جمع‌آوری یا به اشتراک گذاشته نمی‌شود",
+  "settings.privacyDesc": "SeMo Lab هیچ‌چیز جمع‌آوری نمی‌کند",
   "settings.sectionMoreApps": "برنامه‌های دیگر SeMo Lab",
   "settings.appLedgerWellDesc": "پیگیری بدهی‌ها و طلب‌های شخصی، با چند ارز.",
   "settings.appThinkWellDesc": "گفت‌وگوی آفلاین با هوش مصنوعی. مدل‌های محلی، کاملاً خصوصی.",
@@ -649,12 +649,6 @@ export default {
   "feedFilter.clear": "پاک کردن فیلترها",
   "feedFilter.noMatchTitle": "هیچ مقاله‌ای پیدا نشد",
   "feedFilter.noMatchBody": "گزینه‌های دیگری را امتحان کنید، یا فیلترها را پاک کنید.",
-  // 1.21.2: a site's feed found from a pasted website address, through the feed links the page lists
-  "whatsNew.findFeedTitle": "پیدا کردن خوراک سایت",
-  "whatsNew.findFeedBody": "نشانی یک وب‌سایت را بچسبانید. FeedWell حالا با خواندن پیوندهای خوراکی که خود سایت معرفی می‌کند، خوراک آن را در سایت‌های خیلی بیشتری پیدا می‌کند.",
-  // 1.21.2: feeds with small XML errors (two from NASA) that never refreshed
-  "whatsNew.feedFixTitle": "خوراک‌هایی که به‌روز نمی‌شدند",
-  "whatsNew.feedFixBody": "بعضی خوراک‌ها که خطای کوچکی داشتند، مثل دو خوراک از ناسا، هیچ‌وقت به‌روز نمی‌شدند. حالا به‌روز می‌شوند.",
   // 1.21.3: an address typed without https:// (npr.org) gets it added
   "whatsNew.shortAddressTitle": "نشانی‌های کوتاه‌تر",
   "whatsNew.shortAddressBody": "نشانی سایت را بدون https:// بنویسید، مثل npr.org، و FeedWell خودش آن را اضافه می‌کند.",
@@ -664,4 +658,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "فقط یک یادآور",
   "whatsNew.oneReminderBody": "یادآور مطالعه گاهی دو بار می‌آمد. حالا فقط یک بار می‌آید.",
+  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  "settings.searchPlaceholder": "جستجوی تنظیمات...",
+  "settings.searchNoResults": "هیچ تنظیمی پیدا نشد",
+  "settings.searchClear": "پاک کردن جستجو",
+  "settings.theme": "تم",
+  // 1.21.4: Settings search
+  "whatsNew.settingsSearchTitle": "جستجو در تنظیمات",
+  "whatsNew.settingsSearchBody": "حالا بالای تنظیمات یک کادر جستجو هست. کلمه‌ای بنویسید و روی یک نتیجه بزنید تا مستقیم به همان تنظیم بروید.",
+  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  "whatsNew.newIconTitle": "نماد تازه",
+  "whatsNew.newIconBody": "نماد FeedWell عوض شده است: لوگو به رنگ خاکستری روشن روی زمینهٔ تیره. اگر نمادها را با رنگ‌های گوشی نشان می‌دهید، مثل قبل دیده می‌شود.",
 };

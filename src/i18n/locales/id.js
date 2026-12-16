@@ -484,7 +484,7 @@ export default {
   "settings.version": "Versi",
   "settings.developer": "Pengembang",
   "settings.privacy": "Privasi",
-  "settings.privacyDesc": "Tidak ada data yang dikumpulkan atau dibagikan",
+  "settings.privacyDesc": "SeMo Lab tidak mengumpulkan apa pun",
   "settings.sectionMoreApps": "Lainnya dari SeMo Lab",
   "settings.appLedgerWellDesc": "Catat utang dan piutang pribadi, dalam berbagai mata uang.",
   "settings.appThinkWellDesc": "Obrolan AI offline. Model lokal, sepenuhnya privat.",
@@ -685,12 +685,6 @@ export default {
   "feedFilter.clear": "Hapus filter",
   "feedFilter.noMatchTitle": "Tidak ada artikel yang cocok",
   "feedFilter.noMatchBody": "Coba pilihan lain, atau hapus filter.",
-  // 1.21.2: a site's feed found from a pasted website address, through the feed links the page lists
-  "whatsNew.findFeedTitle": "Menemukan feed situs",
-  "whatsNew.findFeedBody": "Tempel alamat situs web dan FeedWell kini menemukan feed-nya di jauh lebih banyak situs, dengan membaca tautan feed yang dicantumkan situs itu sendiri.",
-  // 1.21.2: feeds with small XML errors (two from NASA) that never refreshed
-  "whatsNew.feedFixTitle": "Feed yang tidak bisa disegarkan",
-  "whatsNew.feedFixBody": "Beberapa feed dengan kesalahan kecil, seperti dua dari NASA, tidak pernah bisa disegarkan. Sekarang sudah bisa.",
   // 1.21.3: an address typed without https:// (npr.org) gets it added
   "whatsNew.shortAddressTitle": "Alamat lebih pendek",
   "whatsNew.shortAddressBody": "Ketik alamat situs tanpa https://, misalnya npr.org, dan FeedWell menambahkannya untuk Anda.",
@@ -700,4 +694,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "Satu pengingat saja",
   "whatsNew.oneReminderBody": "Pengingat membaca bisa muncul dua kali. Sekarang hanya muncul sekali.",
+  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  "settings.searchPlaceholder": "Cari pengaturan...",
+  "settings.searchNoResults": "Tidak ada pengaturan yang cocok",
+  "settings.searchClear": "Hapus pencarian",
+  "settings.theme": "Tema",
+  // 1.21.4: Settings search
+  "whatsNew.settingsSearchTitle": "Pencarian di Pengaturan",
+  "whatsNew.settingsSearchBody": "Kini ada kolom pencarian di bagian atas Pengaturan. Ketik sebuah kata, lalu ketuk salah satu hasil untuk langsung menuju pengaturan itu.",
+  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  "whatsNew.newIconTitle": "Ikon baru",
+  "whatsNew.newIconBody": "FeedWell punya ikon baru: logo abu-abu muda di atas latar gelap. Jika Anda memakai ikon bertema, tampilannya tetap seperti sebelumnya.",
 };

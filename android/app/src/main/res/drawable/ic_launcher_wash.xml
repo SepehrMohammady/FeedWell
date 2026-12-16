@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The family's dark wash for the adaptive icon background (design-handoff/app-icons.md).
+     108 x 108 units; the launcher shows the middle 72. Made by design-handoff/tools/app-icons.mjs. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M0,0h108v108h-108z" android:fillColor="#101214" />
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="26.64"
+                android:centerY="90"
+                android:gradientRadius="36.288">
+                <item android:offset="0" android:color="#FF363130" />
+                <item android:offset="1" android:color="#00363130" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="90"
+                android:centerY="43.2"
+                android:gradientRadius="36.288">
+                <item android:offset="0" android:color="#FF3E3A4A" />
+                <item android:offset="1" android:color="#003E3A4A" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="18"
+                android:centerY="18"
+                android:gradientRadius="44.064">
+                <item android:offset="0" android:color="#FF4C4441" />
+                <item android:offset="1" android:color="#004C4441" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

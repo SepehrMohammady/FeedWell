@@ -486,7 +486,7 @@ export default {
   'settings.version': 'Version',
   'settings.developer': 'Developer',
   'settings.privacy': 'Privacy',
-  'settings.privacyDesc': 'No data is collected or shared',
+  'settings.privacyDesc': 'SeMo Lab collects nothing',
   'settings.sectionMoreApps': 'More from SeMo Lab',
   'settings.appLedgerWellDesc': 'Track personal debts and credits, multi-currency.',
   'settings.appThinkWellDesc': 'Offline AI chat. Local models, fully private.',
@@ -696,12 +696,6 @@ export default {
   'feedFilter.clear': 'Clear filters',
   'feedFilter.noMatchTitle': 'No articles match',
   'feedFilter.noMatchBody': 'Try other choices, or clear the filters.',
-  // 1.21.2: a site's feed found from a pasted website address, through the feed links the page lists
-  'whatsNew.findFeedTitle': 'Finding a site\'s feed',
-  'whatsNew.findFeedBody': 'Paste a website address and FeedWell now finds its feed on many more sites, by reading the feed links the site lists.',
-  // 1.21.2: feeds with small XML errors (two from NASA) that never refreshed
-  'whatsNew.feedFixTitle': 'Feeds that didn\'t refresh',
-  'whatsNew.feedFixBody': 'Some feeds with a small error in them, such as two from NASA, never refreshed. They do now.',
   // 1.21.3: an address typed without https:// (npr.org) gets it added
   'whatsNew.shortAddressTitle': 'Shorter addresses',
   'whatsNew.shortAddressBody': 'Type a site\'s address without https://, such as npr.org, and FeedWell adds it for you.',
@@ -711,4 +705,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   'whatsNew.oneReminderTitle': 'One reminder at a time',
   'whatsNew.oneReminderBody': 'The reading reminder could arrive twice. Now it comes once.',
+  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  'settings.searchPlaceholder': 'Search settings...',
+  'settings.searchNoResults': 'No settings match',
+  'settings.searchClear': 'Clear search',
+  'settings.theme': 'Theme',
+  // 1.21.4: Settings search
+  'whatsNew.settingsSearchTitle': 'Search in Settings',
+  'whatsNew.settingsSearchBody': 'Settings has a search field at the top now. Type a word and tap a result to go straight to that setting.',
+  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  'whatsNew.newIconTitle': 'A new icon',
+  'whatsNew.newIconBody': 'FeedWell has a new icon: the logo in light gray on a dark background. If you use themed icons, it looks as before.',
 };

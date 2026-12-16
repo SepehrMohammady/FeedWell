@@ -484,7 +484,7 @@ export default {
   "settings.version": "バージョン",
   "settings.developer": "開発者",
   "settings.privacy": "プライバシー",
-  "settings.privacyDesc": "データの収集や共有は一切行いません",
+  "settings.privacyDesc": "SeMo Lab は何も収集しません",
   "settings.sectionMoreApps": "SeMo Lab のほかのアプリ",
   "settings.appLedgerWellDesc": "個人の貸し借りを複数通貨で記録。",
   "settings.appThinkWellDesc": "オフラインの AI チャット。ローカルモデルで完全にプライベート。",
@@ -685,12 +685,6 @@ export default {
   "feedFilter.clear": "フィルターをクリア",
   "feedFilter.noMatchTitle": "一致する記事はありません",
   "feedFilter.noMatchBody": "ほかの条件を選ぶか、フィルターをクリアしてください。",
-  // 1.21.2: a site's feed found from a pasted website address, through the feed links the page lists
-  "whatsNew.findFeedTitle": "サイトのフィードを探す",
-  "whatsNew.findFeedBody": "サイトのアドレスを貼り付けると、FeedWell はサイト自身が示すフィードのリンクを読むようになり、ずっと多くのサイトでフィードを見つけられるようになりました。",
-  // 1.21.2: feeds with small XML errors (two from NASA) that never refreshed
-  "whatsNew.feedFixTitle": "更新されなかったフィード",
-  "whatsNew.feedFixBody": "NASA の 2 つのフィードなど、小さな誤りがある一部のフィードは一度も更新されませんでした。今は更新されます。",
   // 1.21.3: an address typed without https:// (npr.org) gets it added
   "whatsNew.shortAddressTitle": "短いアドレス",
   "whatsNew.shortAddressBody": "サイトのアドレスは https:// を付けずに入力できます。npr.org のように入力すると、FeedWell が補います。",
@@ -700,4 +694,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "リマインダーは1回だけ",
   "whatsNew.oneReminderBody": "読書リマインダーが2回届くことがありました。今は1回だけ届きます。",
+  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  "settings.searchPlaceholder": "設定を検索...",
+  "settings.searchNoResults": "一致する設定はありません",
+  "settings.searchClear": "検索をクリア",
+  "settings.theme": "テーマ",
+  // 1.21.4: Settings search
+  "whatsNew.settingsSearchTitle": "設定の検索",
+  "whatsNew.settingsSearchBody": "設定の上部に検索欄ができました。言葉を入力して結果をタップすると、その設定に直接移動します。",
+  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  "whatsNew.newIconTitle": "新しいアイコン",
+  "whatsNew.newIconBody": "FeedWell のアイコンが新しくなりました。暗い背景に薄いグレーのロゴです。テーマアイコンを使っている場合は、これまでどおりに表示されます。",
 };

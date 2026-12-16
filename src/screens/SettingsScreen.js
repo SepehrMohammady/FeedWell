@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback, useRef, useMemo, useContext, createContext } from 'react';
 import {
   View,
   Text,
@@ -14,6 +14,8 @@ import {
   ActivityIndicator,
   NativeModules,
   AppState,
+  Animated,
+  Keyboard,
 } from 'react-native';
 import Slider from '@react-native-community/slider';
 import { READING_FONTS, getReadingFont, readingFontStyle } from '../config/readingFonts';
@@ -34,6 +36,7 @@ import { tStatic } from '../i18n';
 import { formatLocalizedDate } from '../utils/formatDate';
 import { saleOn, saleTag, useToday } from '../services/sales';
 import { onOpenSettingsAt } from '../utils/settingsNavigation';
+import { searchEntries } from '../utils/settingsSearch';
 import { WIDGET_SLIDE_SECONDS, DEFAULT_WIDGET_SLIDE_SECONDS, setWidgetSlideSeconds, setWidgetTallLayout } from '../utils/widgetService';
 import { SWIPE_ACTIONS, SWIPE_ACTION_INFO } from '../config/swipeActions';
 import { countedKey } from '../utils/plural';
@@ -92,6 +95,96 @@ const SEMO_LAB_APPS = [
   { name: 'WeatherWell', packageName: 'com.weatherwell.app', descKey: 'settings.appWeatherWellDesc' },
 ];
 
+// The pages Settings opens from its list: each one's title and icon
+const PAGE_TITLE_KEYS = {
+  appearance: 'settings.appearance',
+  feeds: 'tab.feeds',
+  reading: 'settings.sectionReading',
+  translation: 'settings.sectionTranslation',
+  widget: 'settings.sectionWidget',
+  data: 'settings.sectionData',
+  about: 'settings.sectionAbout',
+};
+const PAGE_ICONS = {
+  appearance: 'color-palette-outline',
+  feeds: 'newspaper-outline',
+  reading: 'book-outline',
+  translation: 'language-outline',
+  widget: 'apps-outline',
+  data: 'save-outline',
+  about: 'information-circle-outline',
+  tour: 'compass-outline',
+  whatsNew: 'sparkles-outline',
+};
+
+// What the search above the list finds, in the order the pages show it: a
+// page, a row on a page (`id`, the Findable it opens the page at), or a row of
+// the list that does something (`action`). A row is found by its title, the
+// words under it (`words`), the title above its card (`section`) and its
+// page's title. `only` names what the row needs on this device. `when` names
+// what has to be on for the row to show; until then the search opens the page
+// at the row `under`, and says so under the result.
+const SEARCH_ROWS = [
+  { page: 'appearance' },
+  { page: 'appearance', id: 'theme', title: 'settings.theme', words: ['settings.modeSystem', 'settings.modeLight', 'settings.modeDark'] },
+  { page: 'appearance', id: 'mainColor', title: 'settings.mainColor', words: ['settings.mainColorHint'] },
+  { page: 'appearance', id: 'accentColor', title: 'settings.accentColor', words: ['settings.accentColorHint'] },
+  { page: 'appearance', id: 'amoledBlack', title: 'settings.amoledBlack', words: ['settings.amoledBlackDesc'], when: 'darkPossible', under: 'theme' },
+  { page: 'appearance', id: 'appLanguage', title: 'language.appTitle' },
+  { page: 'feeds' },
+  { page: 'feeds', id: 'autoRefresh', title: 'settings.autoRefresh', words: ['settings.autoRefreshDesc'] },
+  { page: 'feeds', id: 'showImages', title: 'settings.showImages', words: ['settings.showImagesDesc'] },
+  { page: 'feeds', id: 'articleAge', title: 'settings.articleAgeFilter', words: ['settings.articleAgeFilterDesc'] },
+  { page: 'feeds', id: 'readingPosition', title: 'settings.readingPositionInFeeds', words: ['settings.readingPositionInFeedsDesc'] },
+  { page: 'feeds', id: 'dimRead', title: 'settings.dimReadArticles', words: ['settings.dimReadArticlesDesc'] },
+  { page: 'feeds', id: 'swipeRight', title: 'settings.swipeRight', section: 'settings.sectionSwipeActions' },
+  { page: 'feeds', id: 'swipeLeft', title: 'settings.swipeLeft', section: 'settings.sectionSwipeActions' },
+  { page: 'reading' },
+  { page: 'reading', id: 'readingFont', title: 'settings.readingFont' },
+  { page: 'reading', id: 'openReader', title: 'settings.openReaderDirectly', words: ['settings.openReaderDirectlyDesc'] },
+  { page: 'reading', id: 'bookmarks', title: 'settings.bookmarkIndicators', words: ['settings.bookmarkIndicatorsDesc'] },
+  { page: 'reading', id: 'autoScroll', title: 'settings.autoScroll', words: ['settings.autoScrollDesc'] },
+  { page: 'reading', id: 'autoScrollDelay', title: 'settings.autoScrollDelay', when: 'autoScroll', under: 'autoScroll' },
+  { page: 'reading', id: 'autoScrollSpeed', title: 'settings.autoScrollSpeed', when: 'autoScroll', under: 'autoScroll' },
+  { page: 'reading', id: 'keepAwake', title: 'settings.keepAwake', words: ['settings.keepAwakeDesc'], when: 'autoScroll', under: 'autoScroll' },
+  { page: 'reading', id: 'rotation', title: 'settings.screenRotation', words: ['settings.screenRotationDesc'] },
+  { page: 'reading', id: 'reduceMotion', title: 'settings.reduceMotion', words: ['settings.reduceMotionDesc'] },
+  { page: 'reading', id: 'motionCues', title: 'settings.motionCues', words: ['settings.motionCuesHint', 'settings.motionCuesDots', 'settings.motionCuesHorizon'], when: 'reduceMotion', under: 'reduceMotion' },
+  { page: 'reading', id: 'reminder', title: 'settings.readingReminder', words: ['settings.readingReminderOnDesc'] },
+  { page: 'reading', id: 'speechSpeed', title: 'settings.speechSpeed', section: 'settings.sectionReadAloud' },
+  { page: 'reading', id: 'autoPlay', title: 'settings.autoPlayStartup', words: ['settings.autoPlayOffDesc'], section: 'settings.sectionAmbientSounds' },
+  { page: 'translation' },
+  { page: 'translation', id: 'translationMode', title: 'settings.translationMode', words: ['settings.translationModeAutoTitle', 'settings.translationModeOnlineTitle', 'settings.translationModeOfflineTitle'] },
+  { page: 'translation', id: 'defaultLanguage', title: 'settings.defaultLanguage', words: ['settings.defaultLanguageDesc'] },
+  { page: 'translation', id: 'autoTranslate', title: 'settings.autoTranslate', words: ['settings.autoTranslateDesc'] },
+  { page: 'translation', id: 'models', title: 'settings.downloadedModels', words: ['settings.downloadedModelsDesc'] },
+  { page: 'widget', only: 'android' },
+  { page: 'widget', only: 'android', id: 'addWidget', title: 'settings.addWidget', words: ['settings.addWidgetDesc'] },
+  { page: 'widget', only: 'android', id: 'widgetArticles', title: 'settings.widgetArticles' },
+  { page: 'widget', only: 'android', id: 'widgetFeed', title: 'settings.widgetFeed' },
+  { page: 'widget', only: 'android', id: 'widgetSlideshow', title: 'settings.widgetSlideshow', words: ['settings.widgetSlideshowDesc'] },
+  { page: 'widget', only: 'android', id: 'widgetTall', title: 'settings.widgetTall', words: ['settings.widgetTallHint', 'settings.widgetTallList', 'settings.widgetTallArticle'] },
+  { page: 'widget', only: 'android', id: 'widgetTheme', title: 'settings.widgetTheme' },
+  { page: 'widget', only: 'android', id: 'widgetImages', title: 'settings.widgetImages', words: ['settings.widgetImagesDesc'] },
+  { page: 'widget', only: 'android', id: 'widgetOpacity', title: 'settings.widgetOpacity' },
+  { page: 'data' },
+  { page: 'data', id: 'backup', title: 'settings.backupData', words: ['settings.backupDataDesc'] },
+  { page: 'data', id: 'restore', title: 'settings.restoreData', words: ['settings.restoreDataDesc'] },
+  { page: 'data', only: 'autoBackup', id: 'autoBackup', title: 'backup.autoBackup', words: ['backup.autoBackupDesc'] },
+  { page: 'data', only: 'autoBackup', id: 'backupFolder', title: 'backup.folder', when: 'autoBackup', under: 'autoBackup' },
+  { page: 'data', id: 'reset', title: 'settings.resetTitle', words: ['settings.resetSettingsDesc'] },
+  { page: 'data', id: 'clearAll', title: 'settings.clearAllData', words: ['settings.clearAllDataDesc'] },
+  { action: 'tour', title: 'settings.appTour', words: ['settings.appTourDesc'] },
+  { action: 'whatsNew', title: 'settings.whatsNew', words: ['settings.whatsNewDesc'] },
+  { page: 'about' },
+  { page: 'about', id: 'version', title: 'settings.version' },
+  { page: 'about', id: 'developer', title: 'settings.developer', names: ['SeMo Lab'] },
+  { page: 'about', id: 'privacy', title: 'settings.privacy', words: ['settings.privacyDesc'] },
+  { page: 'about', id: 'testers', title: 'settings.sectionTesters', words: ['settings.testersThankYou'] },
+  { page: 'about', id: 'moreApps', title: 'settings.sectionMoreApps', words: ['settings.allApps'], names: SEMO_LAB_APPS.map((app) => app.name) },
+];
+const SEARCH_ROWS_BY_ID = Object.fromEntries(SEARCH_ROWS.filter((row) => row.id).map((row) => [row.id, row]));
+
 // What a restore, Reset Settings or Clear All Data did, said by the screen
 // that mounts after the providers reload (translation keys, so it's said in
 // the language in use then)
@@ -110,33 +203,44 @@ export default function SettingsScreen({ navigation }) {
   const styles = useStyles(isRTL);
   const tour = useTour();
   const reloadApp = useAppReload();
-  // Settings opens on a list of categories; each opens a page of its own
+  // Settings opens on a list of categories; each opens a page of its own. A
+  // search above the list shows the rows that match instead.
   const [page, setPage] = useState(null);
+  const [query, setQuery] = useState('');
+  const showList = () => {
+    setPage(null);
+    setQuery('');
+  };
   // The tour points at the list's rows, so it brings the list back first
-  const tourAppearanceRef = useTourTarget('settings.appearance', () => setPage(null));
-  const tourDataRef = useTourTarget('settings.data', () => setPage(null));
-  // A sale card's See our other apps opens About at More from SeMo Lab
-  // (utils/settingsNavigation): the page, then the part once it has its place
+  const tourAppearanceRef = useTourTarget('settings.appearance', showList);
+  const tourDataRef = useTourTarget('settings.data', showList);
+  // A page can open at one of its rows: a search result's, or More from SeMo
+  // Lab for a sale card's See our other apps (utils/settingsNavigation). The
+  // row (Findable) measures its place once the page has laid it out, and the
+  // page scrolls there; a search result's row also glows for a moment.
   const scrollRef = useRef(null);
-  const anchorPlaces = useRef({});
-  const [anchor, setAnchor] = useState(null);
+  const pageContentRef = useRef(null);
+  const [findRequest, setFindRequest] = useState(null); // { id, glow }
   useEffect(() => onOpenSettingsAt((request) => {
     setPage(request.page);
-    setAnchor({ name: request.anchor });
+    setFindRequest({ id: request.anchor, glow: false });
   }), []);
-  const scrollToAnchor = useCallback(() => {
-    const y = anchor ? anchorPlaces.current[anchor.name] : undefined;
-    if (y === undefined) return;
-    scrollRef.current?.scrollTo({ y: Math.max(0, y - 8), animated: true });
-    setAnchor(null);
-  }, [anchor]);
+  const findContext = useMemo(() => ({
+    request: findRequest,
+    contentRef: pageContentRef,
+    arrive: (request, y) => {
+      if (y != null) scrollRef.current?.scrollTo({ y: Math.max(0, y - 12), animated: !reduceMotion });
+      setFindRequest((current) => (current === request ? null : current));
+    },
+  }), [findRequest, reduceMotion]);
+  // Back on the list from a page, a request no row took is dropped, so a row
+  // that shows up later doesn't pull its page to it. (Not on mounting: a sale
+  // card's request can arrive then, with its page.)
+  const previousPage = useRef(page);
   useEffect(() => {
-    scrollToAnchor();
-  }, [scrollToAnchor]);
-  const anchorPlace = (name) => (event) => {
-    anchorPlaces.current[name] = event.nativeEvent.layout.y;
-    scrollToAnchor();
-  };
+    if (previousPage.current && !page) setFindRequest(null);
+    previousPage.current = page;
+  }, [page]);
   // A sibling's discount while its sale runs, from the first day to the last:
   // the tag beside its name in More from SeMo Lab
   const today = useToday();
@@ -145,16 +249,18 @@ export default function SettingsScreen({ navigation }) {
     return sale ? saleTag(sale.percent, language) : null;
   };
 
-  // Android's back button on a page returns to the list
+  // Android's back button on a page returns to the list, and on the list it
+  // clears a search first
   useFocusEffect(
     useCallback(() => {
-      if (!page) return undefined;
+      if (!page && !query) return undefined;
       const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
-        setPage(null);
+        if (page) setPage(null);
+        else setQuery('');
         return true;
       });
       return () => subscription.remove();
-    }, [page])
+    }, [page, query])
   );
   const [showAppLangPicker, setShowAppLangPicker] = useState(false);
 
@@ -781,26 +887,28 @@ export default function SettingsScreen({ navigation }) {
   );
 
   // A slider in a card: its name and value above it, its two ends below
-  const renderSlider = ({ title, valueLabel, valueStyle, ends, ...slider }) => (
-    <View style={styles.block}>
-      <View style={styles.sliderHeader}>
-        <Text style={[ui.rowTitle, styles.flexText]}>{title}</Text>
-        <Text style={[styles.sliderValue, valueStyle]}>{valueLabel}</Text>
-      </View>
-      <Slider
-        style={styles.slider}
-        minimumTrackTintColor={colors.primary}
-        maximumTrackTintColor={colors.outline}
-        thumbTintColor={colors.primary}
-        {...slider}
-      />
-      {ends && (
-        <View style={styles.sliderEnds}>
-          <Text style={ui.secondary}>{ends[0]}</Text>
-          <Text style={ui.secondary}>{ends[1]}</Text>
+  const renderSlider = ({ findId, title, valueLabel, valueStyle, ends, ...slider }) => (
+    <Findable id={findId}>
+      <View style={styles.block}>
+        <View style={styles.sliderHeader}>
+          <Text style={[ui.rowTitle, styles.flexText]}>{title}</Text>
+          <Text style={[styles.sliderValue, valueStyle]}>{valueLabel}</Text>
         </View>
-      )}
-    </View>
+        <Slider
+          style={styles.slider}
+          minimumTrackTintColor={colors.primary}
+          maximumTrackTintColor={colors.outline}
+          thumbTintColor={colors.primary}
+          {...slider}
+        />
+        {ends && (
+          <View style={styles.sliderEnds}>
+            <Text style={ui.secondary}>{ends[0]}</Text>
+            <Text style={ui.secondary}>{ends[1]}</Text>
+          </View>
+        )}
+      </View>
+    </Findable>
   );
 
   // A sheet's top: the handle, the title and a close button. Dragging it down
@@ -853,15 +961,7 @@ export default function SettingsScreen({ navigation }) {
         : t('settings.translationModeOfflineTitle');
   const lastAutoBackup = autoBackup.files.length ? autoBackup.files[autoBackup.files.length - 1] : null;
 
-  const pageTitles = {
-    appearance: t('settings.appearance'),
-    feeds: t('tab.feeds'),
-    reading: t('settings.sectionReading'),
-    translation: t('settings.sectionTranslation'),
-    widget: t('settings.sectionWidget'),
-    data: t('settings.sectionData'),
-    about: t('settings.sectionAbout'),
-  };
+  const pageTitles = Object.fromEntries(Object.entries(PAGE_TITLE_KEYS).map(([name, key]) => [name, t(key)]));
   const summaries = {
     appearance: join([
       modeLabel,
@@ -919,28 +1019,136 @@ export default function SettingsScreen({ navigation }) {
   const renderCategories = () => (
     <>
       <ListCard>
-        {categoryRow('appearance', 'color-palette-outline', pageTitles.appearance, summaries.appearance, () => setPage('appearance'), tourAppearanceRef)}
-        {categoryRow('feeds', 'newspaper-outline', pageTitles.feeds, summaries.feeds, () => setPage('feeds'))}
-        {categoryRow('reading', 'book-outline', pageTitles.reading, summaries.reading, () => setPage('reading'))}
-        {categoryRow('translation', 'language-outline', pageTitles.translation, summaries.translation, () => setPage('translation'))}
-        {Platform.OS === 'android' && categoryRow('widget', 'apps-outline', pageTitles.widget, summaries.widget, () => setPage('widget'))}
+        {categoryRow('appearance', PAGE_ICONS.appearance, pageTitles.appearance, summaries.appearance, () => setPage('appearance'), tourAppearanceRef)}
+        {categoryRow('feeds', PAGE_ICONS.feeds, pageTitles.feeds, summaries.feeds, () => setPage('feeds'))}
+        {categoryRow('reading', PAGE_ICONS.reading, pageTitles.reading, summaries.reading, () => setPage('reading'))}
+        {categoryRow('translation', PAGE_ICONS.translation, pageTitles.translation, summaries.translation, () => setPage('translation'))}
+        {Platform.OS === 'android' && categoryRow('widget', PAGE_ICONS.widget, pageTitles.widget, summaries.widget, () => setPage('widget'))}
       </ListCard>
       <View style={styles.group}>
         <ListCard>
-          {categoryRow('data', 'save-outline', pageTitles.data, summaries.data, () => setPage('data'), tourDataRef)}
+          {categoryRow('data', PAGE_ICONS.data, pageTitles.data, summaries.data, () => setPage('data'), tourDataRef)}
         </ListCard>
       </View>
       <View style={styles.group}>
         <ListCard>
-          {categoryRow('tour', 'compass-outline', t('settings.appTour'), t('settings.appTourDesc'), () => tour?.startTour())}
-          {categoryRow('whatsNew', 'sparkles-outline', t('settings.whatsNew'), t('settings.whatsNewDesc'), () => tour?.setWhatsNewOpen(true))}
+          {categoryRow('tour', PAGE_ICONS.tour, t('settings.appTour'), t('settings.appTourDesc'), () => tour?.startTour())}
+          {categoryRow('whatsNew', PAGE_ICONS.whatsNew, t('settings.whatsNew'), t('settings.whatsNewDesc'), () => tour?.setWhatsNewOpen(true))}
         </ListCard>
       </View>
       <View style={styles.group}>
         <ListCard>
-          {categoryRow('about', 'information-circle-outline', pageTitles.about, summaries.about, () => setPage('about'))}
+          {categoryRow('about', PAGE_ICONS.about, pageTitles.about, summaries.about, () => setPage('about'))}
         </ListCard>
       </View>
+    </>
+  );
+
+  // ---- The search above the list
+
+  const renderSearchField = () => (
+    <View style={styles.searchField}>
+      <Ionicons name="search" size={20} color={colors.textSecondary} />
+      <TextInput
+        style={styles.searchInput}
+        value={query}
+        onChangeText={setQuery}
+        placeholder={t('settings.searchPlaceholder')}
+        placeholderTextColor={colors.textSecondary}
+        autoCapitalize="none"
+        autoCorrect={false}
+        returnKeyType="search"
+      />
+      {query.length > 0 && (
+        <TouchableOpacity
+          onPress={() => setQuery('')}
+          accessibilityLabel={t('settings.searchClear')}
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+        >
+          <Ionicons name="close-circle" size={20} color={colors.textSecondary} />
+        </TouchableOpacity>
+      )}
+    </View>
+  );
+
+  // The rows this device has, each with the words a search compares, in the
+  // app's language and (in other languages) in English
+  const findRows = () => {
+    const available = { android: Platform.OS === 'android', autoBackup: autoBackupAvailable };
+    const showing = { darkPossible: themeMode !== 'light', autoScroll: autoScrollEnabled, reduceMotion, autoBackup: autoBackup.enabled };
+    const inEnglish = language !== 'en';
+    const entries = SEARCH_ROWS.filter((row) => !row.only || available[row.only]).map((row) => {
+      const titleKey = row.title || PAGE_TITLE_KEYS[row.page];
+      const keys = [titleKey, ...(row.words || []), row.section, row.id && PAGE_TITLE_KEYS[row.page]].filter(Boolean);
+      const names = row.names || [];
+      return {
+        row,
+        hidden: !!row.when && !showing[row.when],
+        title: t(titleKey),
+        texts: [...keys.map((key) => t(key)), ...names],
+        ...(inEnglish && {
+          englishTitle: tStatic(titleKey, 'en'),
+          englishTexts: [...keys.map((key) => tStatic(key, 'en')), ...names],
+        }),
+      };
+    });
+    return searchEntries(entries, query);
+  };
+
+  // A result opens its page at its row, or at the row it shows under while
+  // that one is off; the list's own rows do what they do there
+  const openResult = ({ row, hidden }) => {
+    Keyboard.dismiss();
+    if (row.action === 'tour') {
+      setQuery('');
+      tour?.startTour();
+    } else if (row.action === 'whatsNew') {
+      tour?.setWhatsNewOpen(true);
+    } else {
+      setPage(row.page);
+      if (row.id) setFindRequest({ id: hidden ? row.under : row.id, glow: true });
+    }
+  };
+
+  // A result: its page's icon, its name, and where it is (a page says what
+  // is set on it, as in the list)
+  const resultRow = (entry) => {
+    const { row, hidden, title } = entry;
+    const under = hidden ? SEARCH_ROWS_BY_ID[row.under] : null;
+    const where = row.action ? t(row.words[0])
+      : row.id ? join([pageTitles[row.page], row.section && t(row.section), under && t(under.title)])
+        : summaries[row.page];
+    return (
+      <TouchableOpacity
+        key={row.id || row.action || row.page}
+        style={styles.categoryRow}
+        onPress={() => openResult(entry)}
+        activeOpacity={0.7}
+      >
+        <View style={ui.iconCircle}>
+          <Ionicons name={PAGE_ICONS[row.action || row.page]} size={19} color={colors.accentInk} />
+        </View>
+        <View style={styles.flexText}>
+          <Text style={ui.rowTitle} numberOfLines={2}>{title}</Text>
+          {!!where && <Text style={[ui.secondary, styles.hint]} numberOfLines={1}>{where}</Text>}
+        </View>
+        {chevron}
+      </TouchableOpacity>
+    );
+  };
+
+  const renderResults = () => {
+    const results = findRows();
+    if (results.length === 0) {
+      return <Text style={[ui.secondaryOnWash, styles.searchEmpty]}>{t('settings.searchNoResults')}</Text>;
+    }
+    return <ListCard>{results.map(resultRow)}</ListCard>;
+  };
+
+  const renderList = () => (
+    <>
+      {renderSearchField()}
+      {query.trim() ? renderResults() : renderCategories()}
     </>
   );
 
@@ -949,37 +1157,45 @@ export default function SettingsScreen({ navigation }) {
   const renderAppearance = () => (
     <ListCard>
       {/* System follows the phone while the app is open */}
-      <View style={styles.block}>
-        <Segmented
-          framed
-          options={[
-            { value: 'system', label: t('settings.modeSystem'), icon: (c) => <Ionicons name="contrast-outline" size={15} color={c} /> },
-            { value: 'light', label: t('settings.modeLight'), icon: (c) => <Ionicons name="sunny-outline" size={15} color={c} /> },
-            { value: 'dark', label: t('settings.modeDark'), icon: (c) => <Ionicons name="moon-outline" size={15} color={c} /> },
-          ]}
-          value={themeMode}
-          onChange={setThemeMode}
-        />
-      </View>
+      <Findable id="theme">
+        <View style={styles.block}>
+          <Segmented
+            framed
+            options={[
+              { value: 'system', label: t('settings.modeSystem'), icon: (c) => <Ionicons name="contrast-outline" size={15} color={c} /> },
+              { value: 'light', label: t('settings.modeLight'), icon: (c) => <Ionicons name="sunny-outline" size={15} color={c} /> },
+              { value: 'dark', label: t('settings.modeDark'), icon: (c) => <Ionicons name="moon-outline" size={15} color={c} /> },
+            ]}
+            value={themeMode}
+            onChange={setThemeMode}
+          />
+        </View>
+      </Findable>
       {/* Two colors: the main color is what you tap, the accent what to notice */}
-      <View style={styles.block}>
-        <Text style={ui.rowTitle}>{t('settings.mainColor')}</Text>
-        <Text style={[ui.secondary, styles.hint]}>{t('settings.mainColorHint')}</Text>
-        {renderSwatches(paletteIndex, setPalette)}
-      </View>
-      <View style={styles.block}>
-        <Text style={ui.rowTitle}>{t('settings.accentColor')}</Text>
-        <Text style={[ui.secondary, styles.hint]}>{t('settings.accentColorHint')}</Text>
-        {renderSwatches(accentIndex, setAccent)}
-      </View>
+      <Findable id="mainColor">
+        <View style={styles.block}>
+          <Text style={ui.rowTitle}>{t('settings.mainColor')}</Text>
+          <Text style={[ui.secondary, styles.hint]}>{t('settings.mainColorHint')}</Text>
+          {renderSwatches(paletteIndex, setPalette)}
+        </View>
+      </Findable>
+      <Findable id="accentColor">
+        <View style={styles.block}>
+          <Text style={ui.rowTitle}>{t('settings.accentColor')}</Text>
+          <Text style={[ui.secondary, styles.hint]}>{t('settings.accentColorHint')}</Text>
+          {renderSwatches(accentIndex, setAccent)}
+        </View>
+      </Findable>
       {themeMode !== 'light' && (
         <SettingItem
+          findId="amoledBlack"
           title={t('settings.amoledBlack')}
           description={t('settings.amoledBlackDesc')}
           rightElement={<ThemedSwitch value={amoledBlack} onValueChange={toggleAmoledBlack} />}
         />
       )}
       <SettingItem
+        findId="appLanguage"
         title={t('language.appTitle')}
         description={getAppLanguage(language).nativeLabel}
         onPress={() => setShowAppLangPicker(true)}
@@ -991,27 +1207,32 @@ export default function SettingsScreen({ navigation }) {
   const renderFeeds = () => (
     <ListCard>
       <SettingItem
+        findId="autoRefresh"
         title={t('settings.autoRefresh')}
         description={t('settings.autoRefreshDesc')}
         rightElement={<ThemedSwitch value={autoRefresh} onValueChange={updateAutoRefresh} />}
       />
       <SettingItem
+        findId="showImages"
         title={t('settings.showImages')}
         description={t('settings.showImagesDesc')}
         rightElement={<ThemedSwitch value={showImages} onValueChange={updateShowImages} />}
       />
       <SettingItem
+        findId="articleAge"
         title={t('settings.articleAgeFilter')}
         description={maxArticleAge === 0 ? t('settings.articleAgeFilterNoLimitDesc') : t('settings.articleAgeFilterDesc', { period: getArticleAgeLabel(maxArticleAge) })}
         onPress={() => setShowArticleAgePicker(true)}
         rightElement={chevron}
       />
       <SettingItem
+        findId="readingPosition"
         title={t('settings.readingPositionInFeeds')}
         description={t('settings.readingPositionInFeedsDesc')}
         rightElement={<ThemedSwitch value={showReadingPositionInFeeds} onValueChange={updateShowReadingPositionInFeeds} />}
       />
       <SettingItem
+        findId="dimRead"
         title={t('settings.dimReadArticles')}
         description={t('settings.dimReadArticlesDesc')}
         rightElement={<ThemedSwitch value={dimReadArticles} onValueChange={updateDimReadArticles} />}
@@ -1025,12 +1246,14 @@ export default function SettingsScreen({ navigation }) {
       <SectionTitle title={t('settings.sectionSwipeActions')} />
       <ListCard>
         <SettingItem
+          findId="swipeRight"
           title={t('settings.swipeRight')}
           description={swipeActionTitle(swipeRightAction)}
           onPress={() => setSwipePicker('right')}
           rightElement={chevron}
         />
         <SettingItem
+          findId="swipeLeft"
           title={t('settings.swipeLeft')}
           description={swipeActionTitle(swipeLeftAction)}
           onPress={() => setSwipePicker('left')}
@@ -1044,29 +1267,34 @@ export default function SettingsScreen({ navigation }) {
     <>
       <ListCard>
         <SettingItem
+          findId="readingFont"
           title={t('settings.readingFont')}
           description={getReadingFont(readingFont).label || t(getReadingFont(readingFont).labelKey)}
           onPress={() => setShowFontPicker(true)}
           rightElement={chevron}
         />
         <SettingItem
+          findId="openReader"
           title={t('settings.openReaderDirectly')}
           description={t('settings.openReaderDirectlyDesc')}
           rightElement={<ThemedSwitch value={skipArticleView} onValueChange={updateSkipArticleView} />}
         />
         {/* The reader's own markers, so with the reader's settings */}
         <SettingItem
+          findId="bookmarks"
           title={t('settings.bookmarkIndicators')}
           description={t('settings.bookmarkIndicatorsDesc')}
           rightElement={<ThemedSwitch value={showBookmarkIndicators} onValueChange={updateShowBookmarkIndicators} />}
         />
         <SettingItem
+          findId="autoScroll"
           title={t('settings.autoScroll')}
           description={t('settings.autoScrollDesc')}
           rightElement={<ThemedSwitch value={autoScrollEnabled} onValueChange={updateAutoScrollEnabled} />}
         />
         {autoScrollEnabled && (
           <SettingItem
+            findId="autoScrollDelay"
             title={t('settings.autoScrollDelay')}
             description={t('settings.autoScrollDelayValue', { count: formatNumber(autoScrollDelay) })}
             onPress={() => setShowAutoScrollDelayPicker(true)}
@@ -1074,6 +1302,7 @@ export default function SettingsScreen({ navigation }) {
           />
         )}
         {autoScrollEnabled && renderSlider({
+          findId: 'autoScrollSpeed',
           title: t('settings.autoScrollSpeed'),
           valueLabel: t('settings.percent', { value: formatNumber(autoScrollSpeed) }),
           ends: [t('settings.speedSlow'), t('settings.speedFast')],
@@ -1085,39 +1314,45 @@ export default function SettingsScreen({ navigation }) {
         })}
         {autoScrollEnabled && (
           <SettingItem
+            findId="keepAwake"
             title={t('settings.keepAwake')}
             description={t('settings.keepAwakeDesc')}
             rightElement={<ThemedSwitch value={keepAwakeEnabled} onValueChange={updateKeepAwakeEnabled} />}
           />
         )}
         <SettingItem
+          findId="rotation"
           title={t('settings.screenRotation')}
           description={t('settings.screenRotationDesc')}
           rightElement={<ThemedSwitch value={allowRotation} onValueChange={updateAllowRotation} />}
         />
         <SettingItem
+          findId="reduceMotion"
           title={t('settings.reduceMotion')}
           description={t('settings.reduceMotionDesc')}
           rightElement={<ThemedSwitch value={reduceMotion} onValueChange={updateReduceMotion} />}
         />
         {/* What the cues show: dots at the sides, or a horizon with them */}
         {reduceMotion && (
-          <View style={styles.block}>
-            <Text style={ui.rowTitle}>{t('settings.motionCues')}</Text>
-            <Text style={[ui.secondary, styles.hint]}>{t('settings.motionCuesHint')}</Text>
-            <Segmented
-              framed
-              style={styles.cuesChoice}
-              options={[
-                { value: 'dots', label: t('settings.motionCuesDots') },
-                { value: 'horizon', label: t('settings.motionCuesHorizon') },
-              ]}
-              value={motionCuesStyle}
-              onChange={updateMotionCuesStyle}
-            />
-          </View>
+          <Findable id="motionCues">
+            <View style={styles.block}>
+              <Text style={ui.rowTitle}>{t('settings.motionCues')}</Text>
+              <Text style={[ui.secondary, styles.hint]}>{t('settings.motionCuesHint')}</Text>
+              <Segmented
+                framed
+                style={styles.cuesChoice}
+                options={[
+                  { value: 'dots', label: t('settings.motionCuesDots') },
+                  { value: 'horizon', label: t('settings.motionCuesHorizon') },
+                ]}
+                value={motionCuesStyle}
+                onChange={updateMotionCuesStyle}
+              />
+            </View>
+          </Findable>
         )}
         <SettingItem
+          findId="reminder"
           title={t('settings.readingReminder')}
           description={readingReminder ? t('settings.readingReminderOnDesc') : t('settings.readingReminderOffDesc')}
           rightElement={<ThemedSwitch value={readingReminder} onValueChange={updateReadingReminder} />}
@@ -1127,6 +1362,7 @@ export default function SettingsScreen({ navigation }) {
       <SectionTitle title={t('settings.sectionReadAloud')} />
       <ListCard>
         {renderSlider({
+          findId: 'speechSpeed',
           title: t('settings.speechSpeed'),
           valueLabel: t('settings.speedMultiplier', { rate: formatNumber(speechRate) }),
           // The speed is the value this card sets: in main ink
@@ -1143,6 +1379,7 @@ export default function SettingsScreen({ navigation }) {
       <SectionTitle title={t('settings.sectionAmbientSounds')} />
       <ListCard>
         <SettingItem
+          findId="autoPlay"
           title={t('settings.autoPlayStartup')}
           description={autoPlay ? t('settings.autoPlayOnDesc', { sound: currentSound ? t(currentSound.nameKey) : t('settings.lastSound') }) : t('settings.autoPlayOffDesc')}
           onPress={() => setAutoPlay(!autoPlay)}
@@ -1155,6 +1392,7 @@ export default function SettingsScreen({ navigation }) {
   const renderTranslation = () => (
     <ListCard>
       <SettingItem
+        findId="translationMode"
         title={t('settings.translationMode')}
         description={
           translationMode === TRANSLATION_MODES.AUTO ? t('settings.translationModeAutoDesc') :
@@ -1165,17 +1403,20 @@ export default function SettingsScreen({ navigation }) {
         rightElement={chevron}
       />
       <SettingItem
+        findId="defaultLanguage"
         title={t('settings.defaultLanguage')}
         description={t('settings.defaultLanguageDesc', { language: getDisplayName(targetLangCode) })}
         onPress={() => setShowLangPicker(true)}
         rightElement={chevron}
       />
       <SettingItem
+        findId="autoTranslate"
         title={t('settings.autoTranslate')}
         description={t('settings.autoTranslateDesc', { language: getDisplayName(targetLangCode) })}
         rightElement={<ThemedSwitch value={autoTranslate} onValueChange={updateAutoTranslate} />}
       />
       <SettingItem
+        findId="models"
         title={t('settings.downloadedModels')}
         description={t('settings.downloadedModelsDesc')}
         onPress={handleOpenModelManager}
@@ -1187,56 +1428,65 @@ export default function SettingsScreen({ navigation }) {
   const renderWidget = () => (
     <ListCard>
       <SettingItem
+        findId="addWidget"
         title={t('settings.addWidget')}
         description={t('settings.addWidgetDesc')}
         onPress={handleAddWidget}
         rightElement={<Ionicons name="add-circle-outline" size={22} color={colors.mainInk} />}
       />
       <SettingItem
+        findId="widgetArticles"
         title={t('settings.widgetArticles')}
         description={widgetSourceLabel}
         onPress={() => setShowWidgetSourcePicker(true)}
         rightElement={chevron}
       />
       <SettingItem
+        findId="widgetFeed"
         title={t('settings.widgetFeed')}
         description={widgetFeedLabel}
         onPress={() => setShowWidgetFeedPicker(true)}
         rightElement={chevron}
       />
       <SettingItem
+        findId="widgetSlideshow"
         title={t('settings.widgetSlideshow')}
         description={t('settings.widgetSlideshowDesc', { time: slideSecondsLabel(widgetSlideSeconds) })}
         onPress={() => setShowWidgetSpeedPicker(true)}
         rightElement={chevron}
       />
       {/* A widget taller than about four rows: a list, or one article at a time */}
-      <View style={styles.block}>
-        <Text style={ui.rowTitle}>{t('settings.widgetTall')}</Text>
-        <Text style={[ui.secondary, styles.hint]}>{t('settings.widgetTallHint')}</Text>
-        <Segmented
-          framed
-          style={styles.cuesChoice}
-          options={[
-            { value: 'list', label: t('settings.widgetTallList') },
-            { value: 'article', label: t('settings.widgetTallArticle') },
-          ]}
-          value={widgetTallLayout}
-          onChange={handleWidgetTallLayoutChange}
-        />
-      </View>
+      <Findable id="widgetTall">
+        <View style={styles.block}>
+          <Text style={ui.rowTitle}>{t('settings.widgetTall')}</Text>
+          <Text style={[ui.secondary, styles.hint]}>{t('settings.widgetTallHint')}</Text>
+          <Segmented
+            framed
+            style={styles.cuesChoice}
+            options={[
+              { value: 'list', label: t('settings.widgetTallList') },
+              { value: 'article', label: t('settings.widgetTallArticle') },
+            ]}
+            value={widgetTallLayout}
+            onChange={handleWidgetTallLayoutChange}
+          />
+        </View>
+      </Findable>
       <SettingItem
+        findId="widgetTheme"
         title={t('settings.widgetTheme')}
         description={widgetThemeLabel}
         onPress={() => setShowWidgetThemePicker(true)}
         rightElement={chevron}
       />
       <SettingItem
+        findId="widgetImages"
         title={t('settings.widgetImages')}
         description={t('settings.widgetImagesDesc')}
         rightElement={<ThemedSwitch value={widgetShowImages} onValueChange={handleWidgetShowImagesChange} />}
       />
       {renderSlider({
+        findId: 'widgetOpacity',
         title: t('settings.widgetOpacity'),
         valueLabel: t('settings.percent', { value: formatNumber(widgetOpacity) }),
         minimumValue: 20,
@@ -1253,12 +1503,14 @@ export default function SettingsScreen({ navigation }) {
     <>
       <ListCard>
         <SettingItem
+          findId="backup"
           title={t('settings.backupData')}
           description={t('settings.backupDataDesc')}
           onPress={handleBackupData}
           rightElement={<Ionicons name="push-outline" size={20} color={colors.mainInk} />}
         />
         <SettingItem
+          findId="restore"
           title={t('settings.restoreData')}
           description={t('settings.restoreDataDesc')}
           onPress={handleRestoreData}
@@ -1266,6 +1518,7 @@ export default function SettingsScreen({ navigation }) {
         />
         {autoBackupAvailable && (
           <SettingItem
+            findId="autoBackup"
             title={t('backup.autoBackup')}
             description={
               !autoBackup.enabled ? t('backup.autoBackupDesc')
@@ -1277,6 +1530,7 @@ export default function SettingsScreen({ navigation }) {
         )}
         {autoBackupAvailable && autoBackup.enabled && (
           <SettingItem
+            findId="backupFolder"
             title={t('backup.folder')}
             description={autoBackup.folder ? folderNameOf(autoBackup.folder.uri) : t('backup.folderAppStorage')}
             onPress={handleChangeBackupFolder}
@@ -1287,12 +1541,14 @@ export default function SettingsScreen({ navigation }) {
       <View style={styles.group}>
         <ListCard>
           <SettingItem
+            findId="reset"
             title={t('settings.resetTitle')}
             description={t('settings.resetSettingsDesc')}
             onPress={handleResetSettings}
             rightElement={<Ionicons name="refresh-outline" size={20} color={colors.mainInk} />}
           />
           <SettingItem
+            findId="clearAll"
             title={t('settings.clearAllData')}
             description={t('settings.clearAllDataDesc')}
             onPress={handleClearAllData}
@@ -1311,16 +1567,19 @@ export default function SettingsScreen({ navigation }) {
           description={t('settings.aboutTagline')}
         />
         <SettingItem
+          findId="version"
           title={t('settings.version')}
           description={APP_VERSION.version}
         />
         <SettingItem
+          findId="developer"
           title={t('settings.developer')}
           description="SeMo Lab"
           onPress={handleOpenWebsite}
           rightElement={<Ionicons name="open-outline" size={20} color={colors.mainInk} />}
         />
         <SettingItem
+          findId="privacy"
           title={t('settings.privacy')}
           description={t('settings.privacyDesc')}
           onPress={() => handleOpenWebsite('https://semo-lab.com/feedwell/privacy-policy/')}
@@ -1328,7 +1587,9 @@ export default function SettingsScreen({ navigation }) {
         />
       </ListCard>
 
-      <SectionTitle title={t('settings.sectionTesters')} />
+      <Findable id="testers">
+        <SectionTitle title={t('settings.sectionTesters')} />
+      </Findable>
       <View style={[ui.card, styles.testersCard]}>
         <TesterItem isNote={true}>{t('settings.testersThankYou')}</TesterItem>
         <TesterItem>Amir Arsalan Serajoddin Mirghaed</TesterItem>
@@ -1344,9 +1605,9 @@ export default function SettingsScreen({ navigation }) {
         <TesterItem>Ulas Altun</TesterItem>
       </View>
 
-      <View onLayout={anchorPlace('moreApps')}>
+      <Findable id="moreApps">
         <SectionTitle title={t('settings.sectionMoreApps')} />
-      </View>
+      </Findable>
       <ListCard>
         {SEMO_LAB_APPS.map((app) => (
           <SettingItem
@@ -1410,8 +1671,22 @@ export default function SettingsScreen({ navigation }) {
         </Text>
       </View>
 
-      <ScrollView ref={scrollRef} key={page || 'list'} style={styles.content} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        {page ? pages[page]() : renderCategories()}
+      <ScrollView
+        ref={scrollRef}
+        key={page || 'list'}
+        style={styles.content}
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+        // A result takes the first tap while the keyboard is up, and
+        // scrolling the results puts the keyboard away
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+      >
+        <FindContext.Provider value={findContext}>
+          <View ref={pageContentRef} collapsable={false}>
+            {page ? pages[page]() : renderList()}
+          </View>
+        </FindContext.Provider>
       </ScrollView>
 
       {/* Default Language Picker Modal */}
@@ -1950,28 +2225,100 @@ export default function SettingsScreen({ navigation }) {
   );
 }
 
+// A page opening at one of its rows (findContext in SettingsScreen)
+const FindContext = createContext(null);
+
+// A row a page can open at. Once the page has laid it out, it measures its
+// place on the page, and the page scrolls there. For a search result it glows
+// in the main tint for a moment, behind its text, so the eye finds it.
+function Findable({ id, children }) {
+  const find = useContext(FindContext);
+  const { theme } = useTheme();
+  const ref = useRef(null);
+  const laidOut = useRef(false);
+  const handled = useRef(null);
+  const glow = useRef(new Animated.Value(0)).current;
+  const [glowing, setGlowing] = useState(false);
+  const request = id && find?.request?.id === id ? find.request : null;
+
+  const locate = useCallback(() => {
+    const content = find?.contentRef.current;
+    if (!request || handled.current === request || !ref.current || !content) return;
+    handled.current = request;
+    ref.current.measureLayout(
+      content,
+      (x, y) => {
+        find.arrive(request, y);
+        if (!request.glow) return;
+        setGlowing(true);
+        glow.setValue(0);
+        Animated.sequence([
+          Animated.timing(glow, { toValue: 1, duration: 250, useNativeDriver: true }),
+          Animated.delay(1200),
+          Animated.timing(glow, { toValue: 0, duration: 700, useNativeDriver: true }),
+        ]).start(() => setGlowing(false));
+      },
+      () => find.arrive(request, null)
+    );
+  }, [find, request, glow]);
+
+  // A row that was on screen before the request measures on the next frame;
+  // a new one waits for its first layout
+  useEffect(() => {
+    if (!request || !laidOut.current) return undefined;
+    const frame = requestAnimationFrame(locate);
+    return () => cancelAnimationFrame(frame);
+  }, [request, locate]);
+
+  const onLayout = () => {
+    laidOut.current = true;
+    locate();
+  };
+
+  if (!id) return children;
+  return (
+    <View ref={ref} collapsable={false} onLayout={onLayout}>
+      {glowing && (
+        <Animated.View
+          pointerEvents="none"
+          style={[findStyles.glow, { backgroundColor: theme.colors.mainTint, opacity: glow }]}
+        />
+      )}
+      {children}
+    </View>
+  );
+}
+
+const findStyles = StyleSheet.create({
+  // Across the row and a little into the card's sides, rounded inside its corners
+  glow: { position: 'absolute', top: 2, bottom: 2, left: -8, right: -8, borderRadius: 12 },
+});
+
 // A row of a card in Settings: a title, a line under it, and an optional
-// control or icon at the end. The card draws the hairlines between rows.
-function SettingItem({ title, tag, description, onPress, rightElement }) {
+// control or icon at the end. The card draws the hairlines between rows. A
+// search finds it by findId.
+function SettingItem({ title, tag, description, onPress, rightElement, findId }) {
   const ui = useUi();
   const { isRTL } = useTranslation();
   const styles = useStyles(isRTL);
   return (
-    <TouchableOpacity style={styles.settingItem} onPress={onPress} disabled={!onPress} activeOpacity={0.7}>
-      <View style={styles.flexText}>
-        {tag ? (
-          // A small tag beside the name, in the accent colors (a sibling's sale)
-          <View style={styles.titleWithTag}>
+    <Findable id={findId}>
+      <TouchableOpacity style={styles.settingItem} onPress={onPress} disabled={!onPress} activeOpacity={0.7}>
+        <View style={styles.flexText}>
+          {tag ? (
+            // A small tag beside the name, in the accent colors (a sibling's sale)
+            <View style={styles.titleWithTag}>
+              <Text style={ui.rowTitle}>{title}</Text>
+              <Text style={styles.tag}>{tag}</Text>
+            </View>
+          ) : (
             <Text style={ui.rowTitle}>{title}</Text>
-            <Text style={styles.tag}>{tag}</Text>
-          </View>
-        ) : (
-          <Text style={ui.rowTitle}>{title}</Text>
-        )}
-        {!!description && <Text style={[ui.secondary, styles.hint]}>{description}</Text>}
-      </View>
-      {rightElement}
-    </TouchableOpacity>
+          )}
+          {!!description && <Text style={[ui.secondary, styles.hint]}>{description}</Text>}
+        </View>
+        {rightElement}
+      </TouchableOpacity>
+    </Findable>
   );
 }
 
@@ -2014,6 +2361,32 @@ const useStyles = makeStyles(({ colors: c }, isRTL) => {
     },
     group: {
       marginTop: 12,
+    },
+    // The search above the list, drawn like the Feeds and Saved searches
+    searchField: {
+      flexDirection: row,
+      alignItems: 'center',
+      gap: 8,
+      marginBottom: 12,
+      paddingHorizontal: 16,
+      minHeight: 48,
+      backgroundColor: c.surface,
+      borderRadius: RADIUS.round,
+      borderWidth: 1,
+      borderColor: c.border,
+    },
+    searchInput: {
+      ...TYPE.body,
+      flex: 1,
+      fontSize: 15,
+      color: c.text,
+      paddingVertical: 8,
+      textAlign,
+      writingDirection: isRTL ? 'rtl' : 'ltr',
+    },
+    searchEmpty: {
+      textAlign: 'center',
+      paddingVertical: 24,
     },
     sheetSection: {
       paddingHorizontal: 20,

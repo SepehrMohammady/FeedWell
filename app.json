@@ -2,10 +2,10 @@
   "expo": {
     "name": "FeedWell",
     "slug": "feedwell",
-    "version": "1.21.3",
+    "version": "1.21.4",
     "sdkVersion": "54.0.0",
     "orientation": "default",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/icon-dark-wash.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
@@ -22,9 +22,9 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "monochromeImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "foregroundImage": "./assets/adaptive-icon-light.png",
+        "backgroundImage": "./assets/adaptive-icon-wash.png",
+        "monochromeImage": "./assets/adaptive-icon.png"
       },
       "edgeToEdgeEnabled": true,
       "package": "com.feedwell.app",
@@ -33,7 +33,7 @@
         "ACCESS_NETWORK_STATE",
         "POST_NOTIFICATIONS"
       ],
-      "versionCode": 150
+      "versionCode": 151
     },
     "web": {
       "favicon": "./assets/favicon.png",

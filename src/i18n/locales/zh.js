@@ -447,7 +447,7 @@ export default {
   "settings.version": "版本",
   "settings.developer": "开发者",
   "settings.privacy": "隐私",
-  "settings.privacyDesc": "不收集或分享任何数据",
+  "settings.privacyDesc": "SeMo Lab 什么都不收集",
   "settings.sectionMoreApps": "SeMo Lab 的更多应用",
   "settings.appLedgerWellDesc": "记录个人借贷往来，支持多种货币。",
   "settings.appThinkWellDesc": "离线 AI 聊天。本地模型，完全私密。",
@@ -640,12 +640,6 @@ export default {
   "feedFilter.clear": "清除筛选",
   "feedFilter.noMatchTitle": "没有符合的文章",
   "feedFilter.noMatchBody": "试试其他选项，或清除筛选。",
-  // 1.21.2: a site's feed found from a pasted website address, through the feed links the page lists
-  "whatsNew.findFeedTitle": "查找网站的订阅源",
-  "whatsNew.findFeedBody": "粘贴网站地址后，FeedWell 现在会读取网站自己列出的订阅源链接，因此能在多得多的网站上找到订阅源。",
-  // 1.21.2: feeds with small XML errors (two from NASA) that never refreshed
-  "whatsNew.feedFixTitle": "无法刷新的订阅源",
-  "whatsNew.feedFixBody": "部分订阅源带有小错误，例如 NASA 的两个订阅源，以前从未刷新成功。现在可以了。",
   // 1.21.3: an address typed without https:// (npr.org) gets it added
   "whatsNew.shortAddressTitle": "更短的地址",
   "whatsNew.shortAddressBody": "输入网站地址时可以省略 https://，例如 npr.org，FeedWell 会自动补上。",
@@ -655,4 +649,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "提醒只来一次",
   "whatsNew.oneReminderBody": "阅读提醒有时会收到两次。现在只会收到一次。",
+  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  "settings.searchPlaceholder": "搜索设置...",
+  "settings.searchNoResults": "没有符合的设置",
+  "settings.searchClear": "清除搜索",
+  "settings.theme": "主题",
+  // 1.21.4: Settings search
+  "whatsNew.settingsSearchTitle": "在设置中搜索",
+  "whatsNew.settingsSearchBody": "设置顶部现在有搜索框。输入一个词，点按结果即可直接前往该设置。",
+  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  "whatsNew.newIconTitle": "新图标",
+  "whatsNew.newIconBody": "FeedWell 换了新图标：深色背景上的浅灰色标志。如果你使用主题图标，它看起来和以前一样。",
 };

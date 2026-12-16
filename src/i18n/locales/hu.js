@@ -484,7 +484,7 @@ export default {
   "settings.version": "Verzió",
   "settings.developer": "Fejlesztő",
   "settings.privacy": "Adatvédelem",
-  "settings.privacyDesc": "Nem gyűjtünk és nem osztunk meg adatokat",
+  "settings.privacyDesc": "A SeMo Lab semmit sem gyűjt",
   "settings.sectionMoreApps": "Továbbiak a SeMo Labtől",
   "settings.appLedgerWellDesc": "Kövesd a személyes tartozásaidat és követeléseidet, több pénznemben.",
   "settings.appThinkWellDesc": "Offline MI-csevegés. Helyi modellek, teljes adatvédelem.",
@@ -694,12 +694,6 @@ export default {
   "feedFilter.clear": "Szűrők törlése",
   "feedFilter.noMatchTitle": "Nincs találat",
   "feedFilter.noMatchBody": "Próbálj más választást, vagy töröld a szűrőket.",
-  // 1.21.2: a site's feed found from a pasted website address, through the feed links the page lists
-  "whatsNew.findFeedTitle": "A webhely forrásának megkeresése",
-  "whatsNew.findFeedBody": "Illessz be egy webhelycímet, és a FeedWell most sokkal több webhelyen megtalálja a forrását, mert elolvassa a webhely által megadott forráshivatkozásokat.",
-  // 1.21.2: feeds with small XML errors (two from NASA) that never refreshed
-  "whatsNew.feedFixTitle": "Források, amelyek nem frissültek",
-  "whatsNew.feedFixBody": "Néhány apró hibát tartalmazó forrás, például kettő a NASA-tól, sosem frissült. Most már frissül.",
   // 1.21.3: an address typed without https:// (npr.org) gets it added
   "whatsNew.shortAddressTitle": "Rövidebb címek",
   "whatsNew.shortAddressBody": "Írd be egy webhely címét https:// nélkül, például npr.org, és a FeedWell kiegészíti helyetted.",
@@ -709,4 +703,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "Egyszerre egy emlékeztető",
   "whatsNew.oneReminderBody": "Az olvasási emlékeztető néha kétszer jött meg. Most már csak egyszer jön.",
+  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  "settings.searchPlaceholder": "Keresés a beállításokban...",
+  "settings.searchNoResults": "Nincs egyező beállítás",
+  "settings.searchClear": "Keresés törlése",
+  "settings.theme": "Téma",
+  // 1.21.4: Settings search
+  "whatsNew.settingsSearchTitle": "Keresés a Beállításokban",
+  "whatsNew.settingsSearchBody": "A Beállítások tetején most keresőmező van. Írj be egy szót, és koppints egy találatra, hogy egyenesen ahhoz a beállításhoz juss.",
+  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  "whatsNew.newIconTitle": "Új ikon",
+  "whatsNew.newIconBody": "A FeedWell új ikont kapott: világosszürke logó sötét háttéren. Ha témás ikonokat használsz, ugyanúgy néz ki, mint eddig.",
 };

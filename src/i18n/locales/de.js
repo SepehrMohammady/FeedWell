@@ -484,7 +484,7 @@ export default {
   "settings.version": "Version",
   "settings.developer": "Entwickler",
   "settings.privacy": "Datenschutz",
-  "settings.privacyDesc": "Es werden keine Daten erfasst oder weitergegeben",
+  "settings.privacyDesc": "SeMo Lab erfasst nichts",
   "settings.sectionMoreApps": "Mehr von SeMo Lab",
   "settings.appLedgerWellDesc": "Persönliche Schulden und Forderungen im Blick, in mehreren Währungen.",
   "settings.appThinkWellDesc": "Offline-KI-Chat. Lokale Modelle, vollständig privat.",
@@ -694,12 +694,6 @@ export default {
   "feedFilter.clear": "Filter löschen",
   "feedFilter.noMatchTitle": "Keine passenden Artikel",
   "feedFilter.noMatchBody": "Wählen Sie etwas anderes oder löschen Sie die Filter.",
-  // 1.21.2: a site's feed found from a pasted website address, through the feed links the page lists
-  "whatsNew.findFeedTitle": "Den Feed einer Website finden",
-  "whatsNew.findFeedBody": "Fügen Sie eine Website-Adresse ein, und FeedWell findet den Feed jetzt auf viel mehr Websites, weil es die Feed-Links liest, die die Website selbst angibt.",
-  // 1.21.2: feeds with small XML errors (two from NASA) that never refreshed
-  "whatsNew.feedFixTitle": "Feeds, die sich nicht aktualisierten",
-  "whatsNew.feedFixBody": "Manche Feeds mit einem kleinen Fehler, etwa zwei von der NASA, wurden nie aktualisiert. Jetzt klappt es.",
   // 1.21.3: an address typed without https:// (npr.org) gets it added
   "whatsNew.shortAddressTitle": "Kürzere Adressen",
   "whatsNew.shortAddressBody": "Geben Sie die Adresse einer Website ohne https:// ein, etwa npr.org, und FeedWell ergänzt es für Sie.",
@@ -709,4 +703,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "Nur eine Erinnerung",
   "whatsNew.oneReminderBody": "Die Leseerinnerung kam manchmal doppelt. Jetzt kommt sie nur einmal.",
+  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  "settings.searchPlaceholder": "Einstellungen durchsuchen...",
+  "settings.searchNoResults": "Keine passenden Einstellungen",
+  "settings.searchClear": "Suche löschen",
+  "settings.theme": "Design",
+  // 1.21.4: Settings search
+  "whatsNew.settingsSearchTitle": "Suche in den Einstellungen",
+  "whatsNew.settingsSearchBody": "Oben in den Einstellungen gibt es jetzt ein Suchfeld. Geben Sie ein Wort ein und tippen Sie auf ein Ergebnis, um direkt zu dieser Einstellung zu gelangen.",
+  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  "whatsNew.newIconTitle": "Ein neues Symbol",
+  "whatsNew.newIconBody": "FeedWell hat ein neues Symbol: das Logo in Hellgrau auf dunklem Hintergrund. Mit designbasierten Symbolen sieht es aus wie bisher.",
 };

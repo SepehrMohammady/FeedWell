@@ -447,7 +447,7 @@ export default {
   "settings.version": "เวอร์ชัน",
   "settings.developer": "ผู้พัฒนา",
   "settings.privacy": "ความเป็นส่วนตัว",
-  "settings.privacyDesc": "ไม่มีการเก็บหรือแบ่งปันข้อมูล",
+  "settings.privacyDesc": "SeMo Lab ไม่เก็บรวบรวมสิ่งใดเลย",
   "settings.sectionMoreApps": "แอปอื่นจาก SeMo Lab",
   "settings.appLedgerWellDesc": "ติดตามหนี้และเงินให้ยืมส่วนตัว รองรับหลายสกุลเงิน",
   "settings.appThinkWellDesc": "แชต AI แบบออฟไลน์ โมเดลในเครื่อง เป็นส่วนตัวเต็มที่",
@@ -640,12 +640,6 @@ export default {
   "feedFilter.clear": "ล้างตัวกรอง",
   "feedFilter.noMatchTitle": "ไม่มีบทความที่ตรงกัน",
   "feedFilter.noMatchBody": "ลองเลือกอย่างอื่น หรือล้างตัวกรอง",
-  // 1.21.2: a site's feed found from a pasted website address, through the feed links the page lists
-  "whatsNew.findFeedTitle": "การค้นหาฟีดของเว็บไซต์",
-  "whatsNew.findFeedBody": "วางที่อยู่เว็บไซต์ แล้ว FeedWell จะหาฟีดเจอในเว็บไซต์มากขึ้นอีกมาก เพราะตอนนี้อ่านลิงก์ฟีดที่เว็บไซต์ระบุไว้เอง",
-  // 1.21.2: feeds with small XML errors (two from NASA) that never refreshed
-  "whatsNew.feedFixTitle": "ฟีดที่ไม่รีเฟรช",
-  "whatsNew.feedFixBody": "ฟีดบางรายการที่มีข้อผิดพลาดเล็กน้อย เช่น ฟีดสองรายการของ NASA ไม่เคยรีเฟรชเลย ตอนนี้รีเฟรชได้แล้ว",
   // 1.21.3: an address typed without https:// (npr.org) gets it added
   "whatsNew.shortAddressTitle": "ที่อยู่ที่สั้นลง",
   "whatsNew.shortAddressBody": "พิมพ์ที่อยู่เว็บไซต์โดยไม่ต้องมี https:// เช่น npr.org แล้ว FeedWell จะเติมให้เอง",
@@ -655,4 +649,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "เตือนครั้งเดียว",
   "whatsNew.oneReminderBody": "การเตือนให้อ่านเคยมาซ้ำสองครั้ง ตอนนี้มาเพียงครั้งเดียว",
+  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  "settings.searchPlaceholder": "ค้นหาการตั้งค่า...",
+  "settings.searchNoResults": "ไม่มีการตั้งค่าที่ตรงกัน",
+  "settings.searchClear": "ล้างการค้นหา",
+  "settings.theme": "ธีม",
+  // 1.21.4: Settings search
+  "whatsNew.settingsSearchTitle": "ค้นหาในการตั้งค่า",
+  "whatsNew.settingsSearchBody": "ตอนนี้ด้านบนของการตั้งค่ามีช่องค้นหาแล้ว พิมพ์คำแล้วแตะผลลัพธ์เพื่อไปยังการตั้งค่านั้นได้ทันที",
+  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  "whatsNew.newIconTitle": "ไอคอนใหม่",
+  "whatsNew.newIconBody": "FeedWell มีไอคอนใหม่ เป็นโลโก้สีเทาอ่อนบนพื้นหลังสีเข้ม หากใช้ไอคอนตามธีม ไอคอนจะดูเหมือนเดิม",
 };

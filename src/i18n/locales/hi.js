@@ -464,7 +464,7 @@ export default {
   "settings.version": "संस्करण",
   "settings.developer": "डेवलपर",
   "settings.privacy": "गोपनीयता",
-  "settings.privacyDesc": "कोई डेटा एकत्र या साझा नहीं किया जाता",
+  "settings.privacyDesc": "SeMo Lab कुछ भी एकत्र नहीं करता",
   "settings.sectionMoreApps": "SeMo Lab के और ऐप",
   "settings.appLedgerWellDesc": "निजी उधार और लेनदारी का हिसाब रखें, कई मुद्राओं में।",
   "settings.appThinkWellDesc": "ऑफ़लाइन AI चैट। लोकल मॉडल, पूरी तरह निजी।",
@@ -669,12 +669,6 @@ export default {
   "feedFilter.clear": "फ़िल्टर साफ़ करें",
   "feedFilter.noMatchTitle": "कोई लेख मेल नहीं खाता",
   "feedFilter.noMatchBody": "दूसरे विकल्प आज़माएँ, या फ़िल्टर साफ़ करें।",
-  // 1.21.2: a site's feed found from a pasted website address, through the feed links the page lists
-  "whatsNew.findFeedTitle": "साइट का फ़ीड ढूँढ़ना",
-  "whatsNew.findFeedBody": "किसी वेबसाइट का पता पेस्ट करें, और FeedWell अब कहीं ज़्यादा साइटों पर उसका फ़ीड ढूँढ़ लेता है, क्योंकि वह साइट के अपने बताए फ़ीड लिंक पढ़ता है।",
-  // 1.21.2: feeds with small XML errors (two from NASA) that never refreshed
-  "whatsNew.feedFixTitle": "फ़ीड जो ताज़ा नहीं होते थे",
-  "whatsNew.feedFixBody": "छोटी-सी गड़बड़ी वाले कुछ फ़ीड, जैसे NASA के दो फ़ीड, कभी ताज़ा नहीं होते थे। अब होते हैं।",
   // 1.21.3: an address typed without https:// (npr.org) gets it added
   "whatsNew.shortAddressTitle": "छोटे पते",
   "whatsNew.shortAddressBody": "किसी साइट का पता https:// के बिना लिखें, जैसे npr.org, और FeedWell उसे अपने-आप जोड़ देता है।",
@@ -684,4 +678,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "एक बार में एक अनुस्मारक",
   "whatsNew.oneReminderBody": "पढ़ने का अनुस्मारक कभी-कभी दो बार आता था। अब यह एक ही बार आता है।",
+  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  "settings.searchPlaceholder": "सेटिंग्स खोजें...",
+  "settings.searchNoResults": "कोई सेटिंग मेल नहीं खाती",
+  "settings.searchClear": "खोज साफ़ करें",
+  "settings.theme": "थीम",
+  // 1.21.4: Settings search
+  "whatsNew.settingsSearchTitle": "सेटिंग्स में खोज",
+  "whatsNew.settingsSearchBody": "अब सेटिंग्स में सबसे ऊपर खोजने का बॉक्स है। कोई शब्द लिखें और किसी नतीजे पर टैप करके सीधे उस सेटिंग पर पहुँचें।",
+  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  "whatsNew.newIconTitle": "नया आइकन",
+  "whatsNew.newIconBody": "FeedWell का आइकन नया है: गहरे बैकग्राउंड पर हल्के स्लेटी रंग का लोगो। अगर आप थीम वाले आइकन इस्तेमाल करते हैं, तो यह पहले जैसा दिखता है।",
 };

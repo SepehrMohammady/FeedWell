@@ -484,7 +484,7 @@ export default {
   "settings.version": "Version",
   "settings.developer": "Udvikler",
   "settings.privacy": "Privatliv",
-  "settings.privacyDesc": "Ingen data indsamles eller deles",
+  "settings.privacyDesc": "SeMo Lab indsamler intet",
   "settings.sectionMoreApps": "Mere fra SeMo Lab",
   "settings.appLedgerWellDesc": "Hold styr på personlig gæld og tilgodehavender, i flere valutaer.",
   "settings.appThinkWellDesc": "AI-chat offline. Lokale modeller, helt privat.",
@@ -694,12 +694,6 @@ export default {
   "feedFilter.clear": "Ryd filtre",
   "feedFilter.noMatchTitle": "Ingen artikler passer",
   "feedFilter.noMatchBody": "Prøv andre valg, eller ryd filtrene.",
-  // 1.21.2: a site's feed found from a pasted website address, through the feed links the page lists
-  "whatsNew.findFeedTitle": "Find en sides feed",
-  "whatsNew.findFeedBody": "Indsæt en webadresse, og FeedWell finder nu feedet på mange flere sider ved at læse de feedlinks, siden selv angiver.",
-  // 1.21.2: feeds with small XML errors (two from NASA) that never refreshed
-  "whatsNew.feedFixTitle": "Feeds, der ikke blev opdateret",
-  "whatsNew.feedFixBody": "Nogle feeds med en lille fejl, som to fra NASA, blev aldrig opdateret. Det bliver de nu.",
   // 1.21.3: an address typed without https:// (npr.org) gets it added
   "whatsNew.shortAddressTitle": "Kortere adresser",
   "whatsNew.shortAddressBody": "Skriv en sides adresse uden https://, fx npr.org, så tilføjer FeedWell det for dig.",
@@ -709,4 +703,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "Én påmindelse ad gangen",
   "whatsNew.oneReminderBody": "Læsepåmindelsen kunne komme to gange. Nu kommer den én gang.",
+  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  "settings.searchPlaceholder": "Søg i indstillinger...",
+  "settings.searchNoResults": "Ingen indstillinger passer",
+  "settings.searchClear": "Ryd søgning",
+  "settings.theme": "Tema",
+  // 1.21.4: Settings search
+  "whatsNew.settingsSearchTitle": "Søg i Indstillinger",
+  "whatsNew.settingsSearchBody": "Øverst i Indstillinger er der nu et søgefelt. Skriv et ord, og tryk på et resultat for at gå direkte til den indstilling.",
+  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  "whatsNew.newIconTitle": "Et nyt ikon",
+  "whatsNew.newIconBody": "FeedWell har fået et nyt ikon: logoet i lysegråt på en mørk baggrund. Bruger du ikoner med tema, ser det ud som før.",
 };

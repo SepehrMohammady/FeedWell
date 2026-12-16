@@ -485,7 +485,7 @@ export default {
   "settings.version": "Versão",
   "settings.developer": "Programador",
   "settings.privacy": "Privacidade",
-  "settings.privacyDesc": "Nenhum dado é recolhido ou partilhado",
+  "settings.privacyDesc": "A SeMo Lab não recolhe nada",
   "settings.sectionMoreApps": "Mais da SeMo Lab",
   "settings.appLedgerWellDesc": "Acompanhe dívidas e créditos pessoais, em várias moedas.",
   "settings.appThinkWellDesc": "Chat de IA offline. Modelos locais, totalmente privado.",
@@ -695,12 +695,6 @@ export default {
   "feedFilter.clear": "Limpar filtros",
   "feedFilter.noMatchTitle": "Nenhum artigo corresponde",
   "feedFilter.noMatchBody": "Experimente outras opções ou limpe os filtros.",
-  // 1.21.2: a site's feed found from a pasted website address, through the feed links the page lists
-  "whatsNew.findFeedTitle": "Encontrar o feed de um site",
-  "whatsNew.findFeedBody": "Cole o endereço de um site e o FeedWell encontra agora o feed em muitos mais sites, ao ler as ligações de feed que o próprio site indica.",
-  // 1.21.2: feeds with small XML errors (two from NASA) that never refreshed
-  "whatsNew.feedFixTitle": "Feeds que não se atualizavam",
-  "whatsNew.feedFixBody": "Alguns feeds com um pequeno erro, como dois da NASA, nunca se atualizavam. Agora já se atualizam.",
   // 1.21.3: an address typed without https:// (npr.org) gets it added
   "whatsNew.shortAddressTitle": "Endereços mais curtos",
   "whatsNew.shortAddressBody": "Escreva o endereço de um site sem https://, como npr.org, e o FeedWell acrescenta-o por si.",
@@ -710,4 +704,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "Um lembrete de cada vez",
   "whatsNew.oneReminderBody": "O lembrete de leitura podia chegar duas vezes. Agora chega só uma.",
+  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  "settings.searchPlaceholder": "Pesquisar definições...",
+  "settings.searchNoResults": "Nenhuma definição corresponde",
+  "settings.searchClear": "Limpar pesquisa",
+  "settings.theme": "Tema",
+  // 1.21.4: Settings search
+  "whatsNew.settingsSearchTitle": "Pesquisa nas Definições",
+  "whatsNew.settingsSearchBody": "As Definições têm agora um campo de pesquisa no topo. Escreva uma palavra e toque num resultado para ir diretamente a essa definição.",
+  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  "whatsNew.newIconTitle": "Um ícone novo",
+  "whatsNew.newIconBody": "O FeedWell tem um ícone novo: o logótipo em cinzento-claro sobre um fundo escuro. Se usar ícones temáticos, fica como antes.",
 };

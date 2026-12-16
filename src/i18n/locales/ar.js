@@ -485,7 +485,7 @@ export default {
   "settings.version": "الإصدار",
   "settings.developer": "المطوّر",
   "settings.privacy": "الخصوصية",
-  "settings.privacyDesc": "لا يتم جمع أي بيانات أو مشاركتها",
+  "settings.privacyDesc": "لا تجمع SeMo Lab أي شيء",
   "settings.sectionMoreApps": "المزيد من SeMo Lab",
   "settings.appLedgerWellDesc": "تتبّع الديون والمستحقات الشخصية، بعملات متعددة.",
   "settings.appThinkWellDesc": "دردشة ذكاء اصطناعي دون اتصال. نماذج محلية وخصوصية تامة.",
@@ -724,12 +724,6 @@ export default {
   "feedFilter.clear": "مسح عوامل التصفية",
   "feedFilter.noMatchTitle": "لا توجد مقالات مطابقة",
   "feedFilter.noMatchBody": "جرّب خيارات أخرى، أو امسح عوامل التصفية.",
-  // 1.21.2: a site's feed found from a pasted website address, through the feed links the page lists
-  "whatsNew.findFeedTitle": "العثور على خلاصة الموقع",
-  "whatsNew.findFeedBody": "الصق عنوان موقع، وسيجد FeedWell الآن خلاصته في مواقع أكثر بكثير، لأنه يقرأ روابط الخلاصات التي يذكرها الموقع نفسه.",
-  // 1.21.2: feeds with small XML errors (two from NASA) that never refreshed
-  "whatsNew.feedFixTitle": "خلاصات تعذّر تحديثها",
-  "whatsNew.feedFixBody": "بعض الخلاصات التي فيها خطأ بسيط، مثل خلاصتين من ناسا، لم يكن تحديثها ينجح أبدًا. صار ينجح الآن.",
   // 1.21.3: an address typed without https:// (npr.org) gets it added
   "whatsNew.shortAddressTitle": "عناوين أقصر",
   "whatsNew.shortAddressBody": "اكتب عنوان الموقع دون https://، مثل npr.org، وسيضيفه FeedWell لك.",
@@ -739,4 +733,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "تذكير واحد فقط",
   "whatsNew.oneReminderBody": "كان تذكير القراءة يصل أحيانًا مرتين. صار يصل مرة واحدة.",
+  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  "settings.searchPlaceholder": "البحث في الإعدادات...",
+  "settings.searchNoResults": "لا توجد إعدادات مطابقة",
+  "settings.searchClear": "مسح البحث",
+  "settings.theme": "السمة",
+  // 1.21.4: Settings search
+  "whatsNew.settingsSearchTitle": "البحث في الإعدادات",
+  "whatsNew.settingsSearchBody": "صار في أعلى الإعدادات حقل للبحث. اكتب كلمة واضغط على نتيجة لتنتقل مباشرة إلى ذلك الإعداد.",
+  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  "whatsNew.newIconTitle": "أيقونة جديدة",
+  "whatsNew.newIconBody": "صارت لـ FeedWell أيقونة جديدة: الشعار باللون الرمادي الفاتح على خلفية داكنة. وإذا كنت تستخدم الأيقونات بألوان الهاتف، فستبدو كما كانت.",
 };

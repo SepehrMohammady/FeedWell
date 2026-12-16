@@ -484,7 +484,7 @@ export default {
   "settings.version": "Bersyon",
   "settings.developer": "Developer",
   "settings.privacy": "Privacy",
-  "settings.privacyDesc": "Walang data na kinokolekta o ibinabahagi",
+  "settings.privacyDesc": "Walang kinokolekta ang SeMo Lab",
   "settings.sectionMoreApps": "Iba pa mula sa SeMo Lab",
   "settings.appLedgerWellDesc": "Subaybayan ang personal na utang at pautang, sa iba't ibang currency.",
   "settings.appThinkWellDesc": "Offline na AI chat. Mga lokal na model, ganap na pribado.",
@@ -694,12 +694,6 @@ export default {
   "feedFilter.clear": "I-clear ang mga filter",
   "feedFilter.noMatchTitle": "Walang tugmang artikulo",
   "feedFilter.noMatchBody": "Sumubok ng ibang pagpipilian, o i-clear ang mga filter.",
-  // 1.21.2: a site's feed found from a pasted website address, through the feed links the page lists
-  "whatsNew.findFeedTitle": "Paghahanap ng feed ng site",
-  "whatsNew.findFeedBody": "Mag-paste ng address ng website at mahahanap na ng FeedWell ang feed nito sa mas maraming site, dahil binabasa na nito ang mga link ng feed na inililista mismo ng site.",
-  // 1.21.2: feeds with small XML errors (two from NASA) that never refreshed
-  "whatsNew.feedFixTitle": "Mga feed na hindi nare-refresh",
-  "whatsNew.feedFixBody": "Hindi kailanman na-refresh ang ilang feed na may maliit na mali, gaya ng dalawa mula sa NASA. Nare-refresh na ang mga ito ngayon.",
   // 1.21.3: an address typed without https:// (npr.org) gets it added
   "whatsNew.shortAddressTitle": "Mas maiikling address",
   "whatsNew.shortAddressBody": "I-type ang address ng site nang walang https://, gaya ng npr.org, at idadagdag ito ng FeedWell para sa iyo.",
@@ -709,4 +703,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "Isang paalala lang",
   "whatsNew.oneReminderBody": "Maaaring dumating nang dalawang beses ang Paalala sa Pagbabasa. Isang beses na lang ito darating ngayon.",
+  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  "settings.searchPlaceholder": "Maghanap sa mga setting...",
+  "settings.searchNoResults": "Walang tugmang setting",
+  "settings.searchClear": "I-clear ang paghahanap",
+  "settings.theme": "Theme",
+  // 1.21.4: Settings search
+  "whatsNew.settingsSearchTitle": "Paghahanap sa Mga Setting",
+  "whatsNew.settingsSearchBody": "May search field na sa itaas ng Mga Setting. Mag-type ng salita at i-tap ang isang resulta para direktang pumunta sa setting na iyon.",
+  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  "whatsNew.newIconTitle": "Bagong icon",
+  "whatsNew.newIconBody": "May bagong icon ang FeedWell: ang logo na kulay light gray sa madilim na background. Kung gumagamit ka ng themed icons, mukha itong gaya ng dati.",
 };

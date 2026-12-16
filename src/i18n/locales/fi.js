@@ -484,7 +484,7 @@ export default {
   "settings.version": "Versio",
   "settings.developer": "Kehittäjä",
   "settings.privacy": "Tietosuoja",
-  "settings.privacyDesc": "Tietoja ei kerätä eikä jaeta",
+  "settings.privacyDesc": "SeMo Lab ei kerää mitään",
   "settings.sectionMoreApps": "Lisää SeMo Labilta",
   "settings.appLedgerWellDesc": "Pidä kirjaa henkilökohtaisista veloista ja saatavista usealla valuutalla.",
   "settings.appThinkWellDesc": "Offline-tekoälychat. Paikalliset mallit, täysin yksityinen.",
@@ -694,12 +694,6 @@ export default {
   "feedFilter.clear": "Tyhjennä suodattimet",
   "feedFilter.noMatchTitle": "Ei osuvia artikkeleita",
   "feedFilter.noMatchBody": "Kokeile muita valintoja tai tyhjennä suodattimet.",
-  // 1.21.2: a site's feed found from a pasted website address, through the feed links the page lists
-  "whatsNew.findFeedTitle": "Sivuston syötteen löytäminen",
-  "whatsNew.findFeedBody": "Liitä verkkosivun osoite, niin FeedWell löytää nyt syötteen paljon useammalta sivustolta, koska se lukee sivuston itse ilmoittamat syötelinkit.",
-  // 1.21.2: feeds with small XML errors (two from NASA) that never refreshed
-  "whatsNew.feedFixTitle": "Syötteet, jotka eivät päivittyneet",
-  "whatsNew.feedFixBody": "Jotkin syötteet, joissa on pieni virhe, kuten kaksi NASAn syötettä, eivät koskaan päivittyneet. Nyt ne päivittyvät.",
   // 1.21.3: an address typed without https:// (npr.org) gets it added
   "whatsNew.shortAddressTitle": "Lyhyemmät osoitteet",
   "whatsNew.shortAddressBody": "Kirjoita sivuston osoite ilman https://-alkua, esimerkiksi npr.org, niin FeedWell lisää sen puolestasi.",
@@ -709,4 +703,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "Yksi muistutus kerrallaan",
   "whatsNew.oneReminderBody": "Lukumuistutus saattoi tulla kahdesti. Nyt se tulee kerran.",
+  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  "settings.searchPlaceholder": "Hae asetuksista...",
+  "settings.searchNoResults": "Ei osuvia asetuksia",
+  "settings.searchClear": "Tyhjennä haku",
+  "settings.theme": "Teema",
+  // 1.21.4: Settings search
+  "whatsNew.settingsSearchTitle": "Haku asetuksissa",
+  "whatsNew.settingsSearchBody": "Asetusten yläreunassa on nyt hakukenttä. Kirjoita sana ja napauta tulosta, niin pääset suoraan siihen asetukseen.",
+  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  "whatsNew.newIconTitle": "Uusi kuvake",
+  "whatsNew.newIconBody": "FeedWellillä on uusi kuvake: logo vaaleanharmaana tummalla taustalla. Jos käytät teemakuvakkeita, se näyttää samalta kuin ennen.",
 };

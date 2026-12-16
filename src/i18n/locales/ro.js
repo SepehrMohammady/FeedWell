@@ -484,7 +484,7 @@ export default {
   "settings.version": "Versiune",
   "settings.developer": "Dezvoltator",
   "settings.privacy": "Confidențialitate",
-  "settings.privacyDesc": "Nu colectăm și nu partajăm date",
+  "settings.privacyDesc": "SeMo Lab nu colectează nimic",
   "settings.sectionMoreApps": "Mai multe de la SeMo Lab",
   "settings.appLedgerWellDesc": "Ține evidența datoriilor și creanțelor personale, în mai multe valute.",
   "settings.appThinkWellDesc": "Chat AI offline. Modele locale, complet privat.",
@@ -703,12 +703,6 @@ export default {
   "feedFilter.clear": "Șterge filtrele",
   "feedFilter.noMatchTitle": "Niciun articol nu se potrivește",
   "feedFilter.noMatchBody": "Încearcă alte opțiuni sau șterge filtrele.",
-  // 1.21.2: a site's feed found from a pasted website address, through the feed links the page lists
-  "whatsNew.findFeedTitle": "Găsirea fluxului unui site",
-  "whatsNew.findFeedBody": "Lipește adresa unui site, iar FeedWell găsește acum fluxul pe mult mai multe site-uri, citind linkurile de flux pe care le indică site-ul însuși.",
-  // 1.21.2: feeds with small XML errors (two from NASA) that never refreshed
-  "whatsNew.feedFixTitle": "Fluxuri care nu se actualizau",
-  "whatsNew.feedFixBody": "Unele fluxuri cu o mică eroare, cum ar fi două de la NASA, nu se actualizau niciodată. Acum se actualizează.",
   // 1.21.3: an address typed without https:// (npr.org) gets it added
   "whatsNew.shortAddressTitle": "Adrese mai scurte",
   "whatsNew.shortAddressBody": "Scrie adresa unui site fără https://, de exemplu npr.org, iar FeedWell îl adaugă pentru tine.",
@@ -718,4 +712,15 @@ export default {
   // 1.21.3: the reading reminder was scheduled twice and could arrive twice
   "whatsNew.oneReminderTitle": "Un singur memento",
   "whatsNew.oneReminderBody": "Mementoul pentru lectură putea veni de două ori. Acum vine o singură dată.",
+  // 1.21.4: the search above the Settings list; Theme names System, Light and Dark in its results
+  "settings.searchPlaceholder": "Caută în setări...",
+  "settings.searchNoResults": "Nicio setare nu se potrivește",
+  "settings.searchClear": "Șterge căutarea",
+  "settings.theme": "Temă",
+  // 1.21.4: Settings search
+  "whatsNew.settingsSearchTitle": "Căutare în Setări",
+  "whatsNew.settingsSearchBody": "În partea de sus a Setărilor există acum un câmp de căutare. Scrie un cuvânt și atinge un rezultat ca să ajungi direct la setarea respectivă.",
+  // 1.21.4: the new app icon, the logo in light gray on the dark wash
+  "whatsNew.newIconTitle": "O pictogramă nouă",
+  "whatsNew.newIconBody": "FeedWell are o pictogramă nouă: sigla în gri deschis pe un fundal închis. Dacă folosești pictograme tematice, arată ca înainte.",
 };
