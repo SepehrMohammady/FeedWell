@@ -672,10 +672,14 @@ export default {
   "settings.opmlNoFeeds": "Bu OPML dosyasında hiç akış bulunamadı.",
   // 1.23.0: OPML import and export
   "whatsNew.opmlTitle": "OPML içe ve dışa aktarma",
-  "whatsNew.opmlBody": "Verileri Geri Yükle artık başka bir okuyucunun OPML dosyasındaki akışları da ekliyor, OPML Olarak Dışa Aktar da senin akışlarını her okuyucu için kaydediyor.",
+  "whatsNew.opmlBody": "Akış Ekle ve Verileri Geri Yükle artık başka bir okuyucunun OPML dosyasını alıp içindeki akışları ekliyor, OPML Olarak Dışa Aktar da senin akışlarını her okuyucu için kaydediyor.",
   // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
   "whatsNew.articleAgeBody": "Makale Yaşı Filtresi'nde artık 1 gün ve 1 hafta da var, böylece yalnızca en yeni haberler kalır.",
   // 1.23.0: changing the app language no longer asks ML Kit about the offline model
   "whatsNew.mlKitTitle": "ML Kit daha seyrek çalışıyor",
   "whatsNew.mlKitBody": "Uygulama dilini değiştirmek artık çevrimdışı çeviri modeli aramıyor. Google'ın ML Kit'i yalnızca çeviri yaptığında veya İndirilen Modeller'i açtığında çalışıyor.",
+  // 1.23.0: OPML import from Add Feed too (its dialogs are Restore Data's, settings.opml*)
+  "addFeed.opmlTitle": "OPML İçe Aktar",
+  "addFeed.opmlDescription": "Başka bir RSS okuyucusunun dışa aktardığı OPML dosyasındaki tüm akışları ekle",
+  "addFeed.notOpml": "Bu dosyadan hiç akış okunamadı. Başka bir RSS okuyucusunun dışa aktardığı bir OPML dosyası seçin.",
 };

@@ -719,10 +719,14 @@ export default {
   'settings.opmlNoFeeds': 'No feeds were found in this OPML file.',
   // 1.23.0: OPML import and export
   'whatsNew.opmlTitle': 'OPML import and export',
-  'whatsNew.opmlBody': "Restore Data now also adds the feeds from another reader's OPML file, and Export as OPML saves yours for any reader.",
+  'whatsNew.opmlBody': "Add Feed and Restore Data now take another reader's OPML file and add its feeds, and Export as OPML saves yours for any reader.",
   // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
   'whatsNew.articleAgeBody': 'The Article Age Filter now also offers 1 day and 1 week, to keep only the latest news.',
   // 1.23.0: changing the app language no longer asks ML Kit about the offline model
   'whatsNew.mlKitTitle': 'ML Kit runs less often',
   'whatsNew.mlKitBody': "Changing the app language no longer checks for an offline translation model. Google's ML Kit now runs only when you translate or open Downloaded Models.",
+  // 1.23.0: OPML import from Add Feed too (its dialogs are Restore Data's, settings.opml*)
+  'addFeed.opmlTitle': 'Import OPML',
+  'addFeed.opmlDescription': 'Add every feed from an OPML file exported by another RSS reader',
+  'addFeed.notOpml': 'No feeds could be read from this file. Choose an OPML file exported by another RSS reader.',
 };

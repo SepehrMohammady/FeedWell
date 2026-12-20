@@ -728,10 +728,14 @@ export default {
   "settings.opmlNoFeeds": "У цьому файлі OPML не знайдено жодної стрічки.",
   // 1.23.0: OPML import and export
   "whatsNew.opmlTitle": "Імпорт і експорт OPML",
-  "whatsNew.opmlBody": "Відновлення даних тепер додає й стрічки з файлу OPML іншого читача, а Експорт в OPML зберігає ваші стрічки для будь-якого читача.",
+  "whatsNew.opmlBody": "Додавання стрічки й Відновлення даних тепер приймають файл OPML іншого читача та додають його стрічки, а Експорт в OPML зберігає ваші стрічки для будь-якого читача.",
   // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
   "whatsNew.articleAgeBody": "У фільтрі за віком статей тепер є 1 день і 1 тиждень, щоб лишалися тільки свіжі новини.",
   // 1.23.0: changing the app language no longer asks ML Kit about the offline model
   "whatsNew.mlKitTitle": "ML Kit запускається рідше",
   "whatsNew.mlKitBody": "Зміна мови застосунку більше не шукає офлайн-модель перекладу. ML Kit від Google запускається, лише коли ви перекладаєте або відкриваєте Завантажені моделі.",
+  // 1.23.0: OPML import from Add Feed too (its dialogs are Restore Data's, settings.opml*)
+  "addFeed.opmlTitle": "Імпорт OPML",
+  "addFeed.opmlDescription": "Додати всі стрічки з файлу OPML, експортованого іншим RSS-читачем",
+  "addFeed.notOpml": "Не вдалося прочитати стрічки з цього файлу. Виберіть файл OPML, експортований іншим RSS-читачем.",
 };

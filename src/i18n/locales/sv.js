@@ -717,10 +717,14 @@ export default {
   "settings.opmlNoFeeds": "Inga flöden hittades i den här OPML-filen.",
   // 1.23.0: OPML import and export
   "whatsNew.opmlTitle": "Import och export av OPML",
-  "whatsNew.opmlBody": "Återställ data lägger nu också till flödena från en annan läsares OPML-fil, och Exportera som OPML sparar dina till vilken läsare som helst.",
+  "whatsNew.opmlBody": "Lägg till flöde och Återställ data tar nu emot en annan läsares OPML-fil och lägger till dess flöden, och Exportera som OPML sparar dina till vilken läsare som helst.",
   // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
   "whatsNew.articleAgeBody": "Filtret för artikelålder har nu också 1 dag och 1 vecka, så att bara de senaste nyheterna blir kvar.",
   // 1.23.0: changing the app language no longer asks ML Kit about the offline model
   "whatsNew.mlKitTitle": "ML Kit körs mer sällan",
   "whatsNew.mlKitBody": "Byte av appens språk letar inte längre efter en offlinemodell för översättning. Googles ML Kit körs bara när du översätter eller öppnar Nedladdade modeller.",
+  // 1.23.0: OPML import from Add Feed too (its dialogs are Restore Data's, settings.opml*)
+  "addFeed.opmlTitle": "Importera OPML",
+  "addFeed.opmlDescription": "Lägg till alla flöden från en OPML-fil som en annan RSS-läsare har exporterat",
+  "addFeed.notOpml": "Inga flöden kunde läsas från den här filen. Välj en OPML-fil som en annan RSS-läsare har exporterat.",
 };

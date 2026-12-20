@@ -728,10 +728,14 @@ export default {
   "settings.opmlNoFeeds": "В этом файле OPML не найдено ни одной ленты.",
   // 1.23.0: OPML import and export
   "whatsNew.opmlTitle": "Импорт и экспорт OPML",
-  "whatsNew.opmlBody": "Восстановление данных теперь добавляет и ленты из файла OPML другого ридера, а Экспорт в OPML сохраняет ваши ленты для любого ридера.",
+  "whatsNew.opmlBody": "Добавление ленты и Восстановление данных теперь принимают файл OPML другого ридера и добавляют его ленты, а Экспорт в OPML сохраняет ваши ленты для любого ридера.",
   // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
   "whatsNew.articleAgeBody": "В фильтре по возрасту статей теперь есть 1 день и 1 неделя, чтобы оставались только свежие новости.",
   // 1.23.0: changing the app language no longer asks ML Kit about the offline model
   "whatsNew.mlKitTitle": "ML Kit запускается реже",
   "whatsNew.mlKitBody": "Смена языка приложения больше не ищет офлайн-модель перевода. ML Kit от Google запускается, только когда вы переводите или открываете Скачанные модели.",
+  // 1.23.0: OPML import from Add Feed too (its dialogs are Restore Data's, settings.opml*)
+  "addFeed.opmlTitle": "Импорт OPML",
+  "addFeed.opmlDescription": "Добавить все ленты из файла OPML, экспортированного другим RSS-ридером",
+  "addFeed.notOpml": "Не удалось прочитать ленты из этого файла. Выберите файл OPML, экспортированный другим RSS-ридером.",
 };

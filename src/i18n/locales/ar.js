@@ -747,10 +747,14 @@ export default {
   "settings.opmlNoFeeds": "لم يُعثر على أي خلاصات في ملف OPML هذا.",
   // 1.23.0: OPML import and export
   "whatsNew.opmlTitle": "استيراد OPML وتصديره",
-  "whatsNew.opmlBody": "صار خيار استعادة البيانات يضيف أيضًا خلاصات ملف OPML من قارئ آخر، ويحفظ خيار التصدير بصيغة OPML خلاصاتك لأي قارئ.",
+  "whatsNew.opmlBody": "صار خيارا إضافة خلاصة واستعادة البيانات يقبلان ملف OPML من قارئ آخر ويضيفان خلاصاته، ويحفظ خيار التصدير بصيغة OPML خلاصاتك لأي قارئ.",
   // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
   "whatsNew.articleAgeBody": "صار في تصفية عمر المقالات خياران جديدان: يوم واحد وأسبوع واحد، لتبقى أحدث الأخبار فقط.",
   // 1.23.0: changing the app language no longer asks ML Kit about the offline model
   "whatsNew.mlKitTitle": "صار ML Kit يعمل أقل من قبل",
   "whatsNew.mlKitBody": "لم يعد تغيير لغة التطبيق يتحقق من نموذج الترجمة دون اتصال. صار ML Kit من Google يعمل فقط عند الترجمة أو فتح النماذج المنزَّلة.",
+  // 1.23.0: OPML import from Add Feed too (its dialogs are Restore Data's, settings.opml*)
+  "addFeed.opmlTitle": "استيراد OPML",
+  "addFeed.opmlDescription": "أضف كل الخلاصات من ملف OPML صدّره قارئ RSS آخر",
+  "addFeed.notOpml": "تعذّرت قراءة أي خلاصات من هذا الملف. اختر ملف OPML صدّره قارئ RSS آخر.",
 };

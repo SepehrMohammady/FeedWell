@@ -708,10 +708,14 @@ export default {
   "settings.opmlNoFeeds": "Không tìm thấy nguồn cấp nào trong tệp OPML này.",
   // 1.23.0: OPML import and export
   "whatsNew.opmlTitle": "Nhập và xuất OPML",
-  "whatsNew.opmlBody": "Khôi phục dữ liệu giờ thêm được cả nguồn cấp từ tệp OPML của trình đọc khác, và Xuất dạng OPML lưu nguồn cấp của bạn cho mọi trình đọc.",
+  "whatsNew.opmlBody": "Thêm nguồn cấp và Khôi phục dữ liệu giờ nhận tệp OPML của trình đọc khác và thêm các nguồn cấp trong đó, còn Xuất dạng OPML lưu nguồn cấp của bạn cho mọi trình đọc.",
   // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
   "whatsNew.articleAgeBody": "Lọc theo thời gian bài viết giờ có thêm 1 ngày và 1 tuần, để chỉ giữ tin mới nhất.",
   // 1.23.0: changing the app language no longer asks ML Kit about the offline model
   "whatsNew.mlKitTitle": "ML Kit chạy ít hơn",
   "whatsNew.mlKitBody": "Đổi ngôn ngữ ứng dụng không còn kiểm tra gói dịch ngoại tuyến. ML Kit của Google chỉ chạy khi bạn dịch hoặc mở Gói đã tải.",
+  // 1.23.0: OPML import from Add Feed too (its dialogs are Restore Data's, settings.opml*)
+  "addFeed.opmlTitle": "Nhập OPML",
+  "addFeed.opmlDescription": "Thêm mọi nguồn cấp từ tệp OPML mà trình đọc RSS khác đã xuất",
+  "addFeed.notOpml": "Không đọc được nguồn cấp nào từ tệp này. Hãy chọn tệp OPML mà trình đọc RSS khác đã xuất.",
 };

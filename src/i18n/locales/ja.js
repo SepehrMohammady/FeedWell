@@ -708,10 +708,14 @@ export default {
   "settings.opmlNoFeeds": "このOPMLファイルにフィードが見つかりませんでした。",
   // 1.23.0: OPML import and export
   "whatsNew.opmlTitle": "OPMLのインポートとエクスポート",
-  "whatsNew.opmlBody": "「データを復元」でほかのリーダーのOPMLファイルのフィードも追加できるようになり、「OPMLとしてエクスポート」でフィードをどのリーダー用にも保存できます。",
+  "whatsNew.opmlBody": "「フィードを追加」と「データを復元」でほかのリーダーのOPMLファイルを読み込んでフィードを追加できるようになり、「OPMLとしてエクスポート」でフィードをどのリーダー用にも保存できます。",
   // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
   "whatsNew.articleAgeBody": "記事の期間フィルターに1日と1週間が加わり、最新のニュースだけを残せるようになりました。",
   // 1.23.0: changing the app language no longer asks ML Kit about the offline model
   "whatsNew.mlKitTitle": "ML Kitの実行が減りました",
   "whatsNew.mlKitBody": "アプリの言語を変えても、オフライン翻訳モデルを確認しなくなりました。GoogleのML Kitが動くのは、翻訳するときと「ダウンロード済みモデル」を開くときだけです。",
+  // 1.23.0: OPML import from Add Feed too (its dialogs are Restore Data's, settings.opml*)
+  "addFeed.opmlTitle": "OPMLをインポート",
+  "addFeed.opmlDescription": "ほかのRSSリーダーから書き出したOPMLファイルのフィードをすべて追加します",
+  "addFeed.notOpml": "このファイルからフィードを読み込めませんでした。ほかのRSSリーダーから書き出したOPMLファイルを選んでください。",
 };

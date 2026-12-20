@@ -717,10 +717,14 @@ export default {
   "settings.opmlNoFeeds": "Δεν βρέθηκαν ροές σε αυτό το αρχείο OPML.",
   // 1.23.0: OPML import and export
   "whatsNew.opmlTitle": "Εισαγωγή και εξαγωγή OPML",
-  "whatsNew.opmlBody": "Η Επαναφορά δεδομένων προσθέτει τώρα και τις ροές από αρχείο OPML άλλου προγράμματος, και η Εξαγωγή ως OPML αποθηκεύει τις δικές σας για κάθε πρόγραμμα.",
+  "whatsNew.opmlBody": "Η Προσθήκη ροής και η Επαναφορά δεδομένων δέχονται τώρα αρχείο OPML άλλου προγράμματος και προσθέτουν τις ροές του, και η Εξαγωγή ως OPML αποθηκεύει τις δικές σας για κάθε πρόγραμμα.",
   // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
   "whatsNew.articleAgeBody": "Το Φίλτρο παλαιότητας άρθρων προσφέρει τώρα και 1 ημέρα και 1 εβδομάδα, για να μένουν μόνο οι πιο πρόσφατες ειδήσεις.",
   // 1.23.0: changing the app language no longer asks ML Kit about the offline model
   "whatsNew.mlKitTitle": "Το ML Kit εκτελείται πιο σπάνια",
   "whatsNew.mlKitBody": "Η αλλαγή γλώσσας της εφαρμογής δεν ελέγχει πια για μοντέλο μετάφρασης εκτός σύνδεσης. Το ML Kit της Google εκτελείται μόνο όταν μεταφράζετε ή ανοίγετε τα Ληφθέντα μοντέλα.",
+  // 1.23.0: OPML import from Add Feed too (its dialogs are Restore Data's, settings.opml*)
+  "addFeed.opmlTitle": "Εισαγωγή OPML",
+  "addFeed.opmlDescription": "Προσθήκη όλων των ροών από αρχείο OPML που εξήγαγε άλλο πρόγραμμα ανάγνωσης RSS",
+  "addFeed.notOpml": "Δεν ήταν δυνατή η ανάγνωση ροών από αυτό το αρχείο. Επιλέξτε ένα αρχείο OPML που εξήγαγε άλλο πρόγραμμα ανάγνωσης RSS.",
 };

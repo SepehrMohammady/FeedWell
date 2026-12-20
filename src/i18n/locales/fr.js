@@ -717,10 +717,14 @@ export default {
   "settings.opmlNoFeeds": "Aucun flux n'a été trouvé dans ce fichier OPML.",
   // 1.23.0: OPML import and export
   "whatsNew.opmlTitle": "Import et export OPML",
-  "whatsNew.opmlBody": "Restaurer les données ajoute aussi les flux du fichier OPML d'un autre lecteur, et Exporter en OPML enregistre les vôtres pour tout lecteur.",
+  "whatsNew.opmlBody": "Ajouter un flux et Restaurer les données acceptent maintenant le fichier OPML d'un autre lecteur et en ajoutent les flux, et Exporter en OPML enregistre les vôtres pour tout lecteur.",
   // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
   "whatsNew.articleAgeBody": "Le filtre d'ancienneté des articles propose maintenant aussi 1 jour et 1 semaine, pour ne garder que les dernières nouvelles.",
   // 1.23.0: changing the app language no longer asks ML Kit about the offline model
   "whatsNew.mlKitTitle": "ML Kit tourne moins souvent",
   "whatsNew.mlKitBody": "Changer la langue de l'application ne cherche plus de modèle de traduction hors ligne. ML Kit de Google ne tourne que lorsque vous traduisez ou ouvrez Modèles téléchargés.",
+  // 1.23.0: OPML import from Add Feed too (its dialogs are Restore Data's, settings.opml*)
+  "addFeed.opmlTitle": "Importer un OPML",
+  "addFeed.opmlDescription": "Ajouter tous les flux d'un fichier OPML exporté par un autre lecteur RSS",
+  "addFeed.notOpml": "Aucun flux n'a pu être lu dans ce fichier. Choisissez un fichier OPML exporté par un autre lecteur RSS.",
 };

@@ -672,10 +672,14 @@ export default {
   "settings.opmlNoFeeds": "در این فایل OPML هیچ خوراکی پیدا نشد.",
   // 1.23.0: OPML import and export
   "whatsNew.opmlTitle": "وارد کردن و خروجی گرفتن OPML",
-  "whatsNew.opmlBody": "بازیابی داده‌ها حالا خوراک‌های فایل OPML یک خوراک‌خوان دیگر را هم اضافه می‌کند و خروجی OPML خوراک‌های شما را برای هر خوراک‌خوانی ذخیره می‌کند.",
+  "whatsNew.opmlBody": "افزودن خوراک و بازیابی داده‌ها حالا فایل OPML یک خوراک‌خوان دیگر را می‌پذیرند و خوراک‌هایش را اضافه می‌کنند، و خروجی OPML خوراک‌های شما را برای هر خوراک‌خوانی ذخیره می‌کند.",
   // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
   "whatsNew.articleAgeBody": "فیلتر سن مقاله حالا ۱ روز و ۱ هفته را هم دارد، تا فقط تازه‌ترین خبرها بماند.",
   // 1.23.0: changing the app language no longer asks ML Kit about the offline model
   "whatsNew.mlKitTitle": "اجرای کمتر ML Kit",
   "whatsNew.mlKitBody": "تغییر زبان برنامه دیگر سراغ مدل ترجمه آفلاین نمی‌رود. ML Kit گوگل فقط موقع ترجمه یا باز کردن مدل‌های دانلودشده اجرا می‌شود.",
+  // 1.23.0: OPML import from Add Feed too (its dialogs are Restore Data's, settings.opml*)
+  "addFeed.opmlTitle": "وارد کردن OPML",
+  "addFeed.opmlDescription": "همه خوراک‌های یک فایل OPML از خوراک‌خوانی دیگر را اضافه کنید",
+  "addFeed.notOpml": "هیچ خوراکی از این فایل خوانده نشد. یک فایل OPML از خوراک‌خوانی دیگر انتخاب کنید.",
 };

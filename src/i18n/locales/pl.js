@@ -683,10 +683,14 @@ export default {
   "settings.opmlNoFeeds": "W tym pliku OPML nie znaleziono żadnych kanałów.",
   // 1.23.0: OPML import and export
   "whatsNew.opmlTitle": "Import i eksport OPML",
-  "whatsNew.opmlBody": "Przywróć dane dodaje teraz także kanały z pliku OPML innego czytnika, a Eksportuj jako OPML zapisuje Twoje kanały dla dowolnego czytnika.",
+  "whatsNew.opmlBody": "Dodaj kanał i Przywróć dane przyjmują teraz plik OPML z innego czytnika i dodają jego kanały, a Eksportuj jako OPML zapisuje Twoje kanały dla dowolnego czytnika.",
   // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
   "whatsNew.articleAgeBody": "Filtr wieku artykułów ma teraz także 1 dzień i 1 tydzień, żeby zostały tylko najświeższe wiadomości.",
   // 1.23.0: changing the app language no longer asks ML Kit about the offline model
   "whatsNew.mlKitTitle": "ML Kit działa rzadziej",
   "whatsNew.mlKitBody": "Zmiana języka aplikacji nie sprawdza już modelu tłumaczenia offline. ML Kit od Google działa tylko przy tłumaczeniu i w Pobranych modelach.",
+  // 1.23.0: OPML import from Add Feed too (its dialogs are Restore Data's, settings.opml*)
+  "addFeed.opmlTitle": "Importuj OPML",
+  "addFeed.opmlDescription": "Dodaj wszystkie kanały z pliku OPML wyeksportowanego z innego czytnika RSS",
+  "addFeed.notOpml": "Nie udało się odczytać żadnych kanałów z tego pliku. Wybierz plik OPML wyeksportowany z innego czytnika RSS.",
 };

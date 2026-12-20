@@ -708,10 +708,14 @@ export default {
   "settings.opmlNoFeeds": "이 OPML 파일에서 피드를 찾지 못했습니다.",
   // 1.23.0: OPML import and export
   "whatsNew.opmlTitle": "OPML 가져오기와 내보내기",
-  "whatsNew.opmlBody": "이제 데이터 복원에서 다른 리더의 OPML 파일에 있는 피드도 추가하고, OPML로 내보내기로 내 피드를 어떤 리더용으로든 저장합니다.",
+  "whatsNew.opmlBody": "이제 피드 추가와 데이터 복원에서 다른 리더의 OPML 파일을 받아 피드를 추가하고, OPML로 내보내기로 내 피드를 어떤 리더용으로든 저장합니다.",
   // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
   "whatsNew.articleAgeBody": "기사 기간 필터에 1일과 1주가 추가되어 최신 뉴스만 남길 수 있습니다.",
   // 1.23.0: changing the app language no longer asks ML Kit about the offline model
   "whatsNew.mlKitTitle": "ML Kit 실행이 줄었습니다",
   "whatsNew.mlKitBody": "앱 언어를 바꿔도 더 이상 오프라인 번역 모델을 확인하지 않습니다. Google의 ML Kit는 번역하거나 다운로드한 모델을 열 때만 실행됩니다.",
+  // 1.23.0: OPML import from Add Feed too (its dialogs are Restore Data's, settings.opml*)
+  "addFeed.opmlTitle": "OPML 가져오기",
+  "addFeed.opmlDescription": "다른 RSS 리더에서 내보낸 OPML 파일의 피드를 모두 추가합니다",
+  "addFeed.notOpml": "이 파일에서 피드를 읽지 못했습니다. 다른 RSS 리더에서 내보낸 OPML 파일을 선택하세요.",
 };

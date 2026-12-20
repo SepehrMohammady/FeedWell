@@ -717,10 +717,14 @@ export default {
   "settings.opmlNoFeeds": "Der blev ikke fundet nogen feeds i denne OPML-fil.",
   // 1.23.0: OPML import and export
   "whatsNew.opmlTitle": "Import og eksport af OPML",
-  "whatsNew.opmlBody": "Gendan data tilføjer nu også feeds fra en anden læsers OPML-fil, og Eksportér som OPML gemmer dine til enhver læser.",
+  "whatsNew.opmlBody": "Tilføj feed og Gendan data tager nu imod en anden læsers OPML-fil og tilføjer dens feeds, og Eksportér som OPML gemmer dine til enhver læser.",
   // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
   "whatsNew.articleAgeBody": "Filter for artiklers alder har nu også 1 dag og 1 uge, så kun de nyeste nyheder bliver.",
   // 1.23.0: changing the app language no longer asks ML Kit about the offline model
   "whatsNew.mlKitTitle": "ML Kit kører sjældnere",
   "whatsNew.mlKitBody": "Skift af appens sprog tjekker ikke længere efter en offline oversættelsesmodel. Googles ML Kit kører nu kun, når du oversætter eller åbner Downloadede modeller.",
+  // 1.23.0: OPML import from Add Feed too (its dialogs are Restore Data's, settings.opml*)
+  "addFeed.opmlTitle": "Importér OPML",
+  "addFeed.opmlDescription": "Tilføj alle feeds fra en OPML-fil, som en anden RSS-læser har eksporteret",
+  "addFeed.notOpml": "Der kunne ikke læses nogen feeds fra denne fil. Vælg en OPML-fil, som en anden RSS-læser har eksporteret.",
 };

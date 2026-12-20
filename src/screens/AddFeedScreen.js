@@ -13,7 +13,11 @@ import {
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import * as DocumentPicker from 'expo-document-picker';
 import { useFeed } from '../context/FeedContext';
+import { readPickedFile } from '../services/BackupService';
+import { offerOpmlFeeds } from '../services/opmlImport';
+import { looksLikeOpml } from '../utils/opml';
 import { useTheme, makeStyles } from '../context/ThemeContext';
 import { useUi, ListCard, SectionTitle } from '../theme/ui';
 import { FONT, TYPE, RADIUS } from '../theme/type';
@@ -41,7 +45,7 @@ export default function AddFeedScreen({ navigation }) {
   const [url, setUrl] = useState('');
   const [loading, setLoading] = useState(false);
   const [discovering, setDiscovering] = useState(false);
-  const { addFeed, addArticles, feeds, removeFeed, toggleFeedPriority, toggleFeedHidden } = useFeed();
+  const { addFeed, addFeeds, addArticles, feeds, removeFeed, toggleFeedPriority, toggleFeedHidden } = useFeed();
   const { theme } = useTheme();
   const { maxArticleAge, feedRegion, feedRegionUserSet, updateFeedRegion } = useAppSettings();
   const { t, language, isRTL, formatNumber } = useTranslation();
@@ -64,6 +68,44 @@ export default function AddFeedScreen({ navigation }) {
   const handleSelectRegion = (code) => {
     setSelectedRegion(code);
     updateFeedRegion(code); // explicit choice — stops auto-following the app language
+  };
+
+  // Feeds from another reader's OPML file, with the same dialogs as Restore
+  // Data's (services/opmlImport). A file that isn't OPML is turned down here:
+  // a FeedWell backup belongs in Restore Data.
+  const importOpmlBytes = async (bytes) => {
+    if (!looksLikeOpml(bytes)) {
+      setAlertConfig({ visible: true, title: t('addFeed.opmlTitle'), message: t('addFeed.notOpml'), icon: 'alert-circle-outline', buttons: [{ text: t('common.ok') }] });
+      return;
+    }
+    await offerOpmlFeeds(bytes, {
+      feeds, addFeeds, t, formatNumber, setAlertConfig,
+      title: t('addFeed.opmlTitle'),
+      errorKey: 'addFeed.failedToAdd',
+    });
+  };
+
+  const pickOpmlFile = async () => {
+    if (Platform.OS === 'web') {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = '.opml,.xml,text/x-opml,text/xml';
+      input.onchange = async (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (file) await importOpmlBytes(await readPickedFile(file));
+      };
+      input.click();
+      return;
+    }
+    try {
+      // Any type: Android rarely knows .opml, so a stricter type hides the file
+      const result = await DocumentPicker.getDocumentAsync({ type: '*/*', copyToCacheDirectory: true });
+      if (result.canceled || !result.assets || result.assets.length === 0) return;
+      await importOpmlBytes(await readPickedFile(result.assets[0].uri));
+    } catch (error) {
+      console.error('Error reading an OPML file:', error);
+      setAlertConfig({ visible: true, title: t('addFeed.opmlTitle'), message: t('addFeed.notOpml'), icon: 'alert-circle-outline', buttons: [{ text: t('common.ok') }] });
+    }
   };
 
   const feedCategories = getCuratedFeeds(selectedRegion).map((c) => ({
@@ -505,6 +547,17 @@ export default function AddFeedScreen({ navigation }) {
                   <Text style={ui.primaryLabel}>{t('addFeed.addButton')}</Text>
                 </>
               )}
+            </TouchableOpacity>
+          </View>
+
+          <View style={[ui.card, styles.cardSection]}>
+            <Text style={ui.title}>{t('addFeed.opmlTitle')}</Text>
+            <Text style={[ui.secondary, styles.sectionDescription]}>
+              {t('addFeed.opmlDescription')}
+            </Text>
+            <TouchableOpacity style={ui.secondaryButton} onPress={pickOpmlFile} disabled={loading}>
+              <Ionicons name="document-attach-outline" size={20} color={colors.mainInk} />
+              <Text style={ui.secondaryLabel}>{t('backup.chooseFile')}</Text>
             </TouchableOpacity>
           </View>
 

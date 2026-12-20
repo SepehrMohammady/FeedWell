@@ -717,10 +717,14 @@ export default {
   "settings.opmlNoFeeds": "Walang nakitang feed sa OPML file na ito.",
   // 1.23.0: OPML import and export
   "whatsNew.opmlTitle": "Pag-import at pag-export ng OPML",
-  "whatsNew.opmlBody": "Idinadagdag na rin ng Ibalik ang Data ang mga feed mula sa OPML file ng ibang reader, at sine-save ng I-export bilang OPML ang sa iyo para sa kahit anong reader.",
+  "whatsNew.opmlBody": "Tinatanggap na ng Magdagdag ng Feed at Ibalik ang Data ang OPML file ng ibang reader, at sine-save ng I-export bilang OPML ang iyong mga feed para sa ibang reader.",
   // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
   "whatsNew.articleAgeBody": "May 1 araw at 1 linggo na rin ang Filter ayon sa Edad ng Artikulo, para ang pinakabagong balita lang ang matira.",
   // 1.23.0: changing the app language no longer asks ML Kit about the offline model
   "whatsNew.mlKitTitle": "Mas madalang nang tumakbo ang ML Kit",
   "whatsNew.mlKitBody": "Hindi na naghahanap ng offline na translation model ang pagpapalit ng wika ng app. Tumatakbo lang ang ML Kit ng Google kapag nagsasalin ka o binubuksan ang Mga Na-download na Model.",
+  // 1.23.0: OPML import from Add Feed too (its dialogs are Restore Data's, settings.opml*)
+  "addFeed.opmlTitle": "Mag-import ng OPML",
+  "addFeed.opmlDescription": "Idagdag ang lahat ng feed mula sa OPML file na in-export ng ibang RSS reader",
+  "addFeed.notOpml": "Walang feed na nabasa mula sa file na ito. Pumili ng OPML file na in-export ng ibang RSS reader.",
 };

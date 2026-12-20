@@ -692,10 +692,14 @@ export default {
   "settings.opmlNoFeeds": "इस OPML फ़ाइल में कोई फ़ीड नहीं मिला।",
   // 1.23.0: OPML import and export
   "whatsNew.opmlTitle": "OPML आयात और निर्यात",
-  "whatsNew.opmlBody": "डेटा पुनर्स्थापित करें अब दूसरे रीडर की OPML फ़ाइल के फ़ीड भी जोड़ता है, और OPML के रूप में निर्यात करें आपके फ़ीड किसी भी रीडर के लिए सहेजता है।",
+  "whatsNew.opmlBody": "फ़ीड जोड़ें और डेटा पुनर्स्थापित करें अब दूसरे रीडर की OPML फ़ाइल लेकर उसके फ़ीड जोड़ते हैं, और OPML के रूप में निर्यात करें आपके फ़ीड किसी भी रीडर के लिए सहेजता है।",
   // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
   "whatsNew.articleAgeBody": "लेख आयु फ़िल्टर में अब 1 दिन और 1 हफ़्ता भी है, ताकि सिर्फ़ ताज़ा ख़बरें रहें।",
   // 1.23.0: changing the app language no longer asks ML Kit about the offline model
   "whatsNew.mlKitTitle": "ML Kit अब कम चलता है",
   "whatsNew.mlKitBody": "ऐप की भाषा बदलने पर अब ऑफ़लाइन अनुवाद मॉडल की जाँच नहीं होती। Google का ML Kit अब सिर्फ़ अनुवाद करते समय या डाउनलोड किए गए मॉडल खोलने पर चलता है।",
+  // 1.23.0: OPML import from Add Feed too (its dialogs are Restore Data's, settings.opml*)
+  "addFeed.opmlTitle": "OPML आयात करें",
+  "addFeed.opmlDescription": "किसी दूसरे RSS रीडर से निर्यात की गई OPML फ़ाइल के सभी फ़ीड जोड़ें",
+  "addFeed.notOpml": "इस फ़ाइल से कोई फ़ीड नहीं पढ़ा जा सका। किसी दूसरे RSS रीडर से निर्यात की गई OPML फ़ाइल चुनें।",
 };

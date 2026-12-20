@@ -663,10 +663,14 @@ export default {
   "settings.opmlNoFeeds": "此 OPML 文件中没有找到订阅源。",
   // 1.23.0: OPML import and export
   "whatsNew.opmlTitle": "OPML 导入与导出",
-  "whatsNew.opmlBody": "恢复数据现在也能添加其他阅读器 OPML 文件中的订阅源，导出为 OPML 则可将你的订阅源保存给任何阅读器。",
+  "whatsNew.opmlBody": "添加订阅源和恢复数据现在都能读取其他阅读器的 OPML 文件并添加其中的订阅源，导出为 OPML 则可将你的订阅源保存给任何阅读器。",
   // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
   "whatsNew.articleAgeBody": "文章时效筛选新增 1 天和 1 周选项，只保留最新的新闻。",
   // 1.23.0: changing the app language no longer asks ML Kit about the offline model
   "whatsNew.mlKitTitle": "ML Kit 运行得更少",
   "whatsNew.mlKitBody": "更改应用语言时不再检查离线翻译模型。Google 的 ML Kit 只在翻译或打开已下载模型时运行。",
+  // 1.23.0: OPML import from Add Feed too (its dialogs are Restore Data's, settings.opml*)
+  "addFeed.opmlTitle": "导入 OPML",
+  "addFeed.opmlDescription": "添加其他 RSS 阅读器导出的 OPML 文件中的全部订阅源",
+  "addFeed.notOpml": "无法从此文件读取订阅源。请选择其他 RSS 阅读器导出的 OPML 文件。",
 };

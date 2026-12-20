@@ -726,10 +726,14 @@ export default {
   "settings.opmlNoFeeds": "V tomto souboru OPML nebyly nalezeny žádné kanály.",
   // 1.23.0: OPML import and export
   "whatsNew.opmlTitle": "Import a export OPML",
-  "whatsNew.opmlBody": "Obnovit data teď přidá i kanály ze souboru OPML z jiné čtečky a Exportovat jako OPML uloží ty vaše pro jakoukoli čtečku.",
+  "whatsNew.opmlBody": "Přidat kanál i Obnovit data teď přijmou soubor OPML z jiné čtečky a přidají jeho kanály. Exportovat jako OPML uloží ty vaše pro jakoukoli čtečku.",
   // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
   "whatsNew.articleAgeBody": "Filtr stáří článků teď nabízí i 1 den a 1 týden, aby zůstaly jen nejnovější zprávy.",
   // 1.23.0: changing the app language no longer asks ML Kit about the offline model
   "whatsNew.mlKitTitle": "ML Kit běží méně často",
   "whatsNew.mlKitBody": "Změna jazyka aplikace už nekontroluje offline překladový model. ML Kit od Googlu teď běží jen při překladu a ve Stažených modelech.",
+  // 1.23.0: OPML import from Add Feed too (its dialogs are Restore Data's, settings.opml*)
+  "addFeed.opmlTitle": "Import OPML",
+  "addFeed.opmlDescription": "Přidejte všechny kanály ze souboru OPML z jiné RSS čtečky",
+  "addFeed.notOpml": "Z tohoto souboru se nepodařilo načíst žádné kanály. Vyberte soubor OPML exportovaný z jiné RSS čtečky.",
 };

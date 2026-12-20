@@ -717,10 +717,14 @@ export default {
   "settings.opmlNoFeeds": "Tästä OPML-tiedostosta ei löytynyt syötteitä.",
   // 1.23.0: OPML import and export
   "whatsNew.opmlTitle": "OPML-tuonti ja -vienti",
-  "whatsNew.opmlBody": "Palauta tiedot lisää nyt myös toisen lukijan OPML-tiedoston syötteet, ja Vie OPML-tiedostona tallentaa omasi mille tahansa lukijalle.",
+  "whatsNew.opmlBody": "Lisää syöte ja Palauta tiedot ottavat nyt vastaan toisen lukijan OPML-tiedoston ja lisäävät sen syötteet, ja Vie OPML-tiedostona tallentaa omasi mille tahansa lukijalle.",
   // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
   "whatsNew.articleAgeBody": "Artikkelien ikäsuodattimessa on nyt myös 1 päivä ja 1 viikko, niin vain tuoreimmat uutiset jäävät.",
   // 1.23.0: changing the app language no longer asks ML Kit about the offline model
   "whatsNew.mlKitTitle": "ML Kit toimii harvemmin",
   "whatsNew.mlKitBody": "Sovelluksen kielen vaihto ei enää tarkista offline-käännösmallia. Googlen ML Kit toimii vain, kun käännät tai avaat Ladatut mallit.",
+  // 1.23.0: OPML import from Add Feed too (its dialogs are Restore Data's, settings.opml*)
+  "addFeed.opmlTitle": "Tuo OPML",
+  "addFeed.opmlDescription": "Lisää kaikki syötteet OPML-tiedostosta, jonka toinen RSS-lukija on vienyt",
+  "addFeed.notOpml": "Tästä tiedostosta ei voitu lukea syötteitä. Valitse OPML-tiedosto, jonka toinen RSS-lukija on vienyt.",
 };

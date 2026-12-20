@@ -717,10 +717,14 @@ export default {
   "settings.opmlNoFeeds": "Ebben az OPML-fájlban nem található forrás.",
   // 1.23.0: OPML import and export
   "whatsNew.opmlTitle": "OPML importálás és exportálás",
-  "whatsNew.opmlBody": "Az Adatok visszaállítása most egy másik olvasó OPML-fájljának forrásait is hozzáadja, az Exportálás OPML-ként pedig bármely olvasónak elmenti a tieidet.",
+  "whatsNew.opmlBody": "A Forrás hozzáadása és az Adatok visszaállítása most egy másik olvasó OPML-fájlját is fogadják, és hozzáadják a forrásait, az Exportálás OPML-ként pedig bármely olvasónak elmenti a tieidet.",
   // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
   "whatsNew.articleAgeBody": "A cikkek korának szűrésében most már 1 nap és 1 hét is választható, hogy csak a legfrissebb hírek maradjanak.",
   // 1.23.0: changing the app language no longer asks ML Kit about the offline model
   "whatsNew.mlKitTitle": "Az ML Kit ritkábban fut",
   "whatsNew.mlKitBody": "Az alkalmazás nyelvének váltása már nem keres offline fordítási modellt. A Google ML Kitje csak fordításkor és a Letöltött modellekben fut.",
+  // 1.23.0: OPML import from Add Feed too (its dialogs are Restore Data's, settings.opml*)
+  "addFeed.opmlTitle": "OPML importálása",
+  "addFeed.opmlDescription": "Egy másik RSS-olvasóból exportált OPML-fájl összes forrásának hozzáadása",
+  "addFeed.notOpml": "Ebből a fájlból nem sikerült forrásokat beolvasni. Válassz egy másik RSS-olvasóból exportált OPML-fájlt.",
 };

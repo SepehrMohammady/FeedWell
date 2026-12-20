@@ -727,10 +727,14 @@ export default {
   "settings.opmlNoFeeds": "לא נמצאו פידים בקובץ ה-OPML הזה.",
   // 1.23.0: OPML import and export
   "whatsNew.opmlTitle": "ייבוא וייצוא OPML",
-  "whatsNew.opmlBody": "שחזור נתונים מוסיף עכשיו גם את הפידים מקובץ OPML של קורא אחר, וייצוא כ-OPML שומר את הפידים שלך לכל קורא.",
+  "whatsNew.opmlBody": "הוספת פיד ושחזור נתונים מקבלים עכשיו קובץ OPML של קורא אחר ומוסיפים את הפידים שבו, וייצוא כ-OPML שומר את הפידים שלך לכל קורא.",
   // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
   "whatsNew.articleAgeBody": "במסנן גיל כתבות יש עכשיו גם יום ושבוע, כדי שיישארו רק החדשות האחרונות.",
   // 1.23.0: changing the app language no longer asks ML Kit about the offline model
   "whatsNew.mlKitTitle": "פחות הפעלות של ML Kit",
   "whatsNew.mlKitBody": "שינוי שפת האפליקציה כבר לא בודק אם יש מודל תרגום אופליין. ה-ML Kit של Google פועל רק כשמתרגמים או פותחים את המודלים שהורדו.",
+  // 1.23.0: OPML import from Add Feed too (its dialogs are Restore Data's, settings.opml*)
+  "addFeed.opmlTitle": "ייבוא OPML",
+  "addFeed.opmlDescription": "הוספת כל הפידים מקובץ OPML שקורא RSS אחר ייצא",
+  "addFeed.notOpml": "לא ניתן היה לקרוא פידים מהקובץ הזה. כדאי לבחור קובץ OPML שקורא RSS אחר ייצא.",
 };

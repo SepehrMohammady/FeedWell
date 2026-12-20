@@ -717,10 +717,14 @@ export default {
   "settings.opmlNoFeeds": "Er zijn geen feeds gevonden in dit OPML-bestand.",
   // 1.23.0: OPML import and export
   "whatsNew.opmlTitle": "OPML importeren en exporteren",
-  "whatsNew.opmlBody": "Gegevens terugzetten voegt nu ook de feeds uit het OPML-bestand van een andere reader toe, en Exporteren als OPML bewaart de jouwe voor elke reader.",
+  "whatsNew.opmlBody": "Feed toevoegen en Gegevens terugzetten nemen nu het OPML-bestand van een andere reader aan en voegen de feeds toe, en Exporteren als OPML bewaart de jouwe voor elke reader.",
   // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
   "whatsNew.articleAgeBody": "Het filter op artikelleeftijd heeft nu ook 1 dag en 1 week, zodat alleen het laatste nieuws overblijft.",
   // 1.23.0: changing the app language no longer asks ML Kit about the offline model
   "whatsNew.mlKitTitle": "ML Kit draait minder vaak",
   "whatsNew.mlKitBody": "De taal van de app wijzigen zoekt niet meer naar een offline vertaalmodel. ML Kit van Google draait alleen als je vertaalt of Gedownloade modellen opent.",
+  // 1.23.0: OPML import from Add Feed too (its dialogs are Restore Data's, settings.opml*)
+  "addFeed.opmlTitle": "OPML importeren",
+  "addFeed.opmlDescription": "Voeg alle feeds toe uit een OPML-bestand dat een andere RSS-reader heeft geëxporteerd",
+  "addFeed.notOpml": "Er konden geen feeds uit dit bestand worden gelezen. Kies een OPML-bestand dat een andere RSS-reader heeft geëxporteerd.",
 };

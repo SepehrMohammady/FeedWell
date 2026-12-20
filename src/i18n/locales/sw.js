@@ -717,10 +717,14 @@ export default {
   "settings.opmlNoFeeds": "Hakuna mpasho uliopatikana kwenye faili hii ya OPML.",
   // 1.23.0: OPML import and export
   "whatsNew.opmlTitle": "Kuingiza na kuhamisha OPML",
-  "whatsNew.opmlBody": "Rejesha Data sasa inaongeza pia mipasho ya faili ya OPML kutoka kisomaji kingine, na Hamisha kama OPML huhifadhi yako kwa kisomaji chochote.",
+  "whatsNew.opmlBody": "Ongeza Mpasho na Rejesha Data sasa zinapokea faili ya OPML ya kisomaji kingine na kuongeza mipasho yake, na Hamisha kama OPML huhifadhi yako kwa kisomaji chochote.",
   // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
   "whatsNew.articleAgeBody": "Kichujio cha Umri wa Makala sasa kina pia siku 1 na wiki 1, ili zibaki habari za karibuni tu.",
   // 1.23.0: changing the app language no longer asks ML Kit about the offline model
   "whatsNew.mlKitTitle": "ML Kit inaendeshwa mara chache",
   "whatsNew.mlKitBody": "Kubadilisha lugha ya programu hakutafuti tena modeli ya kutafsiri nje ya mtandao. ML Kit ya Google inaendeshwa tu unapotafsiri au kufungua Modeli Zilizopakuliwa.",
+  // 1.23.0: OPML import from Add Feed too (its dialogs are Restore Data's, settings.opml*)
+  "addFeed.opmlTitle": "Ingiza OPML",
+  "addFeed.opmlDescription": "Ongeza mipasho yote kutoka faili ya OPML iliyohamishwa na kisomaji kingine cha RSS",
+  "addFeed.notOpml": "Hakuna mipasho iliyoweza kusomwa kutoka faili hii. Chagua faili ya OPML iliyohamishwa na kisomaji kingine cha RSS.",
 };

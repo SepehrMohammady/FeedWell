@@ -66,13 +66,13 @@ import {
   readPickedFile,
   resetSettings,
   runAutomaticBackup,
-  textOf,
   turnOffAutomaticBackup,
   turnOnAutomaticBackup,
   writeOpmlShareCopy,
   writeShareCopy,
 } from '../services/BackupService';
-import { OPML_MIME, feedsInOpml, looksLikeOpml, opmlFileName, opmlOf } from '../utils/opml';
+import { OPML_MIME, looksLikeOpml, opmlFileName, opmlOf } from '../utils/opml';
+import { offerOpmlFeeds } from '../services/opmlImport';
 import {
   AVAILABLE_LANGUAGES,
   getPopularLanguages,
@@ -661,48 +661,13 @@ export default function SettingsScreen({ navigation }) {
     });
   };
 
-  // An OPML file from another feed reader: says how many of its feeds are new,
-  // and adds them. Nothing else on the phone changes.
-  const importOpml = async (bytes) => {
-    const found = await whileBusy(async () => feedsInOpml(await textOf(bytes)));
-    const notice = (messageKey, icon) => setAlertConfig({
-      visible: true, title: t('settings.restoreData'), message: t(messageKey), icon, buttons: [{ text: t('common.ok') }],
-    });
-    if (!found || found.length === 0) {
-      notice('settings.opmlNoFeeds', 'alert-circle-outline');
-      return;
-    }
-    const known = new Set(feeds.map((feed) => feed.url));
-    const fresh = found.filter((feed) => !known.has(feed.url));
-    if (fresh.length === 0) {
-      notice('settings.opmlNothingNew', 'information-circle-outline');
-      return;
-    }
-    setAlertConfig({
-      visible: true,
-      title: t('settings.restoreData'),
-      message: t('settings.opmlImportMessage', {
-        count: formatNumber(fresh.length),
-        existing: formatNumber(found.length - fresh.length),
-      }),
-      icon: 'cloud-download-outline',
-      buttons: [
-        { text: t('common.cancel'), style: 'cancel' },
-        {
-          text: t('common.add'),
-          onPress: async () => {
-            try {
-              await addFeeds(fresh);
-              setAlertConfig({ visible: true, title: t('common.success'), message: t('settings.opmlImportDone'), icon: 'checkmark-circle-outline', buttons: [{ text: t('common.ok') }] });
-            } catch (error) {
-              console.error('Error adding the feeds of an OPML file:', error);
-              showError(t('settings.restoreError'));
-            }
-          },
-        },
-      ],
-    });
-  };
+  // An OPML file from another feed reader: its feeds join the list, nothing
+  // else changes (services/opmlImport, shared with Add Feed)
+  const importOpml = (bytes) => offerOpmlFeeds(bytes, {
+    feeds, addFeeds, t, formatNumber, setAlertConfig, whileBusy,
+    title: t('settings.restoreData'),
+    errorKey: 'settings.restoreError',
+  });
 
   // Checks the file, then shows what it holds and offers Replace or Merge.
   // An OPML file goes to importOpml instead.
