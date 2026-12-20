@@ -70,8 +70,6 @@ export default {
   "addFeed.popularDescription": "Farklı kategorilerdeki seçkin akışlardan seçim yapın",
   "language.appTitle": "Uygulama Dili",
   "language.pickerTitle": "Uygulama Dilini Seçin",
-  "language.offlineModelTitle": "Çevrimdışı çeviri indirilsin mi?",
-  "language.offlineModelBody": "{language} için çevrimdışı çeviri modelini indirerek makaleleri internet olmadan çevirmek ister misiniz?",
   "notif.title": "Okuma zamanı",
   "notif.body": "Günlük okuma zamanınız geldi. FeedWell'i açın ve akışlarınızı yakalayın.",
   "notif.channelName": "Okuma Hatırlatıcısı",
@@ -393,7 +391,7 @@ export default {
   "settings.backupData": "Verileri Yedekle",
   "settings.backupDataDesc": "Tüm akışları, makaleleri ve ayarları dışa aktar",
   "settings.restoreData": "Verileri Geri Yükle",
-  "settings.restoreDataDesc": "Bir yedek dosyasından verileri içe aktar",
+  "settings.restoreDataDesc": "Bir yedeği veya bir OPML dosyasındaki akışları içe aktar",
   "settings.clearAllData": "Tüm Verileri Temizle",
   "settings.clearAllDataDesc": "Akışları, makaleleri, kaydedilen makaleleri ve notları siler. Ayarlarınız kalır.",
   "settings.clearAllDataTitle": "Tüm Verileri Temizle",
@@ -649,15 +647,6 @@ export default {
   "feedFilter.clear": "Filtreleri temizle",
   "feedFilter.noMatchTitle": "Eşleşen makale yok",
   "feedFilter.noMatchBody": "Başka seçenekler dene ya da filtreleri temizle.",
-  // 1.21.3: an address typed without https:// (npr.org) gets it added
-  "whatsNew.shortAddressTitle": "Daha kısa adresler",
-  "whatsNew.shortAddressBody": "Bir sitenin adresini https:// olmadan yaz, örneğin npr.org, FeedWell onu senin için ekler.",
-  // 1.21.3: Firebase Cloud Messaging, which came with expo-notifications, left out of the build
-  "whatsNew.lessGoogleTitle": "Daha az Google kodu",
-  "whatsNew.lessGoogleBody": "FeedWell'in bildirimler için kullandığı kodla birlikte Google'ın push mesajlaşmasının bazı parçaları da geliyordu. FeedWell bunları hiç kullanmadı ve artık kaldırıldılar. Okuma hatırlatıcısı eskisi gibi çalışıyor.",
-  // 1.21.3: the reading reminder was scheduled twice and could arrive twice
-  "whatsNew.oneReminderTitle": "Tek bir hatırlatma",
-  "whatsNew.oneReminderBody": "Okuma hatırlatıcısı iki kez gelebiliyordu. Artık bir kez geliyor.",
   // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Ayarlarda ara...",
   "settings.searchNoResults": "Eşleşen ayar yok",
@@ -669,4 +658,24 @@ export default {
   // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "Yeni simge",
   "whatsNew.newIconBody": "FeedWell'in yeni bir simgesi var: koyu arka plan üzerinde açık gri logo. Temalı simgeler kullanıyorsan eskisi gibi görünür.",
+  // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
+  "settings.articleAge1Day": "1 gün",
+  "settings.articleAge1Week": "1 hafta",
+  // 1.23.0: OPML. Restore Data adds an OPML file's feeds; Export as OPML writes the list as one
+  "settings.exportOpml": "OPML Olarak Dışa Aktar",
+  "settings.exportOpmlDesc": "Akışları, diğer RSS okuyucularının içe aktarabileceği bir dosyaya kaydet",
+  "settings.exportOpmlEmpty": "Henüz dışa aktarılacak akış yok.",
+  "settings.exportOpmlError": "Akışlar dışa aktarılamadı. Lütfen tekrar deneyin.",
+  "settings.opmlImportMessage": "Bu OPML dosyasındaki yeni akışlar: {count}\nListenizde zaten olanlar: {existing}\n\nYeni akışlar eklensin mi?",
+  "settings.opmlImportDone": "Yeni akışlar listenize eklendi, makaleleri yükleniyor.",
+  "settings.opmlNothingNew": "Bu OPML dosyasındaki tüm akışlar zaten listenizde.",
+  "settings.opmlNoFeeds": "Bu OPML dosyasında hiç akış bulunamadı.",
+  // 1.23.0: OPML import and export
+  "whatsNew.opmlTitle": "OPML içe ve dışa aktarma",
+  "whatsNew.opmlBody": "Verileri Geri Yükle artık başka bir okuyucunun OPML dosyasındaki akışları da ekliyor, OPML Olarak Dışa Aktar da senin akışlarını her okuyucu için kaydediyor.",
+  // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
+  "whatsNew.articleAgeBody": "Makale Yaşı Filtresi'nde artık 1 gün ve 1 hafta da var, böylece yalnızca en yeni haberler kalır.",
+  // 1.23.0: changing the app language no longer asks ML Kit about the offline model
+  "whatsNew.mlKitTitle": "ML Kit daha seyrek çalışıyor",
+  "whatsNew.mlKitBody": "Uygulama dilini değiştirmek artık çevrimdışı çeviri modeli aramıyor. Google'ın ML Kit'i yalnızca çeviri yaptığında veya İndirilen Modeller'i açtığında çalışıyor.",
 };

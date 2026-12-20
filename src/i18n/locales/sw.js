@@ -87,8 +87,6 @@ export default {
   // --- App language / translation coupling ---
   "language.appTitle": "Lugha ya Programu",
   "language.pickerTitle": "Chagua Lugha ya Programu",
-  "language.offlineModelTitle": "Pakua tafsiri ya nje ya mtandao?",
-  "language.offlineModelBody": "Pakua modeli ya tafsiri ya nje ya mtandao kwa {language} ili uweze kutafsiri makala bila intaneti?",
 
   // --- Notifications (shown outside React via tStatic) ---
   "notif.title": "Wakati wa kusoma",
@@ -430,7 +428,7 @@ export default {
   "settings.backupData": "Hifadhi Nakala ya Data",
   "settings.backupDataDesc": "Hamisha mipasho, makala, na mipangilio yote",
   "settings.restoreData": "Rejesha Data",
-  "settings.restoreDataDesc": "Ingiza data kutoka faili ya nakala rudufu",
+  "settings.restoreDataDesc": "Ingiza nakala rudufu, au mipasho kutoka faili ya OPML",
   "settings.clearAllData": "Futa Data Yote",
   "settings.clearAllDataDesc": "Futa mipasho, makala, makala zilizohifadhiwa na madokezo. Mipangilio yako inabaki.",
   "settings.clearAllDataTitle": "Futa Data Yote",
@@ -694,15 +692,6 @@ export default {
   "feedFilter.clear": "Futa vichujio",
   "feedFilter.noMatchTitle": "Hakuna makala zinazolingana",
   "feedFilter.noMatchBody": "Jaribu machaguo mengine, au futa vichujio.",
-  // 1.21.3: an address typed without https:// (npr.org) gets it added
-  "whatsNew.shortAddressTitle": "Anwani fupi zaidi",
-  "whatsNew.shortAddressBody": "Andika anwani ya tovuti bila https://, kama npr.org, na FeedWell itaiongeza kwa ajili yako.",
-  // 1.21.3: Firebase Cloud Messaging, which came with expo-notifications, left out of the build
-  "whatsNew.lessGoogleTitle": "Msimbo mdogo zaidi wa Google",
-  "whatsNew.lessGoogleBody": "Sehemu za huduma ya ujumbe wa push ya Google zilikuja pamoja na msimbo ambao FeedWell hutumia kwa arifa. FeedWell haikuwahi kuzitumia, na sasa zimeondolewa. Kikumbusho cha kusoma kinafanya kazi kama awali.",
-  // 1.21.3: the reading reminder was scheduled twice and could arrive twice
-  "whatsNew.oneReminderTitle": "Kikumbusho kimoja tu",
-  "whatsNew.oneReminderBody": "Kikumbusho cha kusoma kingeweza kufika mara mbili. Sasa kinafika mara moja.",
   // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Tafuta mipangilio...",
   "settings.searchNoResults": "Hakuna mipangilio inayolingana",
@@ -714,4 +703,24 @@ export default {
   // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "Aikoni mpya",
   "whatsNew.newIconBody": "FeedWell ina aikoni mpya: nembo ya rangi ya kijivu hafifu kwenye mandharinyuma meusi. Ukitumia aikoni zenye mandhari, inaonekana kama awali.",
+  // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
+  "settings.articleAge1Day": "siku 1",
+  "settings.articleAge1Week": "wiki 1",
+  // 1.23.0: OPML. Restore Data adds an OPML file's feeds; Export as OPML writes the list as one
+  "settings.exportOpml": "Hamisha kama OPML",
+  "settings.exportOpmlDesc": "Hifadhi mipasho yako kwenye faili ambayo visomaji vingine vya RSS vinaweza kuingiza",
+  "settings.exportOpmlEmpty": "Bado hakuna mipasho ya kuhamisha.",
+  "settings.exportOpmlError": "Imeshindikana kuhamisha mipasho yako. Tafadhali jaribu tena.",
+  "settings.opmlImportMessage": "Mipasho mipya kwenye faili hii ya OPML: {count}\nIliyo tayari kwenye orodha yako: {existing}\n\nUngependa kuongeza mipasho mipya?",
+  "settings.opmlImportDone": "Mipasho mipya iko kwenye orodha yako, na makala zake zinapakiwa.",
+  "settings.opmlNothingNew": "Mipasho yote ya faili hii ya OPML tayari iko kwenye orodha yako.",
+  "settings.opmlNoFeeds": "Hakuna mpasho uliopatikana kwenye faili hii ya OPML.",
+  // 1.23.0: OPML import and export
+  "whatsNew.opmlTitle": "Kuingiza na kuhamisha OPML",
+  "whatsNew.opmlBody": "Rejesha Data sasa inaongeza pia mipasho ya faili ya OPML kutoka kisomaji kingine, na Hamisha kama OPML huhifadhi yako kwa kisomaji chochote.",
+  // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
+  "whatsNew.articleAgeBody": "Kichujio cha Umri wa Makala sasa kina pia siku 1 na wiki 1, ili zibaki habari za karibuni tu.",
+  // 1.23.0: changing the app language no longer asks ML Kit about the offline model
+  "whatsNew.mlKitTitle": "ML Kit inaendeshwa mara chache",
+  "whatsNew.mlKitBody": "Kubadilisha lugha ya programu hakutafuti tena modeli ya kutafsiri nje ya mtandao. ML Kit ya Google inaendeshwa tu unapotafsiri au kufungua Modeli Zilizopakuliwa.",
 };

@@ -329,10 +329,10 @@ export async function identifyLanguage(text, mode = TRANSLATION_MODES.AUTO) {
   }
 }
 
-export async function isModelDownloaded(mlKitName) {
-  try { return await FastTranslator.isLanguageDownloaded(mlKitName); }
-  catch (error) { console.error('Error checking model status:', error); return false; }
-}
+// The offline models. Every ML Kit call, a check whether a model is on the
+// phone included, queues usage data for Google (declared in Data safety and
+// the privacy policy), so these run only for what someone asked for:
+// translating, or the Downloaded Models list and its buttons.
 
 export async function downloadModel(mlKitName) {
   try {

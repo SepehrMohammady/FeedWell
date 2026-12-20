@@ -21,6 +21,7 @@ import { useNotes } from '../context/NotesContext';
 import { useAmbientSound } from '../context/AmbientSoundContext';
 import { useTourTarget } from '../context/TourContext';
 import { parseRSSFeed } from '../utils/rssParser';
+import { filterByArticleAge } from '../utils/articleAge';
 import CustomAlert from '../components/CustomAlert';
 import { DragSheet, SheetDragArea } from '../components/DragSheet';
 import { useTranslation } from '../context/LanguageContext';
@@ -104,18 +105,7 @@ export default function HomeScreen({ navigation }) {
     }, [])
   );
 
-  // v1.1.5: Helper to filter articles by age
-  const filterByAge = (articleList) => {
-    if (!maxArticleAge || maxArticleAge <= 0) return articleList;
-    const cutoff = new Date();
-    cutoff.setMonth(cutoff.getMonth() - maxArticleAge);
-    return articleList.filter(article => {
-      if (!article.publishedDate) return true;
-      const pubDate = new Date(article.publishedDate);
-      if (isNaN(pubDate.getTime())) return true;
-      return pubDate >= cutoff;
-    });
-  };
+  const filterByAge = (articleList) => filterByArticleAge(articleList, maxArticleAge);
 
   // Calculate stats (respecting age filter)
   const ageFilteredArticles = filterByAge(articles);

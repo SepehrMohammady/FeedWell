@@ -14,7 +14,7 @@ export function AppSettingsProvider({ children }) {
   const [autoRefresh, setAutoRefresh] = useState(true);
   const [articleFilter, setArticleFilter] = useState('all'); // 'all', 'unread', 'read'
   const [sortOrder, setSortOrder] = useState('newest'); // 'newest', 'oldest'
-  const [maxArticleAge, setMaxArticleAge] = useState(6); // months: 0 = no limit, 1, 3, 6, 12
+  const [maxArticleAge, setMaxArticleAge] = useState(6); // 0 = no limit, months above 0, days below (utils/articleAge)
   const [showBookmarkIndicators, setShowBookmarkIndicators] = useState(true);
   const [skipArticleView, setSkipArticleView] = useState(false);
   const [showReadingPositionInFeeds, setShowReadingPositionInFeeds] = useState(true);

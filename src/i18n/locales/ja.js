@@ -87,8 +87,6 @@ export default {
   // --- App language / translation coupling ---
   "language.appTitle": "アプリの言語",
   "language.pickerTitle": "アプリの言語を選択",
-  "language.offlineModelTitle": "オフライン翻訳をダウンロードしますか？",
-  "language.offlineModelBody": "インターネットなしで記事を翻訳できるように、{language}のオフライン翻訳モデルをダウンロードしますか？",
 
   // --- Notifications (shown outside React via tStatic) ---
   "notif.title": "読書の時間です",
@@ -430,7 +428,7 @@ export default {
   "settings.backupData": "データをバックアップ",
   "settings.backupDataDesc": "すべてのフィード、記事、設定をエクスポートします",
   "settings.restoreData": "データを復元",
-  "settings.restoreDataDesc": "バックアップファイルからデータをインポートします",
+  "settings.restoreDataDesc": "バックアップ、またはOPMLファイルのフィードをインポートします",
   "settings.clearAllData": "すべてのデータを消去",
   "settings.clearAllDataDesc": "フィード、記事、保存済みの記事、メモを削除します。設定は残ります。",
   "settings.clearAllDataTitle": "すべてのデータを消去",
@@ -685,15 +683,6 @@ export default {
   "feedFilter.clear": "フィルターをクリア",
   "feedFilter.noMatchTitle": "一致する記事はありません",
   "feedFilter.noMatchBody": "ほかの条件を選ぶか、フィルターをクリアしてください。",
-  // 1.21.3: an address typed without https:// (npr.org) gets it added
-  "whatsNew.shortAddressTitle": "短いアドレス",
-  "whatsNew.shortAddressBody": "サイトのアドレスは https:// を付けずに入力できます。npr.org のように入力すると、FeedWell が補います。",
-  // 1.21.3: Firebase Cloud Messaging, which came with expo-notifications, left out of the build
-  "whatsNew.lessGoogleTitle": "Google のコードを削減",
-  "whatsNew.lessGoogleBody": "FeedWell が通知に使うコードには、Google のプッシュ通知の一部が含まれていました。FeedWell では一度も使っておらず、今回取り除きました。読書リマインダーはこれまでどおり動作します。",
-  // 1.21.3: the reading reminder was scheduled twice and could arrive twice
-  "whatsNew.oneReminderTitle": "リマインダーは1回だけ",
-  "whatsNew.oneReminderBody": "読書リマインダーが2回届くことがありました。今は1回だけ届きます。",
   // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "設定を検索...",
   "settings.searchNoResults": "一致する設定はありません",
@@ -705,4 +694,24 @@ export default {
   // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "新しいアイコン",
   "whatsNew.newIconBody": "FeedWell のアイコンが新しくなりました。暗い背景に薄いグレーのロゴです。テーマアイコンを使っている場合は、これまでどおりに表示されます。",
+  // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
+  "settings.articleAge1Day": "1日",
+  "settings.articleAge1Week": "1週間",
+  // 1.23.0: OPML. Restore Data adds an OPML file's feeds; Export as OPML writes the list as one
+  "settings.exportOpml": "OPMLとしてエクスポート",
+  "settings.exportOpmlDesc": "ほかのRSSリーダーで読み込めるファイルにフィードを保存します",
+  "settings.exportOpmlEmpty": "エクスポートするフィードがまだありません。",
+  "settings.exportOpmlError": "フィードをエクスポートできませんでした。もう一度お試しください。",
+  "settings.opmlImportMessage": "このOPMLファイルの新しいフィード：{count}\nすでにリストにあるフィード：{existing}\n\n新しいフィードを追加しますか？",
+  "settings.opmlImportDone": "新しいフィードをリストに追加しました。記事を読み込んでいます。",
+  "settings.opmlNothingNew": "このOPMLファイルのフィードはすべてリストにあります。",
+  "settings.opmlNoFeeds": "このOPMLファイルにフィードが見つかりませんでした。",
+  // 1.23.0: OPML import and export
+  "whatsNew.opmlTitle": "OPMLのインポートとエクスポート",
+  "whatsNew.opmlBody": "「データを復元」でほかのリーダーのOPMLファイルのフィードも追加できるようになり、「OPMLとしてエクスポート」でフィードをどのリーダー用にも保存できます。",
+  // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
+  "whatsNew.articleAgeBody": "記事の期間フィルターに1日と1週間が加わり、最新のニュースだけを残せるようになりました。",
+  // 1.23.0: changing the app language no longer asks ML Kit about the offline model
+  "whatsNew.mlKitTitle": "ML Kitの実行が減りました",
+  "whatsNew.mlKitBody": "アプリの言語を変えても、オフライン翻訳モデルを確認しなくなりました。GoogleのML Kitが動くのは、翻訳するときと「ダウンロード済みモデル」を開くときだけです。",
 };

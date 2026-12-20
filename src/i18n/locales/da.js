@@ -87,8 +87,6 @@ export default {
   // --- App language / translation coupling ---
   "language.appTitle": "Appens sprog",
   "language.pickerTitle": "Vælg appens sprog",
-  "language.offlineModelTitle": "Download offlineoversættelse?",
-  "language.offlineModelBody": "Vil du downloade offlinemodellen til {language}, så du kan oversætte artikler uden internet?",
 
   // --- Notifications (shown outside React via tStatic) ---
   "notif.title": "Tid til at læse",
@@ -430,7 +428,7 @@ export default {
   "settings.backupData": "Sikkerhedskopiér data",
   "settings.backupDataDesc": "Eksportér alle feeds, artikler og indstillinger",
   "settings.restoreData": "Gendan data",
-  "settings.restoreDataDesc": "Importér data fra en sikkerhedskopi",
+  "settings.restoreDataDesc": "Importér en sikkerhedskopi eller feeds fra en OPML-fil",
   "settings.clearAllData": "Ryd alle data",
   "settings.clearAllDataDesc": "Slet feeds, artikler, gemte artikler og noter. Dine indstillinger bliver.",
   "settings.clearAllDataTitle": "Ryd alle data",
@@ -694,15 +692,6 @@ export default {
   "feedFilter.clear": "Ryd filtre",
   "feedFilter.noMatchTitle": "Ingen artikler passer",
   "feedFilter.noMatchBody": "Prøv andre valg, eller ryd filtrene.",
-  // 1.21.3: an address typed without https:// (npr.org) gets it added
-  "whatsNew.shortAddressTitle": "Kortere adresser",
-  "whatsNew.shortAddressBody": "Skriv en sides adresse uden https://, fx npr.org, så tilføjer FeedWell det for dig.",
-  // 1.21.3: Firebase Cloud Messaging, which came with expo-notifications, left out of the build
-  "whatsNew.lessGoogleTitle": "Mindre kode fra Google",
-  "whatsNew.lessGoogleBody": "Med den kode, FeedWell bruger til notifikationer, fulgte dele af Googles push-beskeder. FeedWell har aldrig brugt dem, og nu er de væk. Læsepåmindelsen virker som før.",
-  // 1.21.3: the reading reminder was scheduled twice and could arrive twice
-  "whatsNew.oneReminderTitle": "Én påmindelse ad gangen",
-  "whatsNew.oneReminderBody": "Læsepåmindelsen kunne komme to gange. Nu kommer den én gang.",
   // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Søg i indstillinger...",
   "settings.searchNoResults": "Ingen indstillinger passer",
@@ -714,4 +703,24 @@ export default {
   // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "Et nyt ikon",
   "whatsNew.newIconBody": "FeedWell har fået et nyt ikon: logoet i lysegråt på en mørk baggrund. Bruger du ikoner med tema, ser det ud som før.",
+  // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
+  "settings.articleAge1Day": "1 dag",
+  "settings.articleAge1Week": "1 uge",
+  // 1.23.0: OPML. Restore Data adds an OPML file's feeds; Export as OPML writes the list as one
+  "settings.exportOpml": "Eksportér som OPML",
+  "settings.exportOpmlDesc": "Gem dine feeds i en fil, som andre RSS-læsere kan importere",
+  "settings.exportOpmlEmpty": "Der er endnu ingen feeds at eksportere.",
+  "settings.exportOpmlError": "Dine feeds kunne ikke eksporteres. Prøv igen.",
+  "settings.opmlImportMessage": "Nye feeds i denne OPML-fil: {count}\nAllerede på din liste: {existing}\n\nVil du tilføje de nye feeds?",
+  "settings.opmlImportDone": "De nye feeds er på din liste, og deres artikler indlæses.",
+  "settings.opmlNothingNew": "Alle feeds i denne OPML-fil er allerede på din liste.",
+  "settings.opmlNoFeeds": "Der blev ikke fundet nogen feeds i denne OPML-fil.",
+  // 1.23.0: OPML import and export
+  "whatsNew.opmlTitle": "Import og eksport af OPML",
+  "whatsNew.opmlBody": "Gendan data tilføjer nu også feeds fra en anden læsers OPML-fil, og Eksportér som OPML gemmer dine til enhver læser.",
+  // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
+  "whatsNew.articleAgeBody": "Filter for artiklers alder har nu også 1 dag og 1 uge, så kun de nyeste nyheder bliver.",
+  // 1.23.0: changing the app language no longer asks ML Kit about the offline model
+  "whatsNew.mlKitTitle": "ML Kit kører sjældnere",
+  "whatsNew.mlKitBody": "Skift af appens sprog tjekker ikke længere efter en offline oversættelsesmodel. Googles ML Kit kører nu kun, når du oversætter eller åbner Downloadede modeller.",
 };

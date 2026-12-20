@@ -87,8 +87,6 @@ export default {
   // --- App language / translation coupling ---
   "language.appTitle": "App-Sprache",
   "language.pickerTitle": "App-Sprache wählen",
-  "language.offlineModelTitle": "Offline-Übersetzung herunterladen?",
-  "language.offlineModelBody": "Möchten Sie das Offline-Übersetzungsmodell für {language} herunterladen, um Artikel ohne Internet übersetzen zu können?",
 
   // --- Notifications (shown outside React via tStatic) ---
   "notif.title": "Zeit zum Lesen",
@@ -430,7 +428,7 @@ export default {
   "settings.backupData": "Daten sichern",
   "settings.backupDataDesc": "Alle Feeds, Artikel und Einstellungen exportieren",
   "settings.restoreData": "Daten wiederherstellen",
-  "settings.restoreDataDesc": "Daten aus einer Sicherungsdatei importieren",
+  "settings.restoreDataDesc": "Eine Sicherung oder die Feeds einer OPML-Datei importieren",
   "settings.clearAllData": "Alle Daten löschen",
   "settings.clearAllDataDesc": "Löscht Feeds, Artikel, gespeicherte Artikel und Notizen. Ihre Einstellungen bleiben.",
   "settings.clearAllDataTitle": "Alle Daten löschen",
@@ -694,15 +692,6 @@ export default {
   "feedFilter.clear": "Filter löschen",
   "feedFilter.noMatchTitle": "Keine passenden Artikel",
   "feedFilter.noMatchBody": "Wählen Sie etwas anderes oder löschen Sie die Filter.",
-  // 1.21.3: an address typed without https:// (npr.org) gets it added
-  "whatsNew.shortAddressTitle": "Kürzere Adressen",
-  "whatsNew.shortAddressBody": "Geben Sie die Adresse einer Website ohne https:// ein, etwa npr.org, und FeedWell ergänzt es für Sie.",
-  // 1.21.3: Firebase Cloud Messaging, which came with expo-notifications, left out of the build
-  "whatsNew.lessGoogleTitle": "Weniger Code von Google",
-  "whatsNew.lessGoogleBody": "Mit dem Code, den FeedWell für Benachrichtigungen nutzt, kamen Teile von Googles Push-Nachrichten. FeedWell hat sie nie genutzt, jetzt sind sie entfernt. Die Leseerinnerung funktioniert wie bisher.",
-  // 1.21.3: the reading reminder was scheduled twice and could arrive twice
-  "whatsNew.oneReminderTitle": "Nur eine Erinnerung",
-  "whatsNew.oneReminderBody": "Die Leseerinnerung kam manchmal doppelt. Jetzt kommt sie nur einmal.",
   // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Einstellungen durchsuchen...",
   "settings.searchNoResults": "Keine passenden Einstellungen",
@@ -714,4 +703,24 @@ export default {
   // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "Ein neues Symbol",
   "whatsNew.newIconBody": "FeedWell hat ein neues Symbol: das Logo in Hellgrau auf dunklem Hintergrund. Mit designbasierten Symbolen sieht es aus wie bisher.",
+  // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
+  "settings.articleAge1Day": "1 Tag",
+  "settings.articleAge1Week": "1 Woche",
+  // 1.23.0: OPML. Restore Data adds an OPML file's feeds; Export as OPML writes the list as one
+  "settings.exportOpml": "Als OPML exportieren",
+  "settings.exportOpmlDesc": "Ihre Feeds in einer Datei speichern, die andere RSS-Reader importieren können",
+  "settings.exportOpmlEmpty": "Es gibt noch keine Feeds zum Exportieren.",
+  "settings.exportOpmlError": "Ihre Feeds konnten nicht exportiert werden. Bitte versuchen Sie es erneut.",
+  "settings.opmlImportMessage": "Neue Feeds in dieser OPML-Datei: {count}\nBereits in Ihrer Liste: {existing}\n\nDie neuen Feeds hinzufügen?",
+  "settings.opmlImportDone": "Die neuen Feeds sind in Ihrer Liste, und ihre Artikel werden geladen.",
+  "settings.opmlNothingNew": "Alle Feeds dieser OPML-Datei sind bereits in Ihrer Liste.",
+  "settings.opmlNoFeeds": "In dieser OPML-Datei wurden keine Feeds gefunden.",
+  // 1.23.0: OPML import and export
+  "whatsNew.opmlTitle": "OPML-Import und -Export",
+  "whatsNew.opmlBody": "Daten wiederherstellen fügt jetzt auch die Feeds aus der OPML-Datei eines anderen Readers hinzu, und Als OPML exportieren sichert Ihre für jeden Reader.",
+  // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
+  "whatsNew.articleAgeBody": "Der Artikelalter-Filter bietet jetzt auch 1 Tag und 1 Woche, damit nur die neuesten Nachrichten bleiben.",
+  // 1.23.0: changing the app language no longer asks ML Kit about the offline model
+  "whatsNew.mlKitTitle": "ML Kit läuft seltener",
+  "whatsNew.mlKitBody": "Ein Wechsel der App-Sprache sucht nicht mehr nach einem Offline-Übersetzungsmodell. ML Kit von Google läuft nur noch, wenn Sie übersetzen oder Heruntergeladene Modelle öffnen.",
 };

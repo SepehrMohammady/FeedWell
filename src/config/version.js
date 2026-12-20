@@ -5,10 +5,10 @@
 
 export const APP_VERSION = {
   // Main version number (semantic versioning: major.minor.patch)
-  version: '1.22.0',
+  version: '1.23.0',
 
   // Build/version code for app stores (increment for each release)
-  buildNumber: 151,
+  buildNumber: 152,
   
   // Release stage
   stage: 'RC', // 'Alpha', 'Beta', 'RC', or empty for stable

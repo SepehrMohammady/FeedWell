@@ -87,8 +87,6 @@ export default {
   // --- App language / translation coupling ---
   "language.appTitle": "Langue de l'application",
   "language.pickerTitle": "Choisir la langue de l'application",
-  "language.offlineModelTitle": "Télécharger la traduction hors ligne ?",
-  "language.offlineModelBody": "Télécharger le modèle de traduction hors ligne pour {language} afin de traduire les articles sans connexion Internet ?",
 
   // --- Notifications (shown outside React via tStatic) ---
   "notif.title": "C'est l'heure de lire",
@@ -364,7 +362,7 @@ export default {
   "settings.readingReminderOffDesc": "Aucun rappel de lecture",
   "settings.articleAgeFilter": "Filtre d'ancienneté des articles",
   "settings.articleAgeFilterNoLimitDesc": "Aucune limite — afficher tous les articles",
-  "settings.articleAgeFilterDesc": "N'afficher que les articles des derniers {period}",
+  "settings.articleAgeFilterDesc": "Masquer les articles de plus de {period}",
   "settings.articleAgeNoLimit": "Aucune limite",
   "settings.articleAge1Month": "1 mois",
   "settings.articleAge3Months": "3 mois",
@@ -430,7 +428,7 @@ export default {
   "settings.backupData": "Sauvegarder les données",
   "settings.backupDataDesc": "Exporter tous les flux, articles et réglages",
   "settings.restoreData": "Restaurer les données",
-  "settings.restoreDataDesc": "Importer les données depuis un fichier de sauvegarde",
+  "settings.restoreDataDesc": "Importer une sauvegarde, ou les flux d'un fichier OPML",
   "settings.clearAllData": "Effacer toutes les données",
   "settings.clearAllDataDesc": "Supprime les flux, articles, articles enregistrés et notes. Vos réglages restent.",
   "settings.clearAllDataTitle": "Effacer toutes les données",
@@ -694,15 +692,6 @@ export default {
   "feedFilter.clear": "Effacer les filtres",
   "feedFilter.noMatchTitle": "Aucun article ne correspond",
   "feedFilter.noMatchBody": "Essayez d'autres choix, ou effacez les filtres.",
-  // 1.21.3: an address typed without https:// (npr.org) gets it added
-  "whatsNew.shortAddressTitle": "Des adresses plus courtes",
-  "whatsNew.shortAddressBody": "Saisissez l'adresse d'un site sans https://, comme npr.org, et FeedWell l'ajoute pour vous.",
-  // 1.21.3: Firebase Cloud Messaging, which came with expo-notifications, left out of the build
-  "whatsNew.lessGoogleTitle": "Moins de code Google",
-  "whatsNew.lessGoogleBody": "Le code qu'utilise FeedWell pour les notifications apportait des éléments de la messagerie push de Google. FeedWell ne s'en est jamais servi, et ils sont désormais retirés. Le rappel de lecture fonctionne comme avant.",
-  // 1.21.3: the reading reminder was scheduled twice and could arrive twice
-  "whatsNew.oneReminderTitle": "Un seul rappel",
-  "whatsNew.oneReminderBody": "Le rappel de lecture pouvait arriver deux fois. Il n'arrive plus qu'une fois.",
   // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Rechercher un réglage...",
   "settings.searchNoResults": "Aucun réglage ne correspond",
@@ -714,4 +703,24 @@ export default {
   // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "Une nouvelle icône",
   "whatsNew.newIconBody": "FeedWell a une nouvelle icône : le logo en gris clair sur un fond sombre. Si vous utilisez les icônes à thème, elle reste comme avant.",
+  // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
+  "settings.articleAge1Day": "1 jour",
+  "settings.articleAge1Week": "1 semaine",
+  // 1.23.0: OPML. Restore Data adds an OPML file's feeds; Export as OPML writes the list as one
+  "settings.exportOpml": "Exporter en OPML",
+  "settings.exportOpmlDesc": "Enregistrer vos flux dans un fichier que d'autres lecteurs RSS peuvent importer",
+  "settings.exportOpmlEmpty": "Il n'y a encore aucun flux à exporter.",
+  "settings.exportOpmlError": "Impossible d'exporter vos flux. Veuillez réessayer.",
+  "settings.opmlImportMessage": "Nouveaux flux dans ce fichier OPML : {count}\nDéjà dans votre liste : {existing}\n\nAjouter les nouveaux flux ?",
+  "settings.opmlImportDone": "Les nouveaux flux sont dans votre liste, et leurs articles se chargent.",
+  "settings.opmlNothingNew": "Tous les flux de ce fichier OPML sont déjà dans votre liste.",
+  "settings.opmlNoFeeds": "Aucun flux n'a été trouvé dans ce fichier OPML.",
+  // 1.23.0: OPML import and export
+  "whatsNew.opmlTitle": "Import et export OPML",
+  "whatsNew.opmlBody": "Restaurer les données ajoute aussi les flux du fichier OPML d'un autre lecteur, et Exporter en OPML enregistre les vôtres pour tout lecteur.",
+  // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
+  "whatsNew.articleAgeBody": "Le filtre d'ancienneté des articles propose maintenant aussi 1 jour et 1 semaine, pour ne garder que les dernières nouvelles.",
+  // 1.23.0: changing the app language no longer asks ML Kit about the offline model
+  "whatsNew.mlKitTitle": "ML Kit tourne moins souvent",
+  "whatsNew.mlKitBody": "Changer la langue de l'application ne cherche plus de modèle de traduction hors ligne. ML Kit de Google ne tourne que lorsque vous traduisez ou ouvrez Modèles téléchargés.",
 };

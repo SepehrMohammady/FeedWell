@@ -87,8 +87,6 @@ export default {
   // --- App language / translation coupling ---
   "language.appTitle": "Мова застосунку",
   "language.pickerTitle": "Виберіть мову застосунку",
-  "language.offlineModelTitle": "Завантажити офлайн-переклад?",
-  "language.offlineModelBody": "Завантажити офлайн-модель перекладу для мови {language}, щоб перекладати статті без інтернету?",
 
   // --- Notifications (shown outside React via tStatic) ---
   "notif.title": "Час читати",
@@ -430,7 +428,7 @@ export default {
   "settings.backupData": "Резервна копія даних",
   "settings.backupDataDesc": "Експорт усіх стрічок, статей і налаштувань",
   "settings.restoreData": "Відновити дані",
-  "settings.restoreDataDesc": "Імпорт даних із файлу резервної копії",
+  "settings.restoreDataDesc": "Імпорт резервної копії або стрічок із файлу OPML",
   "settings.clearAllData": "Очистити всі дані",
   "settings.clearAllDataDesc": "Видаляє стрічки, статті, збережені статті й нотатки. Налаштування залишаються.",
   "settings.clearAllDataTitle": "Очистити всі дані",
@@ -705,15 +703,6 @@ export default {
   "feedFilter.clear": "Скинути фільтри",
   "feedFilter.noMatchTitle": "Немає відповідних статей",
   "feedFilter.noMatchBody": "Виберіть щось інше або скиньте фільтри.",
-  // 1.21.3: an address typed without https:// (npr.org) gets it added
-  "whatsNew.shortAddressTitle": "Коротші адреси",
-  "whatsNew.shortAddressBody": "Вводьте адресу сайту без https://, наприклад npr.org, і FeedWell додасть його сам.",
-  // 1.21.3: Firebase Cloud Messaging, which came with expo-notifications, left out of the build
-  "whatsNew.lessGoogleTitle": "Менше коду Google",
-  "whatsNew.lessGoogleBody": "Разом із кодом, який FeedWell використовує для сповіщень, у застосунок потрапляли частини push-повідомлень Google. FeedWell ніколи ними не користувався, і тепер їх немає. Нагадування про читання працює як раніше.",
-  // 1.21.3: the reading reminder was scheduled twice and could arrive twice
-  "whatsNew.oneReminderTitle": "Одне нагадування за раз",
-  "whatsNew.oneReminderBody": "Нагадування про читання могло прийти двічі. Тепер воно приходить один раз.",
   // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Пошук налаштувань...",
   "settings.searchNoResults": "Немає відповідних налаштувань",
@@ -725,4 +714,24 @@ export default {
   // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "Новий значок",
   "whatsNew.newIconBody": "У FeedWell новий значок: світло-сірий логотип на темному тлі. Якщо ви користуєтеся тематичними значками, він має такий самий вигляд, як раніше.",
+  // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
+  "settings.articleAge1Day": "1 день",
+  "settings.articleAge1Week": "1 тиждень",
+  // 1.23.0: OPML. Restore Data adds an OPML file's feeds; Export as OPML writes the list as one
+  "settings.exportOpml": "Експорт в OPML",
+  "settings.exportOpmlDesc": "Зберегти стрічки у файл, який можуть імпортувати інші RSS-читачі",
+  "settings.exportOpmlEmpty": "Поки немає стрічок для експорту.",
+  "settings.exportOpmlError": "Не вдалося експортувати стрічки. Спробуйте ще раз.",
+  "settings.opmlImportMessage": "Нових стрічок у цьому файлі OPML: {count}\nУже у вашому списку: {existing}\n\nДодати нові стрічки?",
+  "settings.opmlImportDone": "Нові стрічки додано до вашого списку, їхні статті завантажуються.",
+  "settings.opmlNothingNew": "Усі стрічки з цього файлу OPML уже є у вашому списку.",
+  "settings.opmlNoFeeds": "У цьому файлі OPML не знайдено жодної стрічки.",
+  // 1.23.0: OPML import and export
+  "whatsNew.opmlTitle": "Імпорт і експорт OPML",
+  "whatsNew.opmlBody": "Відновлення даних тепер додає й стрічки з файлу OPML іншого читача, а Експорт в OPML зберігає ваші стрічки для будь-якого читача.",
+  // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
+  "whatsNew.articleAgeBody": "У фільтрі за віком статей тепер є 1 день і 1 тиждень, щоб лишалися тільки свіжі новини.",
+  // 1.23.0: changing the app language no longer asks ML Kit about the offline model
+  "whatsNew.mlKitTitle": "ML Kit запускається рідше",
+  "whatsNew.mlKitBody": "Зміна мови застосунку більше не шукає офлайн-модель перекладу. ML Kit від Google запускається, лише коли ви перекладаєте або відкриваєте Завантажені моделі.",
 };

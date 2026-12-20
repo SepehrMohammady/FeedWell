@@ -77,8 +77,6 @@ export default {
 
   "language.appTitle": "ऐप भाषा",
   "language.pickerTitle": "ऐप भाषा चुनें",
-  "language.offlineModelTitle": "ऑफ़लाइन अनुवाद डाउनलोड करें?",
-  "language.offlineModelBody": "{language} के लिए ऑफ़लाइन अनुवाद मॉडल डाउनलोड करें ताकि आप बिना इंटरनेट के लेखों का अनुवाद कर सकें?",
 
   "notif.title": "पढ़ने का समय",
   "notif.body": "आपका रोज़ का पढ़ने का समय आ गया है। FeedWell खोलें और अपने फ़ीड्स पर नज़र डालें।",
@@ -410,7 +408,7 @@ export default {
   "settings.backupData": "डेटा बैकअप",
   "settings.backupDataDesc": "सभी फ़ीड्स, लेख और सेटिंग्स निर्यात करें",
   "settings.restoreData": "डेटा पुनर्स्थापित करें",
-  "settings.restoreDataDesc": "बैकअप फ़ाइल से डेटा आयात करें",
+  "settings.restoreDataDesc": "बैकअप या OPML फ़ाइल से फ़ीड आयात करें",
   "settings.clearAllData": "सभी डेटा साफ़ करें",
   "settings.clearAllDataDesc": "फ़ीड्स, लेख, सहेजे गए लेख और नोट्स हटाएँ। आपकी सेटिंग्स बनी रहेंगी।",
   "settings.clearAllDataTitle": "सभी डेटा साफ़ करें",
@@ -669,15 +667,6 @@ export default {
   "feedFilter.clear": "फ़िल्टर साफ़ करें",
   "feedFilter.noMatchTitle": "कोई लेख मेल नहीं खाता",
   "feedFilter.noMatchBody": "दूसरे विकल्प आज़माएँ, या फ़िल्टर साफ़ करें।",
-  // 1.21.3: an address typed without https:// (npr.org) gets it added
-  "whatsNew.shortAddressTitle": "छोटे पते",
-  "whatsNew.shortAddressBody": "किसी साइट का पता https:// के बिना लिखें, जैसे npr.org, और FeedWell उसे अपने-आप जोड़ देता है।",
-  // 1.21.3: Firebase Cloud Messaging, which came with expo-notifications, left out of the build
-  "whatsNew.lessGoogleTitle": "Google का कम कोड",
-  "whatsNew.lessGoogleBody": "FeedWell सूचनाओं के लिए जिस कोड का इस्तेमाल करता है, उसके साथ Google की पुश मैसेजिंग के कुछ हिस्से भी आए थे। FeedWell ने उनका कभी इस्तेमाल नहीं किया, और अब वे हटा दिए गए हैं। पढ़ने का अनुस्मारक पहले की तरह काम करता है।",
-  // 1.21.3: the reading reminder was scheduled twice and could arrive twice
-  "whatsNew.oneReminderTitle": "एक बार में एक अनुस्मारक",
-  "whatsNew.oneReminderBody": "पढ़ने का अनुस्मारक कभी-कभी दो बार आता था। अब यह एक ही बार आता है।",
   // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "सेटिंग्स खोजें...",
   "settings.searchNoResults": "कोई सेटिंग मेल नहीं खाती",
@@ -689,4 +678,24 @@ export default {
   // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "नया आइकन",
   "whatsNew.newIconBody": "FeedWell का आइकन नया है: गहरे बैकग्राउंड पर हल्के स्लेटी रंग का लोगो। अगर आप थीम वाले आइकन इस्तेमाल करते हैं, तो यह पहले जैसा दिखता है।",
+  // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
+  "settings.articleAge1Day": "1 दिन",
+  "settings.articleAge1Week": "1 हफ़्ता",
+  // 1.23.0: OPML. Restore Data adds an OPML file's feeds; Export as OPML writes the list as one
+  "settings.exportOpml": "OPML के रूप में निर्यात करें",
+  "settings.exportOpmlDesc": "अपने फ़ीड ऐसी फ़ाइल में सहेजें जिसे दूसरे RSS रीडर आयात कर सकें",
+  "settings.exportOpmlEmpty": "निर्यात करने के लिए अभी कोई फ़ीड नहीं है।",
+  "settings.exportOpmlError": "आपके फ़ीड निर्यात नहीं हो सके। कृपया फिर कोशिश करें।",
+  "settings.opmlImportMessage": "इस OPML फ़ाइल में नए फ़ीड: {count}\nपहले से आपकी सूची में: {existing}\n\nनए फ़ीड जोड़ें?",
+  "settings.opmlImportDone": "नए फ़ीड आपकी सूची में हैं, और उनके लेख लोड हो रहे हैं।",
+  "settings.opmlNothingNew": "इस OPML फ़ाइल के सभी फ़ीड पहले से आपकी सूची में हैं।",
+  "settings.opmlNoFeeds": "इस OPML फ़ाइल में कोई फ़ीड नहीं मिला।",
+  // 1.23.0: OPML import and export
+  "whatsNew.opmlTitle": "OPML आयात और निर्यात",
+  "whatsNew.opmlBody": "डेटा पुनर्स्थापित करें अब दूसरे रीडर की OPML फ़ाइल के फ़ीड भी जोड़ता है, और OPML के रूप में निर्यात करें आपके फ़ीड किसी भी रीडर के लिए सहेजता है।",
+  // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
+  "whatsNew.articleAgeBody": "लेख आयु फ़िल्टर में अब 1 दिन और 1 हफ़्ता भी है, ताकि सिर्फ़ ताज़ा ख़बरें रहें।",
+  // 1.23.0: changing the app language no longer asks ML Kit about the offline model
+  "whatsNew.mlKitTitle": "ML Kit अब कम चलता है",
+  "whatsNew.mlKitBody": "ऐप की भाषा बदलने पर अब ऑफ़लाइन अनुवाद मॉडल की जाँच नहीं होती। Google का ML Kit अब सिर्फ़ अनुवाद करते समय या डाउनलोड किए गए मॉडल खोलने पर चलता है।",
 };

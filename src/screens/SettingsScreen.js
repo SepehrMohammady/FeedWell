@@ -57,6 +57,7 @@ import {
   createBackup,
   currentCounts,
   downloadOnWeb,
+  downloadOpmlOnWeb,
   folderNameOf,
   getAutoBackupState,
   listAutomaticBackups,
@@ -65,22 +66,23 @@ import {
   readPickedFile,
   resetSettings,
   runAutomaticBackup,
+  textOf,
   turnOffAutomaticBackup,
   turnOnAutomaticBackup,
+  writeOpmlShareCopy,
   writeShareCopy,
 } from '../services/BackupService';
+import { OPML_MIME, feedsInOpml, looksLikeOpml, opmlFileName, opmlOf } from '../utils/opml';
 import {
   AVAILABLE_LANGUAGES,
   getPopularLanguages,
   getDisplayName,
-  getMLKitName,
   loadTargetLanguage,
   saveTargetLanguage,
   loadTranslationMode,
   saveTranslationMode,
   TRANSLATION_MODES,
   getLanguageModelsStatus,
-  isModelDownloaded,
   downloadModel,
   deleteModel,
 } from '../utils/translationService';
@@ -169,9 +171,10 @@ const SEARCH_ROWS = [
   { page: 'widget', only: 'android', id: 'widgetOpacity', title: 'settings.widgetOpacity' },
   { page: 'data' },
   { page: 'data', id: 'backup', title: 'settings.backupData', words: ['settings.backupDataDesc'] },
-  { page: 'data', id: 'restore', title: 'settings.restoreData', words: ['settings.restoreDataDesc'] },
+  { page: 'data', id: 'restore', title: 'settings.restoreData', words: ['settings.restoreDataDesc'], names: ['OPML'] },
   { page: 'data', only: 'autoBackup', id: 'autoBackup', title: 'backup.autoBackup', words: ['backup.autoBackupDesc'] },
   { page: 'data', only: 'autoBackup', id: 'backupFolder', title: 'backup.folder', when: 'autoBackup', under: 'autoBackup' },
+  { page: 'data', id: 'exportOpml', title: 'settings.exportOpml', words: ['settings.exportOpmlDesc'], names: ['OPML'] },
   { page: 'data', id: 'reset', title: 'settings.resetTitle', words: ['settings.resetSettingsDesc'] },
   { page: 'data', id: 'clearAll', title: 'settings.clearAllData', words: ['settings.clearAllDataDesc'] },
   { action: 'tour', title: 'settings.appTour', words: ['settings.appTourDesc'] },
@@ -195,7 +198,7 @@ export default function SettingsScreen({ navigation }) {
   const { showImages, autoRefresh, showBookmarkIndicators, skipArticleView, showReadingPositionInFeeds, allowRotation, speechRate, readerHeaderActions, reduceMotion, readingReminder, updateShowImages, updateAutoRefresh, updateShowBookmarkIndicators, updateSkipArticleView, updateShowReadingPositionInFeeds, updateAllowRotation, updateSpeechRate, updateReaderHeaderActions, updateReduceMotion, updateReadingReminder, maxArticleAge, updateMaxArticleAge, autoScrollEnabled, autoScrollDelay, autoScrollSpeed, updateAutoScrollEnabled, updateAutoScrollDelay, updateAutoScrollSpeed, keepAwakeEnabled, updateKeepAwakeEnabled, autoTranslate, updateAutoTranslate } = useAppSettings();
   const { feedRegionUserSet, updateFeedRegion, translationTargetUserSet, markTranslationTargetUserSet, readingFont, updateReadingFont, motionCuesStyle, updateMotionCuesStyle } = useAppSettings();
   const { widgetSource, widgetFeedUrl, updateWidgetSource, updateWidgetFeedUrl, dimReadArticles, updateDimReadArticles, swipeRightAction, swipeLeftAction, updateSwipeRightAction, updateSwipeLeftAction } = useAppSettings();
-  const { feeds } = useFeed();
+  const { feeds, addFeeds } = useFeed();
   const { autoPlay, setAutoPlay, currentSound } = useAmbientSound();
   const { t, language, setLanguage, isRTL, formatNumber } = useTranslation();
   const insets = useSafeAreaInsets();
@@ -334,35 +337,22 @@ export default function SettingsScreen({ navigation }) {
       await updateFeedRegion(code === 'en' ? 'global' : code, false);
     }
 
-    // Suggest (never force) a matching translation target + offline model.
+    // Translation follows the app language unless the user picked its language.
+    // No question about the offline model here: asking ML Kit whether a model
+    // is on the phone already queues usage data for Google, so ML Kit runs only
+    // when someone translates or opens Downloaded Models. A translation
+    // downloads a missing model itself.
     if (!translationTargetUserSet && code !== 'en') {
       setTargetLangCode(code);
       await saveTargetLanguage(code);
-      try {
-        const mlName = getMLKitName(code);
-        const downloaded = await isModelDownloaded(mlName);
-        if (!downloaded) {
-          // Use tStatic with the NEW code: `t` from this render still points at the
-          // previous language until the re-render, so the prompt would otherwise
-          // appear in the old language.
-          setAlertConfig({
-            visible: true,
-            title: tStatic('language.offlineModelTitle', code),
-            message: tStatic('language.offlineModelBody', code, { language: getDisplayName(code) }),
-            icon: 'cloud-download-outline',
-            buttons: [
-              { text: tStatic('common.download', code), onPress: () => { downloadModel(mlName); } },
-              { text: tStatic('common.later', code), style: 'cancel' },
-            ],
-          });
-        }
-      } catch (e) { /* ignore */ }
     }
   };
 
-  // Article age filter options
+  // Article age filter options: months above 0, days below (utils/articleAge)
   const articleAgeOptions = [
     { value: 0, label: t('settings.articleAgeNoLimit') },
+    { value: -1, label: t('settings.articleAge1Day') },
+    { value: -7, label: t('settings.articleAge1Week') },
     { value: 1, label: t('settings.articleAge1Month') },
     { value: 3, label: t('settings.articleAge3Months') },
     { value: 6, label: t('settings.articleAge6Months') },
@@ -370,9 +360,9 @@ export default function SettingsScreen({ navigation }) {
     { value: 24, label: t('settings.articleAge2Years') },
   ];
 
-  const getArticleAgeLabel = (months) => {
-    const option = articleAgeOptions.find(o => o.value === months);
-    return option ? option.label : t('settings.articleAgeMonths', { count: formatNumber(months) });
+  const getArticleAgeLabel = (value) => {
+    const option = articleAgeOptions.find(o => o.value === value);
+    return option ? option.label : t('settings.articleAgeMonths', { count: formatNumber(value) });
   };
 
   // Widget settings handlers
@@ -616,6 +606,32 @@ export default function SettingsScreen({ navigation }) {
     }
   };
 
+  // The feed list as an OPML file, for another feed reader: the share sheet on
+  // the phone, a download on the web
+  const handleExportOpml = async () => {
+    if (feeds.length === 0) {
+      setAlertConfig({ visible: true, title: t('settings.exportOpml'), message: t('settings.exportOpmlEmpty'), icon: 'information-circle-outline', buttons: [{ text: t('common.ok') }] });
+      return;
+    }
+    try {
+      const opml = { name: opmlFileName(), text: opmlOf(feeds) };
+      if (Platform.OS === 'web') {
+        downloadOpmlOnWeb(opml);
+        return;
+      }
+      if (!(await Sharing.isAvailableAsync())) throw new Error('No share sheet');
+      const uri = writeOpmlShareCopy(opml);
+      try {
+        await Sharing.shareAsync(uri, { mimeType: OPML_MIME, dialogTitle: t('settings.exportOpml'), UTI: 'public.xml' });
+      } catch (shareError) {
+        console.log('Share dismissed:', shareError?.message);
+      }
+    } catch (error) {
+      console.error('Error exporting OPML:', error);
+      showError(t('settings.exportOpmlError'));
+    }
+  };
+
   const applyBackup = async (backup, mode) => {
     let result;
     try {
@@ -645,8 +661,56 @@ export default function SettingsScreen({ navigation }) {
     });
   };
 
-  // Checks the file, then shows what it holds and offers Replace or Merge
+  // An OPML file from another feed reader: says how many of its feeds are new,
+  // and adds them. Nothing else on the phone changes.
+  const importOpml = async (bytes) => {
+    const found = await whileBusy(async () => feedsInOpml(await textOf(bytes)));
+    const notice = (messageKey, icon) => setAlertConfig({
+      visible: true, title: t('settings.restoreData'), message: t(messageKey), icon, buttons: [{ text: t('common.ok') }],
+    });
+    if (!found || found.length === 0) {
+      notice('settings.opmlNoFeeds', 'alert-circle-outline');
+      return;
+    }
+    const known = new Set(feeds.map((feed) => feed.url));
+    const fresh = found.filter((feed) => !known.has(feed.url));
+    if (fresh.length === 0) {
+      notice('settings.opmlNothingNew', 'information-circle-outline');
+      return;
+    }
+    setAlertConfig({
+      visible: true,
+      title: t('settings.restoreData'),
+      message: t('settings.opmlImportMessage', {
+        count: formatNumber(fresh.length),
+        existing: formatNumber(found.length - fresh.length),
+      }),
+      icon: 'cloud-download-outline',
+      buttons: [
+        { text: t('common.cancel'), style: 'cancel' },
+        {
+          text: t('common.add'),
+          onPress: async () => {
+            try {
+              await addFeeds(fresh);
+              setAlertConfig({ visible: true, title: t('common.success'), message: t('settings.opmlImportDone'), icon: 'checkmark-circle-outline', buttons: [{ text: t('common.ok') }] });
+            } catch (error) {
+              console.error('Error adding the feeds of an OPML file:', error);
+              showError(t('settings.restoreError'));
+            }
+          },
+        },
+      ],
+    });
+  };
+
+  // Checks the file, then shows what it holds and offers Replace or Merge.
+  // An OPML file goes to importOpml instead.
   const restoreFromBytes = async (bytes) => {
+    if (looksLikeOpml(bytes)) {
+      await importOpml(bytes);
+      return;
+    }
     let backup;
     try {
       backup = await whileBusy(() => readBackup(bytes));
@@ -695,7 +759,7 @@ export default function SettingsScreen({ navigation }) {
   const pickWebFile = () => {
     const input = document.createElement('input');
     input.type = 'file';
-    input.accept = '.feedwell,.json,application/json,application/octet-stream';
+    input.accept = '.feedwell,.json,.opml,.xml,application/json,application/octet-stream,text/x-opml,text/xml';
     input.onchange = async (event) => {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
@@ -1538,6 +1602,17 @@ export default function SettingsScreen({ navigation }) {
           />
         )}
       </ListCard>
+      <View style={styles.group}>
+        <ListCard>
+          <SettingItem
+            findId="exportOpml"
+            title={t('settings.exportOpml')}
+            description={t('settings.exportOpmlDesc')}
+            onPress={handleExportOpml}
+            rightElement={<Ionicons name="share-outline" size={20} color={colors.mainInk} />}
+          />
+        </ListCard>
+      </View>
       <View style={styles.group}>
         <ListCard>
           <SettingItem

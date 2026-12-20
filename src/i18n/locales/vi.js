@@ -87,8 +87,6 @@ export default {
   // --- App language / translation coupling ---
   "language.appTitle": "Ngôn ngữ ứng dụng",
   "language.pickerTitle": "Chọn ngôn ngữ ứng dụng",
-  "language.offlineModelTitle": "Tải gói dịch ngoại tuyến?",
-  "language.offlineModelBody": "Tải gói dịch ngoại tuyến cho {language} để bạn có thể dịch bài viết mà không cần internet?",
 
   // --- Notifications (shown outside React via tStatic) ---
   "notif.title": "Đến giờ đọc rồi",
@@ -430,7 +428,7 @@ export default {
   "settings.backupData": "Sao lưu dữ liệu",
   "settings.backupDataDesc": "Xuất toàn bộ nguồn cấp, bài viết và cài đặt",
   "settings.restoreData": "Khôi phục dữ liệu",
-  "settings.restoreDataDesc": "Nhập dữ liệu từ tệp sao lưu",
+  "settings.restoreDataDesc": "Nhập bản sao lưu, hoặc các nguồn cấp từ tệp OPML",
   "settings.clearAllData": "Xóa toàn bộ dữ liệu",
   "settings.clearAllDataDesc": "Xóa nguồn cấp, bài viết, bài viết đã lưu và ghi chú. Cài đặt của bạn vẫn còn.",
   "settings.clearAllDataTitle": "Xóa toàn bộ dữ liệu",
@@ -685,15 +683,6 @@ export default {
   "feedFilter.clear": "Xóa bộ lọc",
   "feedFilter.noMatchTitle": "Không có bài nào khớp",
   "feedFilter.noMatchBody": "Hãy thử lựa chọn khác, hoặc xóa bộ lọc.",
-  // 1.21.3: an address typed without https:// (npr.org) gets it added
-  "whatsNew.shortAddressTitle": "Địa chỉ ngắn hơn",
-  "whatsNew.shortAddressBody": "Nhập địa chỉ trang web mà không cần https://, như npr.org, FeedWell sẽ tự thêm vào.",
-  // 1.21.3: Firebase Cloud Messaging, which came with expo-notifications, left out of the build
-  "whatsNew.lessGoogleTitle": "Ít mã của Google hơn",
-  "whatsNew.lessGoogleBody": "Mã mà FeedWell dùng cho thông báo từng đi kèm một phần dịch vụ tin nhắn đẩy của Google. FeedWell chưa bao giờ dùng phần này, và giờ đã gỡ bỏ. Nhắc nhở đọc bài vẫn hoạt động như trước.",
-  // 1.21.3: the reading reminder was scheduled twice and could arrive twice
-  "whatsNew.oneReminderTitle": "Mỗi lần một lời nhắc",
-  "whatsNew.oneReminderBody": "Nhắc nhở đọc bài có thể đến hai lần. Giờ chỉ đến một lần.",
   // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Tìm trong cài đặt...",
   "settings.searchNoResults": "Không có cài đặt nào khớp",
@@ -705,4 +694,24 @@ export default {
   // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "Biểu tượng mới",
   "whatsNew.newIconBody": "FeedWell có biểu tượng mới: logo màu xám nhạt trên nền tối. Nếu bạn dùng biểu tượng theo chủ đề, biểu tượng vẫn trông như trước.",
+  // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
+  "settings.articleAge1Day": "1 ngày",
+  "settings.articleAge1Week": "1 tuần",
+  // 1.23.0: OPML. Restore Data adds an OPML file's feeds; Export as OPML writes the list as one
+  "settings.exportOpml": "Xuất dạng OPML",
+  "settings.exportOpmlDesc": "Lưu các nguồn cấp của bạn vào một tệp mà trình đọc RSS khác có thể nhập",
+  "settings.exportOpmlEmpty": "Chưa có nguồn cấp nào để xuất.",
+  "settings.exportOpmlError": "Không xuất được các nguồn cấp. Vui lòng thử lại.",
+  "settings.opmlImportMessage": "Nguồn cấp mới trong tệp OPML này: {count}\nĐã có trong danh sách của bạn: {existing}\n\nThêm các nguồn cấp mới?",
+  "settings.opmlImportDone": "Các nguồn cấp mới đã có trong danh sách của bạn và bài viết của chúng đang được tải.",
+  "settings.opmlNothingNew": "Mọi nguồn cấp trong tệp OPML này đã có trong danh sách của bạn.",
+  "settings.opmlNoFeeds": "Không tìm thấy nguồn cấp nào trong tệp OPML này.",
+  // 1.23.0: OPML import and export
+  "whatsNew.opmlTitle": "Nhập và xuất OPML",
+  "whatsNew.opmlBody": "Khôi phục dữ liệu giờ thêm được cả nguồn cấp từ tệp OPML của trình đọc khác, và Xuất dạng OPML lưu nguồn cấp của bạn cho mọi trình đọc.",
+  // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
+  "whatsNew.articleAgeBody": "Lọc theo thời gian bài viết giờ có thêm 1 ngày và 1 tuần, để chỉ giữ tin mới nhất.",
+  // 1.23.0: changing the app language no longer asks ML Kit about the offline model
+  "whatsNew.mlKitTitle": "ML Kit chạy ít hơn",
+  "whatsNew.mlKitBody": "Đổi ngôn ngữ ứng dụng không còn kiểm tra gói dịch ngoại tuyến. ML Kit của Google chỉ chạy khi bạn dịch hoặc mở Gói đã tải.",
 };

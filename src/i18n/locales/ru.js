@@ -87,8 +87,6 @@ export default {
   // --- App language / translation coupling ---
   "language.appTitle": "Язык приложения",
   "language.pickerTitle": "Выберите язык приложения",
-  "language.offlineModelTitle": "Скачать офлайн-перевод?",
-  "language.offlineModelBody": "Скачать модель офлайн-перевода для языка «{language}», чтобы переводить статьи без интернета?",
 
   // --- Notifications (shown outside React via tStatic) ---
   "notif.title": "Время читать",
@@ -364,7 +362,7 @@ export default {
   "settings.readingReminderOffDesc": "Без напоминаний о чтении",
   "settings.articleAgeFilter": "Фильтр по возрасту статей",
   "settings.articleAgeFilterNoLimitDesc": "Без ограничений — показывать все статьи",
-  "settings.articleAgeFilterDesc": "Показывать только статьи за последние {period}",
+  "settings.articleAgeFilterDesc": "Показывать только статьи за период: {period}",
   "settings.articleAgeNoLimit": "Без ограничений",
   "settings.articleAge1Month": "1 месяц",
   "settings.articleAge3Months": "3 месяца",
@@ -430,7 +428,7 @@ export default {
   "settings.backupData": "Резервное копирование",
   "settings.backupDataDesc": "Экспорт всех лент, статей и настроек",
   "settings.restoreData": "Восстановить данные",
-  "settings.restoreDataDesc": "Импорт данных из файла резервной копии",
+  "settings.restoreDataDesc": "Импорт резервной копии или лент из файла OPML",
   "settings.clearAllData": "Очистить все данные",
   "settings.clearAllDataDesc": "Удаляет ленты, статьи, сохранённые статьи и заметки. Настройки остаются.",
   "settings.clearAllDataTitle": "Очистить все данные",
@@ -705,15 +703,6 @@ export default {
   "feedFilter.clear": "Сбросить фильтры",
   "feedFilter.noMatchTitle": "Нет подходящих статей",
   "feedFilter.noMatchBody": "Выберите что-то другое или сбросьте фильтры.",
-  // 1.21.3: an address typed without https:// (npr.org) gets it added
-  "whatsNew.shortAddressTitle": "Короткие адреса",
-  "whatsNew.shortAddressBody": "Вводите адрес сайта без https://, например npr.org, и FeedWell добавит его сам.",
-  // 1.21.3: Firebase Cloud Messaging, which came with expo-notifications, left out of the build
-  "whatsNew.lessGoogleTitle": "Меньше кода Google",
-  "whatsNew.lessGoogleBody": "Вместе с кодом, который FeedWell использует для уведомлений, в приложение попадали части push-сообщений Google. FeedWell никогда ими не пользовался, и теперь их нет. Напоминание о чтении работает как прежде.",
-  // 1.21.3: the reading reminder was scheduled twice and could arrive twice
-  "whatsNew.oneReminderTitle": "Одно напоминание за раз",
-  "whatsNew.oneReminderBody": "Напоминание о чтении могло прийти дважды. Теперь оно приходит один раз.",
   // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Поиск настроек...",
   "settings.searchNoResults": "Нет подходящих настроек",
@@ -725,4 +714,24 @@ export default {
   // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "Новый значок",
   "whatsNew.newIconBody": "У FeedWell новый значок: светло-серый логотип на тёмном фоне. Если вы используете тематические значки, он выглядит как раньше.",
+  // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
+  "settings.articleAge1Day": "1 день",
+  "settings.articleAge1Week": "1 неделя",
+  // 1.23.0: OPML. Restore Data adds an OPML file's feeds; Export as OPML writes the list as one
+  "settings.exportOpml": "Экспорт в OPML",
+  "settings.exportOpmlDesc": "Сохранить ленты в файл, который могут импортировать другие RSS-ридеры",
+  "settings.exportOpmlEmpty": "Пока нет лент для экспорта.",
+  "settings.exportOpmlError": "Не удалось экспортировать ленты. Попробуйте ещё раз.",
+  "settings.opmlImportMessage": "Новых лент в этом файле OPML: {count}\nУже в вашем списке: {existing}\n\nДобавить новые ленты?",
+  "settings.opmlImportDone": "Новые ленты добавлены в ваш список, их статьи загружаются.",
+  "settings.opmlNothingNew": "Все ленты из этого файла OPML уже есть в вашем списке.",
+  "settings.opmlNoFeeds": "В этом файле OPML не найдено ни одной ленты.",
+  // 1.23.0: OPML import and export
+  "whatsNew.opmlTitle": "Импорт и экспорт OPML",
+  "whatsNew.opmlBody": "Восстановление данных теперь добавляет и ленты из файла OPML другого ридера, а Экспорт в OPML сохраняет ваши ленты для любого ридера.",
+  // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
+  "whatsNew.articleAgeBody": "В фильтре по возрасту статей теперь есть 1 день и 1 неделя, чтобы оставались только свежие новости.",
+  // 1.23.0: changing the app language no longer asks ML Kit about the offline model
+  "whatsNew.mlKitTitle": "ML Kit запускается реже",
+  "whatsNew.mlKitBody": "Смена языка приложения больше не ищет офлайн-модель перевода. ML Kit от Google запускается, только когда вы переводите или открываете Скачанные модели.",
 };

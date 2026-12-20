@@ -89,8 +89,6 @@ export default {
   // --- App language / translation coupling ---
   'language.appTitle': 'App Language',
   'language.pickerTitle': 'Choose App Language',
-  'language.offlineModelTitle': 'Download offline translation?',
-  'language.offlineModelBody': 'Download the offline translation model for {language} so you can translate articles without internet?',
 
   // --- Notifications (shown outside React via tStatic) ---
   'notif.title': 'Time to read',
@@ -366,7 +364,7 @@ export default {
   'settings.readingReminderOffDesc': 'No reading reminders',
   'settings.articleAgeFilter': 'Article Age Filter',
   'settings.articleAgeFilterNoLimitDesc': 'No limit — show all articles',
-  'settings.articleAgeFilterDesc': 'Only show articles from the last {period}',
+  'settings.articleAgeFilterDesc': 'Hide articles older than {period}',
   'settings.articleAgeNoLimit': 'No limit',
   'settings.articleAge1Month': '1 month',
   'settings.articleAge3Months': '3 months',
@@ -432,7 +430,7 @@ export default {
   'settings.backupData': 'Backup Data',
   'settings.backupDataDesc': 'Export all feeds, articles, and settings',
   'settings.restoreData': 'Restore Data',
-  'settings.restoreDataDesc': 'Import data from a backup file',
+  'settings.restoreDataDesc': 'Import a backup, or the feeds from an OPML file',
   'settings.clearAllData': 'Clear All Data',
   'settings.clearAllDataDesc': 'Delete feeds, articles, saved articles and notes. Your settings stay.',
   'settings.clearAllDataTitle': 'Clear All Data',
@@ -696,15 +694,6 @@ export default {
   'feedFilter.clear': 'Clear filters',
   'feedFilter.noMatchTitle': 'No articles match',
   'feedFilter.noMatchBody': 'Try other choices, or clear the filters.',
-  // 1.21.3: an address typed without https:// (npr.org) gets it added
-  'whatsNew.shortAddressTitle': 'Shorter addresses',
-  'whatsNew.shortAddressBody': 'Type a site\'s address without https://, such as npr.org, and FeedWell adds it for you.',
-  // 1.21.3: Firebase Cloud Messaging, which came with expo-notifications, left out of the build
-  'whatsNew.lessGoogleTitle': 'Less Google code',
-  'whatsNew.lessGoogleBody': 'Parts of Google\'s push messaging came along with the code FeedWell uses for notifications. FeedWell never used them, and they are gone now. Reading reminders work as before.',
-  // 1.21.3: the reading reminder was scheduled twice and could arrive twice
-  'whatsNew.oneReminderTitle': 'One reminder at a time',
-  'whatsNew.oneReminderBody': 'The reading reminder could arrive twice. Now it comes once.',
   // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   'settings.searchPlaceholder': 'Search settings...',
   'settings.searchNoResults': 'No settings match',
@@ -716,4 +705,24 @@ export default {
   // 1.22.0: the new app icon, the logo in light gray on the dark wash
   'whatsNew.newIconTitle': 'A new icon',
   'whatsNew.newIconBody': 'FeedWell has a new icon: the logo in light gray on a dark background. If you use themed icons, it looks as before.',
+  // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
+  'settings.articleAge1Day': '1 day',
+  'settings.articleAge1Week': '1 week',
+  // 1.23.0: OPML. Restore Data adds an OPML file's feeds; Export as OPML writes the list as one
+  'settings.exportOpml': 'Export as OPML',
+  'settings.exportOpmlDesc': 'Save your feeds in a file that other RSS readers can import',
+  'settings.exportOpmlEmpty': 'There are no feeds to export yet.',
+  'settings.exportOpmlError': "Your feeds couldn't be exported. Please try again.",
+  'settings.opmlImportMessage': 'New feeds in this OPML file: {count}\nAlready in your list: {existing}\n\nAdd the new feeds?',
+  'settings.opmlImportDone': 'The new feeds are in your list, and their articles are loading.',
+  'settings.opmlNothingNew': 'Every feed in this OPML file is already in your list.',
+  'settings.opmlNoFeeds': 'No feeds were found in this OPML file.',
+  // 1.23.0: OPML import and export
+  'whatsNew.opmlTitle': 'OPML import and export',
+  'whatsNew.opmlBody': "Restore Data now also adds the feeds from another reader's OPML file, and Export as OPML saves yours for any reader.",
+  // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
+  'whatsNew.articleAgeBody': 'The Article Age Filter now also offers 1 day and 1 week, to keep only the latest news.',
+  // 1.23.0: changing the app language no longer asks ML Kit about the offline model
+  'whatsNew.mlKitTitle': 'ML Kit runs less often',
+  'whatsNew.mlKitBody': "Changing the app language no longer checks for an offline translation model. Google's ML Kit now runs only when you translate or open Downloaded Models.",
 };

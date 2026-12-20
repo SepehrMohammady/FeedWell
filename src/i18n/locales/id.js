@@ -87,8 +87,6 @@ export default {
   // --- App language / translation coupling ---
   "language.appTitle": "Bahasa Aplikasi",
   "language.pickerTitle": "Pilih Bahasa Aplikasi",
-  "language.offlineModelTitle": "Unduh terjemahan offline?",
-  "language.offlineModelBody": "Unduh model terjemahan offline untuk {language} agar Anda dapat menerjemahkan artikel tanpa internet?",
 
   // --- Notifications (shown outside React via tStatic) ---
   "notif.title": "Waktunya membaca",
@@ -430,7 +428,7 @@ export default {
   "settings.backupData": "Cadangkan Data",
   "settings.backupDataDesc": "Ekspor semua feed, artikel, dan pengaturan",
   "settings.restoreData": "Pulihkan Data",
-  "settings.restoreDataDesc": "Impor data dari file cadangan",
+  "settings.restoreDataDesc": "Impor cadangan, atau feed dari file OPML",
   "settings.clearAllData": "Hapus Semua Data",
   "settings.clearAllDataDesc": "Hapus feed, artikel, artikel tersimpan, dan catatan. Pengaturan Anda tetap ada.",
   "settings.clearAllDataTitle": "Hapus Semua Data",
@@ -685,15 +683,6 @@ export default {
   "feedFilter.clear": "Hapus filter",
   "feedFilter.noMatchTitle": "Tidak ada artikel yang cocok",
   "feedFilter.noMatchBody": "Coba pilihan lain, atau hapus filter.",
-  // 1.21.3: an address typed without https:// (npr.org) gets it added
-  "whatsNew.shortAddressTitle": "Alamat lebih pendek",
-  "whatsNew.shortAddressBody": "Ketik alamat situs tanpa https://, misalnya npr.org, dan FeedWell menambahkannya untuk Anda.",
-  // 1.21.3: Firebase Cloud Messaging, which came with expo-notifications, left out of the build
-  "whatsNew.lessGoogleTitle": "Lebih sedikit kode Google",
-  "whatsNew.lessGoogleBody": "Bagian dari layanan pesan push Google ikut terbawa bersama kode yang dipakai FeedWell untuk notifikasi. FeedWell tidak pernah memakainya, dan kini sudah dihapus. Pengingat membaca tetap berfungsi seperti sebelumnya.",
-  // 1.21.3: the reading reminder was scheduled twice and could arrive twice
-  "whatsNew.oneReminderTitle": "Satu pengingat saja",
-  "whatsNew.oneReminderBody": "Pengingat membaca bisa muncul dua kali. Sekarang hanya muncul sekali.",
   // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Cari pengaturan...",
   "settings.searchNoResults": "Tidak ada pengaturan yang cocok",
@@ -705,4 +694,24 @@ export default {
   // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "Ikon baru",
   "whatsNew.newIconBody": "FeedWell punya ikon baru: logo abu-abu muda di atas latar gelap. Jika Anda memakai ikon bertema, tampilannya tetap seperti sebelumnya.",
+  // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
+  "settings.articleAge1Day": "1 hari",
+  "settings.articleAge1Week": "1 minggu",
+  // 1.23.0: OPML. Restore Data adds an OPML file's feeds; Export as OPML writes the list as one
+  "settings.exportOpml": "Ekspor sebagai OPML",
+  "settings.exportOpmlDesc": "Simpan feed Anda dalam file yang bisa diimpor pembaca RSS lain",
+  "settings.exportOpmlEmpty": "Belum ada feed untuk diekspor.",
+  "settings.exportOpmlError": "Feed Anda tidak dapat diekspor. Silakan coba lagi.",
+  "settings.opmlImportMessage": "Feed baru di file OPML ini: {count}\nSudah ada di daftar Anda: {existing}\n\nTambahkan feed baru?",
+  "settings.opmlImportDone": "Feed baru sudah ada di daftar Anda, dan artikelnya sedang dimuat.",
+  "settings.opmlNothingNew": "Semua feed di file OPML ini sudah ada di daftar Anda.",
+  "settings.opmlNoFeeds": "Tidak ada feed yang ditemukan di file OPML ini.",
+  // 1.23.0: OPML import and export
+  "whatsNew.opmlTitle": "Impor dan ekspor OPML",
+  "whatsNew.opmlBody": "Pulihkan Data kini juga menambahkan feed dari file OPML pembaca lain, dan Ekspor sebagai OPML menyimpan feed Anda untuk pembaca mana pun.",
+  // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
+  "whatsNew.articleAgeBody": "Filter Usia Artikel kini juga punya pilihan 1 hari dan 1 minggu, agar hanya berita terbaru yang tersisa.",
+  // 1.23.0: changing the app language no longer asks ML Kit about the offline model
+  "whatsNew.mlKitTitle": "ML Kit lebih jarang berjalan",
+  "whatsNew.mlKitBody": "Mengganti bahasa aplikasi tidak lagi memeriksa model terjemahan offline. ML Kit dari Google hanya berjalan saat Anda menerjemahkan atau membuka Model Terunduh.",
 };

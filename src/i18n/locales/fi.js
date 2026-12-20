@@ -87,8 +87,6 @@ export default {
   // --- App language / translation coupling ---
   "language.appTitle": "Sovelluksen kieli",
   "language.pickerTitle": "Valitse sovelluksen kieli",
-  "language.offlineModelTitle": "Ladataanko offline-käännös?",
-  "language.offlineModelBody": "Ladataanko kielen {language} offline-käännösmalli, jotta voit kääntää artikkeleita ilman internetyhteyttä?",
 
   // --- Notifications (shown outside React via tStatic) ---
   "notif.title": "Lukuhetki",
@@ -430,7 +428,7 @@ export default {
   "settings.backupData": "Varmuuskopioi tiedot",
   "settings.backupDataDesc": "Vie kaikki syötteet, artikkelit ja asetukset",
   "settings.restoreData": "Palauta tiedot",
-  "settings.restoreDataDesc": "Tuo tiedot varmuuskopiotiedostosta",
+  "settings.restoreDataDesc": "Tuo varmuuskopio tai OPML-tiedoston syötteet",
   "settings.clearAllData": "Tyhjennä kaikki tiedot",
   "settings.clearAllDataDesc": "Poistaa syötteet, artikkelit, tallennetut artikkelit ja muistiinpanot. Asetukset säilyvät.",
   "settings.clearAllDataTitle": "Tyhjennä kaikki tiedot",
@@ -694,15 +692,6 @@ export default {
   "feedFilter.clear": "Tyhjennä suodattimet",
   "feedFilter.noMatchTitle": "Ei osuvia artikkeleita",
   "feedFilter.noMatchBody": "Kokeile muita valintoja tai tyhjennä suodattimet.",
-  // 1.21.3: an address typed without https:// (npr.org) gets it added
-  "whatsNew.shortAddressTitle": "Lyhyemmät osoitteet",
-  "whatsNew.shortAddressBody": "Kirjoita sivuston osoite ilman https://-alkua, esimerkiksi npr.org, niin FeedWell lisää sen puolestasi.",
-  // 1.21.3: Firebase Cloud Messaging, which came with expo-notifications, left out of the build
-  "whatsNew.lessGoogleTitle": "Vähemmän Googlen koodia",
-  "whatsNew.lessGoogleBody": "FeedWellin ilmoituksiin käyttämän koodin mukana tuli osia Googlen push-viesteistä. FeedWell ei koskaan käyttänyt niitä, ja nyt ne on poistettu. Lukumuistutus toimii kuten ennenkin.",
-  // 1.21.3: the reading reminder was scheduled twice and could arrive twice
-  "whatsNew.oneReminderTitle": "Yksi muistutus kerrallaan",
-  "whatsNew.oneReminderBody": "Lukumuistutus saattoi tulla kahdesti. Nyt se tulee kerran.",
   // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Hae asetuksista...",
   "settings.searchNoResults": "Ei osuvia asetuksia",
@@ -714,4 +703,24 @@ export default {
   // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "Uusi kuvake",
   "whatsNew.newIconBody": "FeedWellillä on uusi kuvake: logo vaaleanharmaana tummalla taustalla. Jos käytät teemakuvakkeita, se näyttää samalta kuin ennen.",
+  // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
+  "settings.articleAge1Day": "1 päivä",
+  "settings.articleAge1Week": "1 viikko",
+  // 1.23.0: OPML. Restore Data adds an OPML file's feeds; Export as OPML writes the list as one
+  "settings.exportOpml": "Vie OPML-tiedostona",
+  "settings.exportOpmlDesc": "Tallenna syötteesi tiedostoon, jonka muut RSS-lukijat voivat tuoda",
+  "settings.exportOpmlEmpty": "Vietäviä syötteitä ei vielä ole.",
+  "settings.exportOpmlError": "Syötteiden vienti epäonnistui. Yritä uudelleen.",
+  "settings.opmlImportMessage": "Uusia syötteitä tässä OPML-tiedostossa: {count}\nJo luettelossasi: {existing}\n\nLisätäänkö uudet syötteet?",
+  "settings.opmlImportDone": "Uudet syötteet ovat luettelossasi, ja niiden artikkeleita ladataan.",
+  "settings.opmlNothingNew": "Kaikki tämän OPML-tiedoston syötteet ovat jo luettelossasi.",
+  "settings.opmlNoFeeds": "Tästä OPML-tiedostosta ei löytynyt syötteitä.",
+  // 1.23.0: OPML import and export
+  "whatsNew.opmlTitle": "OPML-tuonti ja -vienti",
+  "whatsNew.opmlBody": "Palauta tiedot lisää nyt myös toisen lukijan OPML-tiedoston syötteet, ja Vie OPML-tiedostona tallentaa omasi mille tahansa lukijalle.",
+  // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
+  "whatsNew.articleAgeBody": "Artikkelien ikäsuodattimessa on nyt myös 1 päivä ja 1 viikko, niin vain tuoreimmat uutiset jäävät.",
+  // 1.23.0: changing the app language no longer asks ML Kit about the offline model
+  "whatsNew.mlKitTitle": "ML Kit toimii harvemmin",
+  "whatsNew.mlKitBody": "Sovelluksen kielen vaihto ei enää tarkista offline-käännösmallia. Googlen ML Kit toimii vain, kun käännät tai avaat Ladatut mallit.",
 };

@@ -87,8 +87,6 @@ export default {
   // --- App language / translation coupling ---
   "language.appTitle": "Alkalmazás nyelve",
   "language.pickerTitle": "Válaszd ki az alkalmazás nyelvét",
-  "language.offlineModelTitle": "Letöltöd az offline fordítást?",
-  "language.offlineModelBody": "Letöltöd a(z) {language} nyelvhez tartozó offline fordítási modellt, hogy internet nélkül is fordíthass cikkeket?",
 
   // --- Notifications (shown outside React via tStatic) ---
   "notif.title": "Itt az olvasás ideje",
@@ -430,7 +428,7 @@ export default {
   "settings.backupData": "Adatok mentése",
   "settings.backupDataDesc": "Az összes forrás, cikk és beállítás exportálása",
   "settings.restoreData": "Adatok visszaállítása",
-  "settings.restoreDataDesc": "Adatok importálása biztonsági mentésből",
+  "settings.restoreDataDesc": "Biztonsági mentés vagy egy OPML-fájl forrásainak importálása",
   "settings.clearAllData": "Összes adat törlése",
   "settings.clearAllDataDesc": "Törli a hírforrásokat, cikkeket, mentett cikkeket és jegyzeteket. A beállítások megmaradnak.",
   "settings.clearAllDataTitle": "Összes adat törlése",
@@ -694,15 +692,6 @@ export default {
   "feedFilter.clear": "Szűrők törlése",
   "feedFilter.noMatchTitle": "Nincs találat",
   "feedFilter.noMatchBody": "Próbálj más választást, vagy töröld a szűrőket.",
-  // 1.21.3: an address typed without https:// (npr.org) gets it added
-  "whatsNew.shortAddressTitle": "Rövidebb címek",
-  "whatsNew.shortAddressBody": "Írd be egy webhely címét https:// nélkül, például npr.org, és a FeedWell kiegészíti helyetted.",
-  // 1.21.3: Firebase Cloud Messaging, which came with expo-notifications, left out of the build
-  "whatsNew.lessGoogleTitle": "Kevesebb Google-kód",
-  "whatsNew.lessGoogleBody": "A FeedWell értesítésekhez használt kódjával a Google push-üzeneteinek egyes részei is bekerültek. A FeedWell sosem használta őket, és most már nincsenek benne. Az olvasási emlékeztető ugyanúgy működik, mint eddig.",
-  // 1.21.3: the reading reminder was scheduled twice and could arrive twice
-  "whatsNew.oneReminderTitle": "Egyszerre egy emlékeztető",
-  "whatsNew.oneReminderBody": "Az olvasási emlékeztető néha kétszer jött meg. Most már csak egyszer jön.",
   // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Keresés a beállításokban...",
   "settings.searchNoResults": "Nincs egyező beállítás",
@@ -714,4 +703,24 @@ export default {
   // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "Új ikon",
   "whatsNew.newIconBody": "A FeedWell új ikont kapott: világosszürke logó sötét háttéren. Ha témás ikonokat használsz, ugyanúgy néz ki, mint eddig.",
+  // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
+  "settings.articleAge1Day": "1 nap",
+  "settings.articleAge1Week": "1 hét",
+  // 1.23.0: OPML. Restore Data adds an OPML file's feeds; Export as OPML writes the list as one
+  "settings.exportOpml": "Exportálás OPML-ként",
+  "settings.exportOpmlDesc": "A források mentése egy fájlba, amelyet más RSS-olvasók importálni tudnak",
+  "settings.exportOpmlEmpty": "Még nincs exportálható forrás.",
+  "settings.exportOpmlError": "A forrásokat nem sikerült exportálni. Próbáld újra.",
+  "settings.opmlImportMessage": "Új források ebben az OPML-fájlban: {count}\nMár a listádon: {existing}\n\nHozzáadod az új forrásokat?",
+  "settings.opmlImportDone": "Az új források a listádon vannak, a cikkeik most töltődnek be.",
+  "settings.opmlNothingNew": "Az OPML-fájl minden forrása már a listádon van.",
+  "settings.opmlNoFeeds": "Ebben az OPML-fájlban nem található forrás.",
+  // 1.23.0: OPML import and export
+  "whatsNew.opmlTitle": "OPML importálás és exportálás",
+  "whatsNew.opmlBody": "Az Adatok visszaállítása most egy másik olvasó OPML-fájljának forrásait is hozzáadja, az Exportálás OPML-ként pedig bármely olvasónak elmenti a tieidet.",
+  // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
+  "whatsNew.articleAgeBody": "A cikkek korának szűrésében most már 1 nap és 1 hét is választható, hogy csak a legfrissebb hírek maradjanak.",
+  // 1.23.0: changing the app language no longer asks ML Kit about the offline model
+  "whatsNew.mlKitTitle": "Az ML Kit ritkábban fut",
+  "whatsNew.mlKitBody": "Az alkalmazás nyelvének váltása már nem keres offline fordítási modellt. A Google ML Kitje csak fordításkor és a Letöltött modellekben fut.",
 };

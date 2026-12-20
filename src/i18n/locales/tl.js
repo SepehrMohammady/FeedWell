@@ -87,8 +87,6 @@ export default {
   // --- App language / translation coupling ---
   "language.appTitle": "Wika ng App",
   "language.pickerTitle": "Pumili ng Wika ng App",
-  "language.offlineModelTitle": "I-download ang offline na pagsasalin?",
-  "language.offlineModelBody": "I-download ang offline na translation model para sa {language} para makapagsalin ka ng mga artikulo nang walang internet?",
 
   // --- Notifications (shown outside React via tStatic) ---
   "notif.title": "Oras na para magbasa",
@@ -430,7 +428,7 @@ export default {
   "settings.backupData": "I-backup ang Data",
   "settings.backupDataDesc": "I-export ang lahat ng feed, artikulo, at setting",
   "settings.restoreData": "Ibalik ang Data",
-  "settings.restoreDataDesc": "Mag-import ng data mula sa isang backup file",
+  "settings.restoreDataDesc": "Mag-import ng backup, o ng mga feed mula sa isang OPML file",
   "settings.clearAllData": "Burahin ang Lahat ng Data",
   "settings.clearAllDataDesc": "Burahin ang mga feed, artikulo, naka-save na artikulo at note. Mananatili ang mga setting mo.",
   "settings.clearAllDataTitle": "Burahin ang Lahat ng Data",
@@ -694,15 +692,6 @@ export default {
   "feedFilter.clear": "I-clear ang mga filter",
   "feedFilter.noMatchTitle": "Walang tugmang artikulo",
   "feedFilter.noMatchBody": "Sumubok ng ibang pagpipilian, o i-clear ang mga filter.",
-  // 1.21.3: an address typed without https:// (npr.org) gets it added
-  "whatsNew.shortAddressTitle": "Mas maiikling address",
-  "whatsNew.shortAddressBody": "I-type ang address ng site nang walang https://, gaya ng npr.org, at idadagdag ito ng FeedWell para sa iyo.",
-  // 1.21.3: Firebase Cloud Messaging, which came with expo-notifications, left out of the build
-  "whatsNew.lessGoogleTitle": "Mas kaunting code ng Google",
-  "whatsNew.lessGoogleBody": "May kasamang bahagi ng push messaging ng Google ang code na ginagamit ng FeedWell para sa mga notification. Hindi ito kailanman ginamit ng FeedWell, at tinanggal na ito ngayon. Gumagana pa rin ang Paalala sa Pagbabasa gaya ng dati.",
-  // 1.21.3: the reading reminder was scheduled twice and could arrive twice
-  "whatsNew.oneReminderTitle": "Isang paalala lang",
-  "whatsNew.oneReminderBody": "Maaaring dumating nang dalawang beses ang Paalala sa Pagbabasa. Isang beses na lang ito darating ngayon.",
   // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Maghanap sa mga setting...",
   "settings.searchNoResults": "Walang tugmang setting",
@@ -714,4 +703,24 @@ export default {
   // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "Bagong icon",
   "whatsNew.newIconBody": "May bagong icon ang FeedWell: ang logo na kulay light gray sa madilim na background. Kung gumagamit ka ng themed icons, mukha itong gaya ng dati.",
+  // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
+  "settings.articleAge1Day": "1 araw",
+  "settings.articleAge1Week": "1 linggo",
+  // 1.23.0: OPML. Restore Data adds an OPML file's feeds; Export as OPML writes the list as one
+  "settings.exportOpml": "I-export bilang OPML",
+  "settings.exportOpmlDesc": "I-save ang iyong mga feed sa isang file na maii-import ng ibang RSS reader",
+  "settings.exportOpmlEmpty": "Wala pang feed na mai-export.",
+  "settings.exportOpmlError": "Hindi na-export ang iyong mga feed. Pakisubukan ulit.",
+  "settings.opmlImportMessage": "Mga bagong feed sa OPML file na ito: {count}\nNasa listahan mo na: {existing}\n\nIdagdag ang mga bagong feed?",
+  "settings.opmlImportDone": "Nasa listahan mo na ang mga bagong feed, at nilo-load na ang kanilang mga artikulo.",
+  "settings.opmlNothingNew": "Nasa listahan mo na ang lahat ng feed sa OPML file na ito.",
+  "settings.opmlNoFeeds": "Walang nakitang feed sa OPML file na ito.",
+  // 1.23.0: OPML import and export
+  "whatsNew.opmlTitle": "Pag-import at pag-export ng OPML",
+  "whatsNew.opmlBody": "Idinadagdag na rin ng Ibalik ang Data ang mga feed mula sa OPML file ng ibang reader, at sine-save ng I-export bilang OPML ang sa iyo para sa kahit anong reader.",
+  // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
+  "whatsNew.articleAgeBody": "May 1 araw at 1 linggo na rin ang Filter ayon sa Edad ng Artikulo, para ang pinakabagong balita lang ang matira.",
+  // 1.23.0: changing the app language no longer asks ML Kit about the offline model
+  "whatsNew.mlKitTitle": "Mas madalang nang tumakbo ang ML Kit",
+  "whatsNew.mlKitBody": "Hindi na naghahanap ng offline na translation model ang pagpapalit ng wika ng app. Tumatakbo lang ang ML Kit ng Google kapag nagsasalin ka o binubuksan ang Mga Na-download na Model.",
 };

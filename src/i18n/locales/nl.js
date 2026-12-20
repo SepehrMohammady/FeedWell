@@ -87,8 +87,6 @@ export default {
   // --- App language / translation coupling ---
   "language.appTitle": "App-taal",
   "language.pickerTitle": "Kies de app-taal",
-  "language.offlineModelTitle": "Offline vertaling downloaden?",
-  "language.offlineModelBody": "Het offline vertaalmodel voor {language} downloaden zodat je artikelen zonder internet kunt vertalen?",
 
   // --- Notifications (shown outside React via tStatic) ---
   "notif.title": "Tijd om te lezen",
@@ -430,7 +428,7 @@ export default {
   "settings.backupData": "Back-up maken",
   "settings.backupDataDesc": "Exporteer alle feeds, artikelen en instellingen",
   "settings.restoreData": "Gegevens terugzetten",
-  "settings.restoreDataDesc": "Importeer gegevens uit een back-upbestand",
+  "settings.restoreDataDesc": "Importeer een back-up of de feeds uit een OPML-bestand",
   "settings.clearAllData": "Alle gegevens wissen",
   "settings.clearAllDataDesc": "Wis feeds, artikelen, opgeslagen artikelen en notities. Je instellingen blijven.",
   "settings.clearAllDataTitle": "Alle gegevens wissen",
@@ -694,15 +692,6 @@ export default {
   "feedFilter.clear": "Filters wissen",
   "feedFilter.noMatchTitle": "Geen artikelen gevonden",
   "feedFilter.noMatchBody": "Probeer andere keuzes, of wis de filters.",
-  // 1.21.3: an address typed without https:// (npr.org) gets it added
-  "whatsNew.shortAddressTitle": "Kortere adressen",
-  "whatsNew.shortAddressBody": "Typ het adres van een site zonder https://, zoals npr.org, en FeedWell vult het voor je aan.",
-  // 1.21.3: Firebase Cloud Messaging, which came with expo-notifications, left out of the build
-  "whatsNew.lessGoogleTitle": "Minder code van Google",
-  "whatsNew.lessGoogleBody": "Met de code die FeedWell voor meldingen gebruikt, kwamen ook delen van Googles pushberichten mee. FeedWell gebruikte ze nooit en nu zijn ze weg. De leesherinnering werkt zoals eerst.",
-  // 1.21.3: the reading reminder was scheduled twice and could arrive twice
-  "whatsNew.oneReminderTitle": "Eén herinnering tegelijk",
-  "whatsNew.oneReminderBody": "De leesherinnering kon twee keer binnenkomen. Nu komt hij één keer.",
   // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Instellingen zoeken...",
   "settings.searchNoResults": "Geen instellingen gevonden",
@@ -714,4 +703,24 @@ export default {
   // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "Een nieuw pictogram",
   "whatsNew.newIconBody": "FeedWell heeft een nieuw pictogram: het logo in lichtgrijs op een donkere achtergrond. Gebruik je pictogrammen met thema, dan ziet het eruit zoals voorheen.",
+  // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
+  "settings.articleAge1Day": "1 dag",
+  "settings.articleAge1Week": "1 week",
+  // 1.23.0: OPML. Restore Data adds an OPML file's feeds; Export as OPML writes the list as one
+  "settings.exportOpml": "Exporteren als OPML",
+  "settings.exportOpmlDesc": "Bewaar je feeds in een bestand dat andere RSS-readers kunnen importeren",
+  "settings.exportOpmlEmpty": "Er zijn nog geen feeds om te exporteren.",
+  "settings.exportOpmlError": "Je feeds konden niet worden geëxporteerd. Probeer het opnieuw.",
+  "settings.opmlImportMessage": "Nieuwe feeds in dit OPML-bestand: {count}\nAl in je lijst: {existing}\n\nDe nieuwe feeds toevoegen?",
+  "settings.opmlImportDone": "De nieuwe feeds staan in je lijst en hun artikelen worden geladen.",
+  "settings.opmlNothingNew": "Alle feeds in dit OPML-bestand staan al in je lijst.",
+  "settings.opmlNoFeeds": "Er zijn geen feeds gevonden in dit OPML-bestand.",
+  // 1.23.0: OPML import and export
+  "whatsNew.opmlTitle": "OPML importeren en exporteren",
+  "whatsNew.opmlBody": "Gegevens terugzetten voegt nu ook de feeds uit het OPML-bestand van een andere reader toe, en Exporteren als OPML bewaart de jouwe voor elke reader.",
+  // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
+  "whatsNew.articleAgeBody": "Het filter op artikelleeftijd heeft nu ook 1 dag en 1 week, zodat alleen het laatste nieuws overblijft.",
+  // 1.23.0: changing the app language no longer asks ML Kit about the offline model
+  "whatsNew.mlKitTitle": "ML Kit draait minder vaak",
+  "whatsNew.mlKitBody": "De taal van de app wijzigen zoekt niet meer naar een offline vertaalmodel. ML Kit van Google draait alleen als je vertaalt of Gedownloade modellen opent.",
 };

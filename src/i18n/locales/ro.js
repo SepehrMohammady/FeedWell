@@ -87,8 +87,6 @@ export default {
   // --- App language / translation coupling ---
   "language.appTitle": "Limba aplicației",
   "language.pickerTitle": "Alege limba aplicației",
-  "language.offlineModelTitle": "Descarci traducerea offline?",
-  "language.offlineModelBody": "Descarci modelul de traducere offline pentru {language}, ca să poți traduce articole fără internet?",
 
   // --- Notifications (shown outside React via tStatic) ---
   "notif.title": "E timpul să citești",
@@ -430,7 +428,7 @@ export default {
   "settings.backupData": "Copie de rezervă",
   "settings.backupDataDesc": "Exportă toate fluxurile, articolele și setările",
   "settings.restoreData": "Restaurează datele",
-  "settings.restoreDataDesc": "Importă datele dintr-un fișier de rezervă",
+  "settings.restoreDataDesc": "Importă o copie de rezervă sau fluxurile dintr-un fișier OPML",
   "settings.clearAllData": "Șterge toate datele",
   "settings.clearAllDataDesc": "Șterge fluxurile, articolele, articolele salvate și notițele. Setările rămân.",
   "settings.clearAllDataTitle": "Șterge toate datele",
@@ -703,15 +701,6 @@ export default {
   "feedFilter.clear": "Șterge filtrele",
   "feedFilter.noMatchTitle": "Niciun articol nu se potrivește",
   "feedFilter.noMatchBody": "Încearcă alte opțiuni sau șterge filtrele.",
-  // 1.21.3: an address typed without https:// (npr.org) gets it added
-  "whatsNew.shortAddressTitle": "Adrese mai scurte",
-  "whatsNew.shortAddressBody": "Scrie adresa unui site fără https://, de exemplu npr.org, iar FeedWell îl adaugă pentru tine.",
-  // 1.21.3: Firebase Cloud Messaging, which came with expo-notifications, left out of the build
-  "whatsNew.lessGoogleTitle": "Mai puțin cod de la Google",
-  "whatsNew.lessGoogleBody": "Odată cu codul pe care FeedWell îl folosește pentru notificări veneau și părți din mesageria push Google. FeedWell nu le-a folosit niciodată, iar acum au fost eliminate. Mementoul pentru lectură funcționează ca înainte.",
-  // 1.21.3: the reading reminder was scheduled twice and could arrive twice
-  "whatsNew.oneReminderTitle": "Un singur memento",
-  "whatsNew.oneReminderBody": "Mementoul pentru lectură putea veni de două ori. Acum vine o singură dată.",
   // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Caută în setări...",
   "settings.searchNoResults": "Nicio setare nu se potrivește",
@@ -723,4 +712,24 @@ export default {
   // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "O pictogramă nouă",
   "whatsNew.newIconBody": "FeedWell are o pictogramă nouă: sigla în gri deschis pe un fundal închis. Dacă folosești pictograme tematice, arată ca înainte.",
+  // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
+  "settings.articleAge1Day": "1 zi",
+  "settings.articleAge1Week": "1 săptămână",
+  // 1.23.0: OPML. Restore Data adds an OPML file's feeds; Export as OPML writes the list as one
+  "settings.exportOpml": "Exportă ca OPML",
+  "settings.exportOpmlDesc": "Salvează fluxurile într-un fișier pe care alte cititoare RSS îl pot importa",
+  "settings.exportOpmlEmpty": "Încă nu ai fluxuri de exportat.",
+  "settings.exportOpmlError": "Fluxurile nu au putut fi exportate. Încearcă din nou.",
+  "settings.opmlImportMessage": "Fluxuri noi în acest fișier OPML: {count}\nDeja în lista ta: {existing}\n\nAdaugi fluxurile noi?",
+  "settings.opmlImportDone": "Fluxurile noi sunt în lista ta, iar articolele lor se încarcă.",
+  "settings.opmlNothingNew": "Toate fluxurile din acest fișier OPML sunt deja în lista ta.",
+  "settings.opmlNoFeeds": "Nu s-a găsit niciun flux în acest fișier OPML.",
+  // 1.23.0: OPML import and export
+  "whatsNew.opmlTitle": "Import și export OPML",
+  "whatsNew.opmlBody": "Restaurează datele adaugă acum și fluxurile din fișierul OPML al altui cititor, iar Exportă ca OPML îți salvează fluxurile pentru orice cititor.",
+  // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
+  "whatsNew.articleAgeBody": "Filtrul după vechimea articolelor are acum și 1 zi și 1 săptămână, ca să rămână doar cele mai noi știri.",
+  // 1.23.0: changing the app language no longer asks ML Kit about the offline model
+  "whatsNew.mlKitTitle": "ML Kit rulează mai rar",
+  "whatsNew.mlKitBody": "Schimbarea limbii aplicației nu mai caută un model de traducere offline. ML Kit de la Google rulează doar când traduci sau deschizi Modele descărcate.",
 };

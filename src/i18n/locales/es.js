@@ -77,8 +77,6 @@ export default {
 
   "language.appTitle": "Idioma de la app",
   "language.pickerTitle": "Elige el idioma de la app",
-  "language.offlineModelTitle": "¿Descargar traducción sin conexión?",
-  "language.offlineModelBody": "¿Descargar el modelo de traducción sin conexión para {language} y así traducir artículos sin internet?",
 
   "notif.title": "Hora de leer",
   "notif.body": "Ha llegado tu momento de lectura diaria. Abre FeedWell y ponte al día con tus fuentes.",
@@ -344,7 +342,7 @@ export default {
   "settings.autoScrollSpeed": "Velocidad del desplazamiento automático",
   "settings.articleAgeFilter": "Filtro por antigüedad del artículo",
   "settings.articleAgeFilterNoLimitDesc": "Sin límite — mostrar todos los artículos",
-  "settings.articleAgeFilterDesc": "Mostrar solo artículos de los últimos {period}",
+  "settings.articleAgeFilterDesc": "Ocultar los artículos de más de {period}",
   "settings.articleAgeNoLimit": "Sin límite",
   "settings.articleAge1Month": "1 mes",
   "settings.articleAge3Months": "3 meses",
@@ -410,7 +408,7 @@ export default {
   "settings.backupData": "Copia de seguridad de datos",
   "settings.backupDataDesc": "Exportar todas las fuentes, artículos y ajustes",
   "settings.restoreData": "Restaurar datos",
-  "settings.restoreDataDesc": "Importar datos desde un archivo de copia de seguridad",
+  "settings.restoreDataDesc": "Importar una copia de seguridad o las fuentes de un archivo OPML",
   "settings.clearAllData": "Borrar todos los datos",
   "settings.clearAllDataDesc": "Borra fuentes, artículos, artículos guardados y notas. Tus ajustes se mantienen.",
   "settings.clearAllDataTitle": "Borrar todos los datos",
@@ -670,15 +668,6 @@ export default {
   "feedFilter.clear": "Borrar filtros",
   "feedFilter.noMatchTitle": "Ningún artículo coincide",
   "feedFilter.noMatchBody": "Prueba otras opciones o borra los filtros.",
-  // 1.21.3: an address typed without https:// (npr.org) gets it added
-  "whatsNew.shortAddressTitle": "Direcciones más cortas",
-  "whatsNew.shortAddressBody": "Escribe la dirección de una web sin https://, como npr.org, y FeedWell lo añade por ti.",
-  // 1.21.3: Firebase Cloud Messaging, which came with expo-notifications, left out of the build
-  "whatsNew.lessGoogleTitle": "Menos código de Google",
-  "whatsNew.lessGoogleBody": "Con el código que FeedWell usa para las notificaciones llegaban partes de los mensajes push de Google. FeedWell nunca los usó y ya no están. El recordatorio de lectura funciona como antes.",
-  // 1.21.3: the reading reminder was scheduled twice and could arrive twice
-  "whatsNew.oneReminderTitle": "Un solo recordatorio",
-  "whatsNew.oneReminderBody": "El recordatorio de lectura podía llegar dos veces. Ahora llega una sola.",
   // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Buscar ajustes...",
   "settings.searchNoResults": "Ningún ajuste coincide",
@@ -690,4 +679,24 @@ export default {
   // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "Un icono nuevo",
   "whatsNew.newIconBody": "FeedWell tiene un icono nuevo: el logotipo en gris claro sobre un fondo oscuro. Si usas iconos temáticos, se ve como antes.",
+  // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
+  "settings.articleAge1Day": "1 día",
+  "settings.articleAge1Week": "1 semana",
+  // 1.23.0: OPML. Restore Data adds an OPML file's feeds; Export as OPML writes the list as one
+  "settings.exportOpml": "Exportar como OPML",
+  "settings.exportOpmlDesc": "Guardar tus fuentes en un archivo que otros lectores RSS pueden importar",
+  "settings.exportOpmlEmpty": "Aún no hay fuentes para exportar.",
+  "settings.exportOpmlError": "No se pudieron exportar tus fuentes. Inténtalo de nuevo.",
+  "settings.opmlImportMessage": "Fuentes nuevas en este archivo OPML: {count}\nYa en tu lista: {existing}\n\n¿Añadir las fuentes nuevas?",
+  "settings.opmlImportDone": "Las fuentes nuevas ya están en tu lista y sus artículos se están cargando.",
+  "settings.opmlNothingNew": "Todas las fuentes de este archivo OPML ya están en tu lista.",
+  "settings.opmlNoFeeds": "No se encontraron fuentes en este archivo OPML.",
+  // 1.23.0: OPML import and export
+  "whatsNew.opmlTitle": "Importar y exportar OPML",
+  "whatsNew.opmlBody": "Restaurar datos ahora también añade las fuentes del archivo OPML de otro lector, y Exportar como OPML guarda las tuyas para cualquier lector.",
+  // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
+  "whatsNew.articleAgeBody": "El filtro por antigüedad del artículo ahora también ofrece 1 día y 1 semana, para quedarte solo con las últimas noticias.",
+  // 1.23.0: changing the app language no longer asks ML Kit about the offline model
+  "whatsNew.mlKitTitle": "ML Kit se usa menos",
+  "whatsNew.mlKitBody": "Cambiar el idioma de la app ya no busca un modelo de traducción sin conexión. ML Kit de Google solo se usa cuando traduces o abres Modelos descargados.",
 };

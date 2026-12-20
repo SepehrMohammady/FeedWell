@@ -88,8 +88,6 @@ export default {
   // --- App language / translation coupling ---
   "language.appTitle": "لغة التطبيق",
   "language.pickerTitle": "اختر لغة التطبيق",
-  "language.offlineModelTitle": "تنزيل الترجمة دون اتصال؟",
-  "language.offlineModelBody": "هل تريد تنزيل نموذج الترجمة دون اتصال للغة {language} لتتمكن من ترجمة المقالات بدون إنترنت؟",
 
   // --- Notifications (shown outside React via tStatic) ---
   "notif.title": "حان وقت القراءة",
@@ -431,7 +429,7 @@ export default {
   "settings.backupData": "نسخ البيانات احتياطيًا",
   "settings.backupDataDesc": "تصدير جميع الخلاصات والمقالات والإعدادات",
   "settings.restoreData": "استعادة البيانات",
-  "settings.restoreDataDesc": "استيراد البيانات من ملف نسخة احتياطية",
+  "settings.restoreDataDesc": "استيراد نسخة احتياطية، أو الخلاصات من ملف OPML",
   "settings.clearAllData": "مسح جميع البيانات",
   "settings.clearAllDataDesc": "حذف الخلاصات والمقالات والمقالات المحفوظة والملاحظات. تبقى إعداداتك.",
   "settings.clearAllDataTitle": "مسح جميع البيانات",
@@ -724,15 +722,6 @@ export default {
   "feedFilter.clear": "مسح عوامل التصفية",
   "feedFilter.noMatchTitle": "لا توجد مقالات مطابقة",
   "feedFilter.noMatchBody": "جرّب خيارات أخرى، أو امسح عوامل التصفية.",
-  // 1.21.3: an address typed without https:// (npr.org) gets it added
-  "whatsNew.shortAddressTitle": "عناوين أقصر",
-  "whatsNew.shortAddressBody": "اكتب عنوان الموقع دون https://، مثل npr.org، وسيضيفه FeedWell لك.",
-  // 1.21.3: Firebase Cloud Messaging, which came with expo-notifications, left out of the build
-  "whatsNew.lessGoogleTitle": "شيفرة أقل من Google",
-  "whatsNew.lessGoogleBody": "جاءت أجزاء من خدمة الإشعارات الفورية من Google مع الشيفرة التي يستخدمها FeedWell لعرض الإشعارات. لم يستخدمها FeedWell قط، وقد أُزيلت الآن. ويعمل تذكير القراءة كما كان.",
-  // 1.21.3: the reading reminder was scheduled twice and could arrive twice
-  "whatsNew.oneReminderTitle": "تذكير واحد فقط",
-  "whatsNew.oneReminderBody": "كان تذكير القراءة يصل أحيانًا مرتين. صار يصل مرة واحدة.",
   // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "البحث في الإعدادات...",
   "settings.searchNoResults": "لا توجد إعدادات مطابقة",
@@ -744,4 +733,24 @@ export default {
   // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "أيقونة جديدة",
   "whatsNew.newIconBody": "صارت لـ FeedWell أيقونة جديدة: الشعار باللون الرمادي الفاتح على خلفية داكنة. وإذا كنت تستخدم الأيقونات بألوان الهاتف، فستبدو كما كانت.",
+  // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
+  "settings.articleAge1Day": "يوم واحد",
+  "settings.articleAge1Week": "أسبوع واحد",
+  // 1.23.0: OPML. Restore Data adds an OPML file's feeds; Export as OPML writes the list as one
+  "settings.exportOpml": "تصدير بصيغة OPML",
+  "settings.exportOpmlDesc": "احفظ خلاصاتك في ملف يمكن لقارئات RSS الأخرى استيراده",
+  "settings.exportOpmlEmpty": "لا توجد خلاصات لتصديرها بعد.",
+  "settings.exportOpmlError": "تعذّر تصدير خلاصاتك. يرجى المحاولة مرة أخرى.",
+  "settings.opmlImportMessage": "خلاصات جديدة في ملف OPML هذا: {count}\nموجودة في قائمتك من قبل: {existing}\n\nهل تريد إضافة الخلاصات الجديدة؟",
+  "settings.opmlImportDone": "أصبحت الخلاصات الجديدة في قائمتك، وجارٍ تحميل مقالاتها.",
+  "settings.opmlNothingNew": "كل خلاصات ملف OPML هذا موجودة في قائمتك من قبل.",
+  "settings.opmlNoFeeds": "لم يُعثر على أي خلاصات في ملف OPML هذا.",
+  // 1.23.0: OPML import and export
+  "whatsNew.opmlTitle": "استيراد OPML وتصديره",
+  "whatsNew.opmlBody": "صار خيار استعادة البيانات يضيف أيضًا خلاصات ملف OPML من قارئ آخر، ويحفظ خيار التصدير بصيغة OPML خلاصاتك لأي قارئ.",
+  // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
+  "whatsNew.articleAgeBody": "صار في تصفية عمر المقالات خياران جديدان: يوم واحد وأسبوع واحد، لتبقى أحدث الأخبار فقط.",
+  // 1.23.0: changing the app language no longer asks ML Kit about the offline model
+  "whatsNew.mlKitTitle": "صار ML Kit يعمل أقل من قبل",
+  "whatsNew.mlKitBody": "لم يعد تغيير لغة التطبيق يتحقق من نموذج الترجمة دون اتصال. صار ML Kit من Google يعمل فقط عند الترجمة أو فتح النماذج المنزَّلة.",
 };

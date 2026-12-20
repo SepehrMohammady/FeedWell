@@ -70,8 +70,6 @@ export default {
   "addFeed.popularDescription": "از میان خوراک‌های منتخب در دسته‌بندی‌های مختلف انتخاب کنید",
   "language.appTitle": "زبان برنامه",
   "language.pickerTitle": "انتخاب زبان برنامه",
-  "language.offlineModelTitle": "دانلود ترجمه آفلاین؟",
-  "language.offlineModelBody": "مدل ترجمه آفلاین برای {language} دانلود شود تا بتوانید مقاله‌ها را بدون اینترنت ترجمه کنید؟",
   "notif.title": "وقت مطالعه",
   "notif.body": "زمان مطالعه روزانه شما رسیده است. FeedWell را باز کنید و خوراک‌های خود را دنبال کنید.",
   "notif.channelName": "یادآور مطالعه",
@@ -393,7 +391,7 @@ export default {
   "settings.backupData": "پشتیبان‌گیری داده‌ها",
   "settings.backupDataDesc": "خروجی گرفتن از همه خوراک‌ها، مقاله‌ها و تنظیمات",
   "settings.restoreData": "بازیابی داده‌ها",
-  "settings.restoreDataDesc": "وارد کردن داده‌ها از یک فایل پشتیبان",
+  "settings.restoreDataDesc": "وارد کردن یک فایل پشتیبان یا خوراک‌های یک فایل OPML",
   "settings.clearAllData": "پاک کردن همه داده‌ها",
   "settings.clearAllDataDesc": "خوراک‌ها، مقاله‌ها، مقاله‌های ذخیره‌شده و یادداشت‌ها را پاک می‌کند. تنظیماتتان می‌ماند.",
   "settings.clearAllDataTitle": "پاک کردن همه داده‌ها",
@@ -649,15 +647,6 @@ export default {
   "feedFilter.clear": "پاک کردن فیلترها",
   "feedFilter.noMatchTitle": "هیچ مقاله‌ای پیدا نشد",
   "feedFilter.noMatchBody": "گزینه‌های دیگری را امتحان کنید، یا فیلترها را پاک کنید.",
-  // 1.21.3: an address typed without https:// (npr.org) gets it added
-  "whatsNew.shortAddressTitle": "نشانی‌های کوتاه‌تر",
-  "whatsNew.shortAddressBody": "نشانی سایت را بدون https:// بنویسید، مثل npr.org، و FeedWell خودش آن را اضافه می‌کند.",
-  // 1.21.3: Firebase Cloud Messaging, which came with expo-notifications, left out of the build
-  "whatsNew.lessGoogleTitle": "کد کمتر از گوگل",
-  "whatsNew.lessGoogleBody": "همراه کدی که FeedWell برای اعلان‌ها به کار می‌برد، بخش‌هایی از سرویس پیام فوری گوگل هم آمده بود. FeedWell هرگز از آن‌ها استفاده نکرد و حالا حذف شده‌اند. یادآور مطالعه مثل قبل کار می‌کند.",
-  // 1.21.3: the reading reminder was scheduled twice and could arrive twice
-  "whatsNew.oneReminderTitle": "فقط یک یادآور",
-  "whatsNew.oneReminderBody": "یادآور مطالعه گاهی دو بار می‌آمد. حالا فقط یک بار می‌آید.",
   // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "جستجوی تنظیمات...",
   "settings.searchNoResults": "هیچ تنظیمی پیدا نشد",
@@ -669,4 +658,24 @@ export default {
   // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "نماد تازه",
   "whatsNew.newIconBody": "نماد FeedWell عوض شده است: لوگو به رنگ خاکستری روشن روی زمینهٔ تیره. اگر نمادها را با رنگ‌های گوشی نشان می‌دهید، مثل قبل دیده می‌شود.",
+  // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
+  "settings.articleAge1Day": "۱ روز",
+  "settings.articleAge1Week": "۱ هفته",
+  // 1.23.0: OPML. Restore Data adds an OPML file's feeds; Export as OPML writes the list as one
+  "settings.exportOpml": "خروجی OPML",
+  "settings.exportOpmlDesc": "خوراک‌هایتان را در فایلی ذخیره کنید که خوراک‌خوان‌های دیگر می‌توانند وارد کنند",
+  "settings.exportOpmlEmpty": "هنوز خوراکی برای خروجی گرفتن نیست.",
+  "settings.exportOpmlError": "خروجی گرفتن از خوراک‌ها ممکن نشد. لطفاً دوباره تلاش کنید.",
+  "settings.opmlImportMessage": "خوراک‌های تازه در این فایل OPML: {count}\nاز قبل در فهرست شما: {existing}\n\nخوراک‌های تازه اضافه شوند؟",
+  "settings.opmlImportDone": "خوراک‌های تازه به فهرست شما اضافه شدند و مقاله‌هایشان در حال بارگیری است.",
+  "settings.opmlNothingNew": "همه خوراک‌های این فایل OPML از قبل در فهرست شما هست.",
+  "settings.opmlNoFeeds": "در این فایل OPML هیچ خوراکی پیدا نشد.",
+  // 1.23.0: OPML import and export
+  "whatsNew.opmlTitle": "وارد کردن و خروجی گرفتن OPML",
+  "whatsNew.opmlBody": "بازیابی داده‌ها حالا خوراک‌های فایل OPML یک خوراک‌خوان دیگر را هم اضافه می‌کند و خروجی OPML خوراک‌های شما را برای هر خوراک‌خوانی ذخیره می‌کند.",
+  // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
+  "whatsNew.articleAgeBody": "فیلتر سن مقاله حالا ۱ روز و ۱ هفته را هم دارد، تا فقط تازه‌ترین خبرها بماند.",
+  // 1.23.0: changing the app language no longer asks ML Kit about the offline model
+  "whatsNew.mlKitTitle": "اجرای کمتر ML Kit",
+  "whatsNew.mlKitBody": "تغییر زبان برنامه دیگر سراغ مدل ترجمه آفلاین نمی‌رود. ML Kit گوگل فقط موقع ترجمه یا باز کردن مدل‌های دانلودشده اجرا می‌شود.",
 };

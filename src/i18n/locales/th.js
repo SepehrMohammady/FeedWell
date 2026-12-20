@@ -70,8 +70,6 @@ export default {
   "addFeed.popularDescription": "เลือกจากฟีดที่คัดสรรในหมวดหมู่ต่าง ๆ",
   "language.appTitle": "ภาษาของแอป",
   "language.pickerTitle": "เลือกภาษาของแอป",
-  "language.offlineModelTitle": "ดาวน์โหลดการแปลแบบออฟไลน์หรือไม่?",
-  "language.offlineModelBody": "ดาวน์โหลดโมเดลการแปลแบบออฟไลน์สำหรับ {language} เพื่อให้คุณแปลบทความได้โดยไม่ต้องใช้อินเทอร์เน็ตหรือไม่?",
   "notif.title": "ถึงเวลาอ่านแล้ว",
   "notif.body": "ถึงเวลาอ่านประจำวันของคุณแล้ว เปิด FeedWell แล้วตามอ่านฟีดของคุณ",
   "notif.channelName": "การแจ้งเตือนการอ่าน",
@@ -393,7 +391,7 @@ export default {
   "settings.backupData": "สำรองข้อมูล",
   "settings.backupDataDesc": "ส่งออกฟีด บทความ และการตั้งค่าทั้งหมด",
   "settings.restoreData": "กู้คืนข้อมูล",
-  "settings.restoreDataDesc": "นำเข้าข้อมูลจากไฟล์สำรอง",
+  "settings.restoreDataDesc": "นำเข้าข้อมูลสำรอง หรือฟีดจากไฟล์ OPML",
   "settings.clearAllData": "ล้างข้อมูลทั้งหมด",
   "settings.clearAllDataDesc": "ลบฟีด บทความ บทความที่บันทึกไว้ และบันทึก การตั้งค่าของคุณยังอยู่",
   "settings.clearAllDataTitle": "ล้างข้อมูลทั้งหมด",
@@ -640,15 +638,6 @@ export default {
   "feedFilter.clear": "ล้างตัวกรอง",
   "feedFilter.noMatchTitle": "ไม่มีบทความที่ตรงกัน",
   "feedFilter.noMatchBody": "ลองเลือกอย่างอื่น หรือล้างตัวกรอง",
-  // 1.21.3: an address typed without https:// (npr.org) gets it added
-  "whatsNew.shortAddressTitle": "ที่อยู่ที่สั้นลง",
-  "whatsNew.shortAddressBody": "พิมพ์ที่อยู่เว็บไซต์โดยไม่ต้องมี https:// เช่น npr.org แล้ว FeedWell จะเติมให้เอง",
-  // 1.21.3: Firebase Cloud Messaging, which came with expo-notifications, left out of the build
-  "whatsNew.lessGoogleTitle": "โค้ดของ Google น้อยลง",
-  "whatsNew.lessGoogleBody": "โค้ดที่ FeedWell ใช้สำหรับการแจ้งเตือนมีส่วนหนึ่งของระบบข้อความพุชของ Google ติดมาด้วย FeedWell ไม่เคยใช้ส่วนนี้ และตอนนี้นำออกแล้ว การเตือนให้อ่านยังทำงานเหมือนเดิม",
-  // 1.21.3: the reading reminder was scheduled twice and could arrive twice
-  "whatsNew.oneReminderTitle": "เตือนครั้งเดียว",
-  "whatsNew.oneReminderBody": "การเตือนให้อ่านเคยมาซ้ำสองครั้ง ตอนนี้มาเพียงครั้งเดียว",
   // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "ค้นหาการตั้งค่า...",
   "settings.searchNoResults": "ไม่มีการตั้งค่าที่ตรงกัน",
@@ -660,4 +649,24 @@ export default {
   // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "ไอคอนใหม่",
   "whatsNew.newIconBody": "FeedWell มีไอคอนใหม่ เป็นโลโก้สีเทาอ่อนบนพื้นหลังสีเข้ม หากใช้ไอคอนตามธีม ไอคอนจะดูเหมือนเดิม",
+  // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
+  "settings.articleAge1Day": "1 วัน",
+  "settings.articleAge1Week": "1 สัปดาห์",
+  // 1.23.0: OPML. Restore Data adds an OPML file's feeds; Export as OPML writes the list as one
+  "settings.exportOpml": "ส่งออกเป็น OPML",
+  "settings.exportOpmlDesc": "บันทึกฟีดของคุณเป็นไฟล์ที่โปรแกรมอ่าน RSS อื่นนำเข้าได้",
+  "settings.exportOpmlEmpty": "ยังไม่มีฟีดให้ส่งออก",
+  "settings.exportOpmlError": "ส่งออกฟีดของคุณไม่ได้ โปรดลองอีกครั้ง",
+  "settings.opmlImportMessage": "ฟีดใหม่ในไฟล์ OPML นี้: {count}\nมีอยู่ในรายการของคุณแล้ว: {existing}\n\nเพิ่มฟีดใหม่หรือไม่",
+  "settings.opmlImportDone": "เพิ่มฟีดใหม่ลงในรายการของคุณแล้ว และกำลังโหลดบทความของฟีดเหล่านั้น",
+  "settings.opmlNothingNew": "ทุกฟีดในไฟล์ OPML นี้มีอยู่ในรายการของคุณแล้ว",
+  "settings.opmlNoFeeds": "ไม่พบฟีดในไฟล์ OPML นี้",
+  // 1.23.0: OPML import and export
+  "whatsNew.opmlTitle": "นำเข้าและส่งออก OPML",
+  "whatsNew.opmlBody": "กู้คืนข้อมูลเพิ่มฟีดจากไฟล์ OPML ของโปรแกรมอ่านอื่นได้แล้ว และส่งออกเป็น OPML จะบันทึกฟีดของคุณไว้ใช้กับโปรแกรมอ่านใดก็ได้",
+  // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
+  "whatsNew.articleAgeBody": "ตัวกรองอายุบทความมีตัวเลือก 1 วันและ 1 สัปดาห์แล้ว เพื่อเก็บไว้เฉพาะข่าวล่าสุด",
+  // 1.23.0: changing the app language no longer asks ML Kit about the offline model
+  "whatsNew.mlKitTitle": "ML Kit ทำงานน้อยลง",
+  "whatsNew.mlKitBody": "การเปลี่ยนภาษาของแอปจะไม่ตรวจหาโมเดลแปลแบบออฟไลน์อีก ML Kit ของ Google จะทำงานเฉพาะตอนแปลหรือเปิดโมเดลที่ดาวน์โหลดแล้ว",
 };

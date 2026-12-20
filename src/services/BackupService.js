@@ -15,6 +15,7 @@ import { Directory, File, Paths } from 'expo-file-system';
 import { SafeStorage } from '../utils/SafeStorage';
 import { STORAGE_HEADROOM, STORAGE_LIMIT, storedSize } from '../utils/storageRoom';
 import { APP_VERSION } from '../config/version';
+import { OPML_MIME } from '../utils/opml';
 import {
   AUTO_BACKUP_KEYS,
   DATA_KEYS,
@@ -89,8 +90,8 @@ const breathe = () => new Promise((resolve) => setTimeout(resolve, 0));
 // Expo's TextDecoder, which is plain JavaScript and takes most of a second for
 // a few hundred KB of data.json. This fills a buffer of UTF-16 code units and
 // turns it into text a chunk at a time, several times faster. A byte order
-// mark at the start is skipped, as TextDecoder does.
-async function textOf(bytes) {
+// mark at the start is skipped, as TextDecoder does. Also reads a picked OPML file.
+export async function textOf(bytes) {
   const CHUNK = 8192;
   const units = new Uint16Array(CHUNK + 1); // room for a surrogate pair at the end
   let text = '';
@@ -251,31 +252,51 @@ export async function createBackup(options) {
   return zipSnapshot(await snapshot(), options);
 }
 
-/** Android: a copy for the share sheet, in the cache directory. One at a time: earlier shares' copies go. */
-export function writeShareCopy(backup) {
+// A file for the share sheet, in the cache directory. One of a kind at a time:
+// the copies earlier shares left go first.
+function writeCacheCopy(name, content, earlier) {
   try {
     for (const item of Paths.cache.list()) {
-      if (item instanceof File && /^FeedWell_Backup_.+\.feedwell$/.test(item.name)) item.delete();
+      if (item instanceof File && earlier.test(item.name)) item.delete();
     }
   } catch (e) { /* they stay until Android clears the cache */ }
-  const file = new File(Paths.cache, backup.name);
+  const file = new File(Paths.cache, name);
   if (file.exists) file.delete();
   file.create();
-  file.write(backup.bytes);
+  file.write(content);
   return file.uri;
 }
 
-/** Web: the file as a download, under the same name */
-export function downloadOnWeb(backup) {
-  const blob = new Blob([backup.bytes], { type: BACKUP_MIME });
+/** Android: a copy for the share sheet, in the cache directory. One at a time: earlier shares' copies go. */
+export function writeShareCopy(backup) {
+  return writeCacheCopy(backup.name, backup.bytes, /^FeedWell_Backup_.+\.feedwell$/);
+}
+
+/** Android: the feed list as an OPML file ({ name, text }) for the share sheet, one at a time as well */
+export function writeOpmlShareCopy(opml) {
+  return writeCacheCopy(opml.name, opml.text, /^FeedWell_Feeds_.+\.opml$/);
+}
+
+function downloadAs(name, content, type) {
+  const blob = new Blob([content], { type });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = backup.name;
+  link.download = name;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
+}
+
+/** Web: the file as a download, under the same name */
+export function downloadOnWeb(backup) {
+  downloadAs(backup.name, backup.bytes, BACKUP_MIME);
+}
+
+/** Web: the OPML file ({ name, text }) as a download */
+export function downloadOpmlOnWeb(opml) {
+  downloadAs(opml.name, opml.text, OPML_MIME);
 }
 
 // ---- Reading a file

@@ -70,8 +70,6 @@ export default {
   "addFeed.popularDescription": "从不同分类的精选订阅源中选择",
   "language.appTitle": "应用语言",
   "language.pickerTitle": "选择应用语言",
-  "language.offlineModelTitle": "下载离线翻译？",
-  "language.offlineModelBody": "下载 {language} 的离线翻译模型，以便您在没有网络的情况下翻译文章？",
   "notif.title": "阅读时间到了",
   "notif.body": "您的每日阅读时间到了。打开 FeedWell 查看最新订阅内容吧。",
   "notif.channelName": "阅读提醒",
@@ -393,7 +391,7 @@ export default {
   "settings.backupData": "备份数据",
   "settings.backupDataDesc": "导出所有订阅源、文章和设置",
   "settings.restoreData": "恢复数据",
-  "settings.restoreDataDesc": "从备份文件导入数据",
+  "settings.restoreDataDesc": "导入备份，或导入 OPML 文件中的订阅源",
   "settings.clearAllData": "清除所有数据",
   "settings.clearAllDataDesc": "删除订阅源、文章、已保存文章和笔记。你的设置会保留。",
   "settings.clearAllDataTitle": "清除所有数据",
@@ -640,15 +638,6 @@ export default {
   "feedFilter.clear": "清除筛选",
   "feedFilter.noMatchTitle": "没有符合的文章",
   "feedFilter.noMatchBody": "试试其他选项，或清除筛选。",
-  // 1.21.3: an address typed without https:// (npr.org) gets it added
-  "whatsNew.shortAddressTitle": "更短的地址",
-  "whatsNew.shortAddressBody": "输入网站地址时可以省略 https://，例如 npr.org，FeedWell 会自动补上。",
-  // 1.21.3: Firebase Cloud Messaging, which came with expo-notifications, left out of the build
-  "whatsNew.lessGoogleTitle": "更少的 Google 代码",
-  "whatsNew.lessGoogleBody": "FeedWell 用于通知的代码曾附带 Google 推送消息服务的部分组件。FeedWell 从未使用过它们，现在已经移除。阅读提醒照常工作。",
-  // 1.21.3: the reading reminder was scheduled twice and could arrive twice
-  "whatsNew.oneReminderTitle": "提醒只来一次",
-  "whatsNew.oneReminderBody": "阅读提醒有时会收到两次。现在只会收到一次。",
   // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "搜索设置...",
   "settings.searchNoResults": "没有符合的设置",
@@ -660,4 +649,24 @@ export default {
   // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "新图标",
   "whatsNew.newIconBody": "FeedWell 换了新图标：深色背景上的浅灰色标志。如果你使用主题图标，它看起来和以前一样。",
+  // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
+  "settings.articleAge1Day": "1 天",
+  "settings.articleAge1Week": "1 周",
+  // 1.23.0: OPML. Restore Data adds an OPML file's feeds; Export as OPML writes the list as one
+  "settings.exportOpml": "导出为 OPML",
+  "settings.exportOpmlDesc": "将订阅源保存为其他 RSS 阅读器可导入的文件",
+  "settings.exportOpmlEmpty": "还没有可导出的订阅源。",
+  "settings.exportOpmlError": "无法导出订阅源。请重试。",
+  "settings.opmlImportMessage": "此 OPML 文件中的新订阅源：{count}\n已在列表中：{existing}\n\n要添加新订阅源吗？",
+  "settings.opmlImportDone": "新订阅源已加入列表，正在载入其文章。",
+  "settings.opmlNothingNew": "此 OPML 文件中的订阅源都已在列表中。",
+  "settings.opmlNoFeeds": "此 OPML 文件中没有找到订阅源。",
+  // 1.23.0: OPML import and export
+  "whatsNew.opmlTitle": "OPML 导入与导出",
+  "whatsNew.opmlBody": "恢复数据现在也能添加其他阅读器 OPML 文件中的订阅源，导出为 OPML 则可将你的订阅源保存给任何阅读器。",
+  // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
+  "whatsNew.articleAgeBody": "文章时效筛选新增 1 天和 1 周选项，只保留最新的新闻。",
+  // 1.23.0: changing the app language no longer asks ML Kit about the offline model
+  "whatsNew.mlKitTitle": "ML Kit 运行得更少",
+  "whatsNew.mlKitBody": "更改应用语言时不再检查离线翻译模型。Google 的 ML Kit 只在翻译或打开已下载模型时运行。",
 };

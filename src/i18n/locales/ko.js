@@ -87,8 +87,6 @@ export default {
   // --- App language / translation coupling ---
   "language.appTitle": "앱 언어",
   "language.pickerTitle": "앱 언어 선택",
-  "language.offlineModelTitle": "오프라인 번역을 다운로드할까요?",
-  "language.offlineModelBody": "인터넷 없이도 기사를 번역할 수 있도록 {language} 오프라인 번역 모델을 다운로드할까요?",
 
   // --- Notifications (shown outside React via tStatic) ---
   "notif.title": "읽을 시간이에요",
@@ -430,7 +428,7 @@ export default {
   "settings.backupData": "데이터 백업",
   "settings.backupDataDesc": "모든 피드, 기사, 설정을 내보냅니다",
   "settings.restoreData": "데이터 복원",
-  "settings.restoreDataDesc": "백업 파일에서 데이터를 가져옵니다",
+  "settings.restoreDataDesc": "백업 또는 OPML 파일의 피드를 가져옵니다",
   "settings.clearAllData": "모든 데이터 지우기",
   "settings.clearAllDataDesc": "피드, 기사, 저장된 기사, 메모를 삭제합니다. 설정은 그대로 남습니다.",
   "settings.clearAllDataTitle": "모든 데이터 지우기",
@@ -685,15 +683,6 @@ export default {
   "feedFilter.clear": "필터 지우기",
   "feedFilter.noMatchTitle": "맞는 기사가 없습니다",
   "feedFilter.noMatchBody": "다른 항목을 고르거나 필터를 지우세요.",
-  // 1.21.3: an address typed without https:// (npr.org) gets it added
-  "whatsNew.shortAddressTitle": "더 짧은 주소",
-  "whatsNew.shortAddressBody": "사이트 주소를 https:// 없이 npr.org처럼 입력해도 FeedWell이 알아서 붙여 줍니다.",
-  // 1.21.3: Firebase Cloud Messaging, which came with expo-notifications, left out of the build
-  "whatsNew.lessGoogleTitle": "Google 코드 줄이기",
-  "whatsNew.lessGoogleBody": "FeedWell이 알림에 쓰는 코드에는 Google 푸시 메시지의 일부가 함께 들어 있었습니다. FeedWell은 이를 한 번도 쓰지 않았고, 이제 모두 빠졌습니다. 독서 알림은 전과 같이 작동합니다.",
-  // 1.21.3: the reading reminder was scheduled twice and could arrive twice
-  "whatsNew.oneReminderTitle": "알림은 한 번만",
-  "whatsNew.oneReminderBody": "독서 알림이 두 번 올 때가 있었습니다. 이제는 한 번만 옵니다.",
   // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "설정 검색...",
   "settings.searchNoResults": "맞는 설정이 없습니다",
@@ -705,4 +694,24 @@ export default {
   // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "새 아이콘",
   "whatsNew.newIconBody": "FeedWell 아이콘이 바뀌었습니다. 어두운 배경에 밝은 회색 로고입니다. 테마 아이콘을 사용 중이라면 예전과 똑같이 보입니다.",
+  // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
+  "settings.articleAge1Day": "1일",
+  "settings.articleAge1Week": "1주",
+  // 1.23.0: OPML. Restore Data adds an OPML file's feeds; Export as OPML writes the list as one
+  "settings.exportOpml": "OPML로 내보내기",
+  "settings.exportOpmlDesc": "다른 RSS 리더에서 가져올 수 있는 파일로 피드를 저장합니다",
+  "settings.exportOpmlEmpty": "아직 내보낼 피드가 없습니다.",
+  "settings.exportOpmlError": "피드를 내보내지 못했습니다. 다시 시도해 주세요.",
+  "settings.opmlImportMessage": "이 OPML 파일의 새 피드: {count}\n이미 목록에 있는 피드: {existing}\n\n새 피드를 추가할까요?",
+  "settings.opmlImportDone": "새 피드가 목록에 추가되었고, 기사를 불러오는 중입니다.",
+  "settings.opmlNothingNew": "이 OPML 파일의 피드는 모두 이미 목록에 있습니다.",
+  "settings.opmlNoFeeds": "이 OPML 파일에서 피드를 찾지 못했습니다.",
+  // 1.23.0: OPML import and export
+  "whatsNew.opmlTitle": "OPML 가져오기와 내보내기",
+  "whatsNew.opmlBody": "이제 데이터 복원에서 다른 리더의 OPML 파일에 있는 피드도 추가하고, OPML로 내보내기로 내 피드를 어떤 리더용으로든 저장합니다.",
+  // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
+  "whatsNew.articleAgeBody": "기사 기간 필터에 1일과 1주가 추가되어 최신 뉴스만 남길 수 있습니다.",
+  // 1.23.0: changing the app language no longer asks ML Kit about the offline model
+  "whatsNew.mlKitTitle": "ML Kit 실행이 줄었습니다",
+  "whatsNew.mlKitBody": "앱 언어를 바꿔도 더 이상 오프라인 번역 모델을 확인하지 않습니다. Google의 ML Kit는 번역하거나 다운로드한 모델을 열 때만 실행됩니다.",
 };

@@ -20,6 +20,7 @@ import { useTheme, makeStyles } from '../context/ThemeContext';
 import { FONT, TYPE, RADIUS } from '../theme/type';
 import { useAppSettings } from '../context/AppSettingsContext';
 import { parseRSSFeed } from '../utils/rssParser';
+import { filterByArticleAge } from '../utils/articleAge';
 import ArticleImage from '../components/ArticleImage';
 import SaveButton from '../components/SaveButton';
 import ReadingPositionIndicator from '../components/ReadingPositionIndicator';
@@ -812,18 +813,7 @@ export default function FeedListScreen({ navigation, route }) {
     );
   };
 
-  // v1.1.5: Helper to filter articles by age (same logic as in rssParser)
-  const filterByAge = (articleList) => {
-    if (!maxArticleAge || maxArticleAge <= 0) return articleList;
-    const cutoff = new Date();
-    cutoff.setMonth(cutoff.getMonth() - maxArticleAge);
-    return articleList.filter(article => {
-      if (!article.publishedDate) return true;
-      const pubDate = new Date(article.publishedDate);
-      if (isNaN(pubDate.getTime())) return true;
-      return pubDate >= cutoff;
-    });
-  };
+  const filterByAge = (articleList) => filterByArticleAge(articleList, maxArticleAge);
 
   // ---- What the list shows: the age limit, read or unread, the filter
   // (config/feedFilter), the search, then the order

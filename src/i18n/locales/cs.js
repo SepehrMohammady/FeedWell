@@ -87,8 +87,6 @@ export default {
   // --- App language / translation coupling ---
   "language.appTitle": "Jazyk aplikace",
   "language.pickerTitle": "Zvolte jazyk aplikace",
-  "language.offlineModelTitle": "Stáhnout offline překlad?",
-  "language.offlineModelBody": "Stáhnout offline překladový model pro jazyk {language}, abyste mohli překládat články bez internetu?",
 
   // --- Notifications (shown outside React via tStatic) ---
   "notif.title": "Čas na čtení",
@@ -430,7 +428,7 @@ export default {
   "settings.backupData": "Zálohovat data",
   "settings.backupDataDesc": "Exportovat všechny kanály, články a nastavení",
   "settings.restoreData": "Obnovit data",
-  "settings.restoreDataDesc": "Importovat data ze záložního souboru",
+  "settings.restoreDataDesc": "Importovat zálohu nebo kanály ze souboru OPML",
   "settings.clearAllData": "Vymazat všechna data",
   "settings.clearAllDataDesc": "Smaže kanály, články, uložené články a poznámky. Nastavení zůstanou.",
   "settings.clearAllDataTitle": "Vymazat všechna data",
@@ -703,15 +701,6 @@ export default {
   "feedFilter.clear": "Vymazat filtry",
   "feedFilter.noMatchTitle": "Žádné odpovídající články",
   "feedFilter.noMatchBody": "Zkuste jiné volby, nebo filtry vymažte.",
-  // 1.21.3: an address typed without https:// (npr.org) gets it added
-  "whatsNew.shortAddressTitle": "Kratší adresy",
-  "whatsNew.shortAddressBody": "Napište adresu webu bez https://, například npr.org, a FeedWell ji doplní za vás.",
-  // 1.21.3: Firebase Cloud Messaging, which came with expo-notifications, left out of the build
-  "whatsNew.lessGoogleTitle": "Méně kódu od Googlu",
-  "whatsNew.lessGoogleBody": "S kódem, který FeedWell používá pro oznámení, přišly i části push zpráv od Googlu. FeedWell je nikdy nepoužíval a teď jsou pryč. Připomenutí čtení funguje jako dřív.",
-  // 1.21.3: the reading reminder was scheduled twice and could arrive twice
-  "whatsNew.oneReminderTitle": "Jedno připomenutí",
-  "whatsNew.oneReminderBody": "Připomenutí čtení mohlo přijít dvakrát. Teď přijde jednou.",
   // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Hledat v nastavení...",
   "settings.searchNoResults": "Žádné odpovídající nastavení",
@@ -723,4 +712,24 @@ export default {
   // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "Nová ikona",
   "whatsNew.newIconBody": "FeedWell má novou ikonu: logo ve světle šedé barvě na tmavém pozadí. Pokud používáte ikony s motivem, vypadá stejně jako dřív.",
+  // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
+  "settings.articleAge1Day": "1 den",
+  "settings.articleAge1Week": "1 týden",
+  // 1.23.0: OPML. Restore Data adds an OPML file's feeds; Export as OPML writes the list as one
+  "settings.exportOpml": "Exportovat jako OPML",
+  "settings.exportOpmlDesc": "Uložit kanály do souboru, který jiné RSS čtečky umí importovat",
+  "settings.exportOpmlEmpty": "Zatím nemáte žádné kanály k exportu.",
+  "settings.exportOpmlError": "Kanály se nepodařilo exportovat. Zkuste to prosím znovu.",
+  "settings.opmlImportMessage": "Nové kanály v tomto souboru OPML: {count}\nUž ve vašem seznamu: {existing}\n\nPřidat nové kanály?",
+  "settings.opmlImportDone": "Nové kanály jsou ve vašem seznamu a jejich články se načítají.",
+  "settings.opmlNothingNew": "Všechny kanály z tohoto souboru OPML už ve vašem seznamu jsou.",
+  "settings.opmlNoFeeds": "V tomto souboru OPML nebyly nalezeny žádné kanály.",
+  // 1.23.0: OPML import and export
+  "whatsNew.opmlTitle": "Import a export OPML",
+  "whatsNew.opmlBody": "Obnovit data teď přidá i kanály ze souboru OPML z jiné čtečky a Exportovat jako OPML uloží ty vaše pro jakoukoli čtečku.",
+  // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
+  "whatsNew.articleAgeBody": "Filtr stáří článků teď nabízí i 1 den a 1 týden, aby zůstaly jen nejnovější zprávy.",
+  // 1.23.0: changing the app language no longer asks ML Kit about the offline model
+  "whatsNew.mlKitTitle": "ML Kit běží méně často",
+  "whatsNew.mlKitBody": "Změna jazyka aplikace už nekontroluje offline překladový model. ML Kit od Googlu teď běží jen při překladu a ve Stažených modelech.",
 };

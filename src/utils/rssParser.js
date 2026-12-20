@@ -3,6 +3,7 @@ import * as rssV2Reader from 'react-native-rss-parser/parsers/rssv2';
 import * as atomV1Reader from 'react-native-rss-parser/parsers/atomv1';
 import { DOMParser } from 'xmldom';
 import { decodeHtmlEntities } from './htmlEntities';
+import { filterByArticleAge } from './articleAge';
 
 // Feed dates arrive as raw strings in many formats. Hermes' Date parser is far
 // stricter than V8's, so a string that parses fine in a debugger can become
@@ -523,26 +524,12 @@ async function fetchMissingArticleImages(articles) {
   return updatedArticles;
 }
 
-// v1.1.4: Filter out articles older than maxAge months
-// maxAge: 0 = no filter, 1/3/6/12 = months
-function filterOldArticles(articles, maxAgeMonths) {
-  if (!maxAgeMonths || maxAgeMonths <= 0) return articles;
-  
-  const cutoff = new Date();
-  cutoff.setMonth(cutoff.getMonth() - maxAgeMonths);
-  
-  const filtered = articles.filter(article => {
-    if (!article.publishedDate) return true; // keep articles without dates
-    const pubDate = new Date(article.publishedDate);
-    // If date parsing fails, keep the article
-    if (isNaN(pubDate.getTime())) return true;
-    return pubDate >= cutoff;
-  });
-  
+// The article age filter at refresh time (utils/articleAge)
+function filterOldArticles(articles, maxArticleAge) {
+  const filtered = filterByArticleAge(articles, maxArticleAge);
   if (filtered.length < articles.length) {
-    console.log(`[article-filter] Removed ${articles.length - filtered.length} articles older than ${maxAgeMonths} month(s)`);
+    console.log(`[article-filter] Removed ${articles.length - filtered.length} articles past the age limit (${maxArticleAge})`);
   }
-  
   return filtered;
 }
 
@@ -863,7 +850,7 @@ export async function parseFeedXml(xml) {
 }
 
 // Parse RSS feed and clean articles
-// maxArticleAge: max age in months (0 = no limit)
+// maxArticleAge: the article age filter's setting (utils/articleAge: 0 = no limit)
 export async function parseRSSFeed(url, maxArticleAge = 0) {
   try {
     let fetchUrl = url;

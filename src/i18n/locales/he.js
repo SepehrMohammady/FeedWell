@@ -88,8 +88,6 @@ export default {
   // --- App language / translation coupling ---
   "language.appTitle": "שפת האפליקציה",
   "language.pickerTitle": "בחירת שפת האפליקציה",
-  "language.offlineModelTitle": "להוריד תרגום אופליין?",
-  "language.offlineModelBody": "להוריד את מודל התרגום האופליין עבור {language} כדי לתרגם כתבות בלי אינטרנט?",
 
   // --- Notifications (shown outside React via tStatic) ---
   "notif.title": "זמן לקרוא",
@@ -431,7 +429,7 @@ export default {
   "settings.backupData": "גיבוי נתונים",
   "settings.backupDataDesc": "ייצוא כל הפידים, הכתבות וההגדרות",
   "settings.restoreData": "שחזור נתונים",
-  "settings.restoreDataDesc": "ייבוא נתונים מקובץ גיבוי",
+  "settings.restoreDataDesc": "ייבוא גיבוי, או הפידים מקובץ OPML",
   "settings.clearAllData": "מחיקת כל הנתונים",
   "settings.clearAllDataDesc": "מחיקת פידים, כתבות, כתבות שמורות והערות. ההגדרות נשארות.",
   "settings.clearAllDataTitle": "מחיקת כל הנתונים",
@@ -704,15 +702,6 @@ export default {
   "feedFilter.clear": "ניקוי הסינון",
   "feedFilter.noMatchTitle": "אין כתבות מתאימות",
   "feedFilter.noMatchBody": "אפשר לבחור משהו אחר, או לנקות את הסינון.",
-  // 1.21.3: an address typed without https:// (npr.org) gets it added
-  "whatsNew.shortAddressTitle": "כתובות קצרות יותר",
-  "whatsNew.shortAddressBody": "אפשר להקליד כתובת של אתר בלי https://, למשל npr.org, ו-FeedWell תשלים אותה.",
-  // 1.21.3: Firebase Cloud Messaging, which came with expo-notifications, left out of the build
-  "whatsNew.lessGoogleTitle": "פחות קוד של Google",
-  "whatsNew.lessGoogleBody": "יחד עם הקוד ש-FeedWell משתמשת בו להתראות הגיעו גם חלקים משירות הודעות הפוש של Google. FeedWell מעולם לא השתמשה בהם, ועכשיו הם הוסרו. תזכורת הקריאה עובדת כמו קודם.",
-  // 1.21.3: the reading reminder was scheduled twice and could arrive twice
-  "whatsNew.oneReminderTitle": "תזכורת אחת בכל פעם",
-  "whatsNew.oneReminderBody": "תזכורת הקריאה הייתה עלולה להגיע פעמיים. עכשיו היא מגיעה פעם אחת.",
   // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "חיפוש בהגדרות...",
   "settings.searchNoResults": "אין הגדרות מתאימות",
@@ -724,4 +713,24 @@ export default {
   // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "סמל חדש",
   "whatsNew.newIconBody": "ל-FeedWell יש סמל חדש: הלוגו באפור בהיר על רקע כהה. עם סמלים בצבעי ערכת הנושא, הוא נראה כמו קודם.",
+  // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
+  "settings.articleAge1Day": "יום",
+  "settings.articleAge1Week": "שבוע",
+  // 1.23.0: OPML. Restore Data adds an OPML file's feeds; Export as OPML writes the list as one
+  "settings.exportOpml": "ייצוא כ-OPML",
+  "settings.exportOpmlDesc": "שמירת הפידים בקובץ שקוראי RSS אחרים יכולים לייבא",
+  "settings.exportOpmlEmpty": "עדיין אין פידים לייצוא.",
+  "settings.exportOpmlError": "לא ניתן היה לייצא את הפידים. כדאי לנסות שוב.",
+  "settings.opmlImportMessage": "פידים חדשים בקובץ ה-OPML הזה: {count}\nכבר ברשימה שלך: {existing}\n\nלהוסיף את הפידים החדשים?",
+  "settings.opmlImportDone": "הפידים החדשים נמצאים ברשימה, והכתבות שלהם נטענות.",
+  "settings.opmlNothingNew": "כל הפידים בקובץ ה-OPML הזה כבר נמצאים ברשימה.",
+  "settings.opmlNoFeeds": "לא נמצאו פידים בקובץ ה-OPML הזה.",
+  // 1.23.0: OPML import and export
+  "whatsNew.opmlTitle": "ייבוא וייצוא OPML",
+  "whatsNew.opmlBody": "שחזור נתונים מוסיף עכשיו גם את הפידים מקובץ OPML של קורא אחר, וייצוא כ-OPML שומר את הפידים שלך לכל קורא.",
+  // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
+  "whatsNew.articleAgeBody": "במסנן גיל כתבות יש עכשיו גם יום ושבוע, כדי שיישארו רק החדשות האחרונות.",
+  // 1.23.0: changing the app language no longer asks ML Kit about the offline model
+  "whatsNew.mlKitTitle": "פחות הפעלות של ML Kit",
+  "whatsNew.mlKitBody": "שינוי שפת האפליקציה כבר לא בודק אם יש מודל תרגום אופליין. ה-ML Kit של Google פועל רק כשמתרגמים או פותחים את המודלים שהורדו.",
 };

@@ -87,8 +87,6 @@ export default {
   // --- App language / translation coupling ---
   "language.appTitle": "Γλώσσα εφαρμογής",
   "language.pickerTitle": "Επιλέξτε γλώσσα εφαρμογής",
-  "language.offlineModelTitle": "Λήψη μετάφρασης εκτός σύνδεσης;",
-  "language.offlineModelBody": "Να γίνει λήψη του μοντέλου μετάφρασης εκτός σύνδεσης για {language}, ώστε να μεταφράζετε άρθρα χωρίς internet;",
 
   // --- Notifications (shown outside React via tStatic) ---
   "notif.title": "Ώρα για διάβασμα",
@@ -430,7 +428,7 @@ export default {
   "settings.backupData": "Αντίγραφο ασφαλείας",
   "settings.backupDataDesc": "Εξαγωγή όλων των ροών, άρθρων και ρυθμίσεων",
   "settings.restoreData": "Επαναφορά δεδομένων",
-  "settings.restoreDataDesc": "Εισαγωγή δεδομένων από αρχείο αντιγράφου ασφαλείας",
+  "settings.restoreDataDesc": "Εισαγωγή αντιγράφου ασφαλείας ή των ροών από αρχείο OPML",
   "settings.clearAllData": "Διαγραφή όλων των δεδομένων",
   "settings.clearAllDataDesc": "Διαγραφή ροών, άρθρων, αποθηκευμένων άρθρων και σημειώσεων. Οι ρυθμίσεις σας μένουν.",
   "settings.clearAllDataTitle": "Διαγραφή όλων των δεδομένων",
@@ -694,15 +692,6 @@ export default {
   "feedFilter.clear": "Απαλοιφή φίλτρων",
   "feedFilter.noMatchTitle": "Κανένα άρθρο δεν ταιριάζει",
   "feedFilter.noMatchBody": "Δοκιμάστε άλλες επιλογές ή καθαρίστε τα φίλτρα.",
-  // 1.21.3: an address typed without https:// (npr.org) gets it added
-  "whatsNew.shortAddressTitle": "Συντομότερες διευθύνσεις",
-  "whatsNew.shortAddressBody": "Πληκτρολογήστε τη διεύθυνση ενός ιστότοπου χωρίς https://, όπως npr.org, και το FeedWell το προσθέτει για εσάς.",
-  // 1.21.3: Firebase Cloud Messaging, which came with expo-notifications, left out of the build
-  "whatsNew.lessGoogleTitle": "Λιγότερος κώδικας της Google",
-  "whatsNew.lessGoogleBody": "Μαζί με τον κώδικα που χρησιμοποιεί το FeedWell για τις ειδοποιήσεις ήρθαν και τμήματα των μηνυμάτων push της Google. Το FeedWell δεν τα χρησιμοποίησε ποτέ και τώρα αφαιρέθηκαν. Η υπενθύμιση ανάγνωσης λειτουργεί όπως πριν.",
-  // 1.21.3: the reading reminder was scheduled twice and could arrive twice
-  "whatsNew.oneReminderTitle": "Μία υπενθύμιση τη φορά",
-  "whatsNew.oneReminderBody": "Η υπενθύμιση ανάγνωσης μπορούσε να έρθει δύο φορές. Τώρα έρχεται μία.",
   // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Αναζήτηση ρυθμίσεων...",
   "settings.searchNoResults": "Καμία ρύθμιση δεν ταιριάζει",
@@ -714,4 +703,24 @@ export default {
   // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "Νέο εικονίδιο",
   "whatsNew.newIconBody": "Το FeedWell έχει νέο εικονίδιο: το λογότυπο σε ανοιχτό γκρι πάνω σε σκούρο φόντο. Αν χρησιμοποιείτε θεματικά εικονίδια, φαίνεται όπως πριν.",
+  // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
+  "settings.articleAge1Day": "1 ημέρα",
+  "settings.articleAge1Week": "1 εβδομάδα",
+  // 1.23.0: OPML. Restore Data adds an OPML file's feeds; Export as OPML writes the list as one
+  "settings.exportOpml": "Εξαγωγή ως OPML",
+  "settings.exportOpmlDesc": "Αποθήκευση των ροών σας σε αρχείο που μπορούν να εισαγάγουν άλλα προγράμματα ανάγνωσης RSS",
+  "settings.exportOpmlEmpty": "Δεν υπάρχουν ακόμη ροές για εξαγωγή.",
+  "settings.exportOpmlError": "Δεν ήταν δυνατή η εξαγωγή των ροών σας. Δοκιμάστε ξανά.",
+  "settings.opmlImportMessage": "Νέες ροές σε αυτό το αρχείο OPML: {count}\nΉδη στη λίστα σας: {existing}\n\nΝα προστεθούν οι νέες ροές;",
+  "settings.opmlImportDone": "Οι νέες ροές είναι στη λίστα σας και τα άρθρα τους φορτώνονται.",
+  "settings.opmlNothingNew": "Όλες οι ροές αυτού του αρχείου OPML είναι ήδη στη λίστα σας.",
+  "settings.opmlNoFeeds": "Δεν βρέθηκαν ροές σε αυτό το αρχείο OPML.",
+  // 1.23.0: OPML import and export
+  "whatsNew.opmlTitle": "Εισαγωγή και εξαγωγή OPML",
+  "whatsNew.opmlBody": "Η Επαναφορά δεδομένων προσθέτει τώρα και τις ροές από αρχείο OPML άλλου προγράμματος, και η Εξαγωγή ως OPML αποθηκεύει τις δικές σας για κάθε πρόγραμμα.",
+  // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
+  "whatsNew.articleAgeBody": "Το Φίλτρο παλαιότητας άρθρων προσφέρει τώρα και 1 ημέρα και 1 εβδομάδα, για να μένουν μόνο οι πιο πρόσφατες ειδήσεις.",
+  // 1.23.0: changing the app language no longer asks ML Kit about the offline model
+  "whatsNew.mlKitTitle": "Το ML Kit εκτελείται πιο σπάνια",
+  "whatsNew.mlKitBody": "Η αλλαγή γλώσσας της εφαρμογής δεν ελέγχει πια για μοντέλο μετάφρασης εκτός σύνδεσης. Το ML Kit της Google εκτελείται μόνο όταν μεταφράζετε ή ανοίγετε τα Ληφθέντα μοντέλα.",
 };

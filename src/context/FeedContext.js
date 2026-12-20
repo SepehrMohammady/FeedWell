@@ -2,6 +2,7 @@ import React, { createContext, useContext, useReducer, useEffect, useCallback } 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SafeStorage } from '../utils/SafeStorage';
 import { withDecodedText } from '../utils/htmlEntities';
+import { filterByArticleAge } from '../utils/articleAge';
 
 const FeedContext = createContext();
 
@@ -509,6 +510,73 @@ export function FeedProvider({ children }) {
     await saveFeeds(updatedFeeds);
   };
 
+  // Many feeds at once, as an OPML file brings them ([{ url, title }]). The
+  // list changes once and is written once, each feed with its own id, and an
+  // address already in the list is passed over (addFeed in a loop would keep
+  // only the last feed: each call starts from the same state.feeds). Their
+  // articles then load in the background. Returns the feeds it added.
+  const addFeeds = async (list) => {
+    const current = stateRef.current.feeds;
+    const known = new Set(current.map((feed) => feed.url));
+    const ids = new Set(current.map((feed) => String(feed.id)));
+    let next = Date.now();
+    const addedAt = new Date(next).toISOString();
+    const added = [];
+    for (const item of list) {
+      const url = item && typeof item.url === 'string' ? item.url.trim() : '';
+      if (!url || known.has(url)) continue;
+      known.add(url);
+      while (ids.has(String(next))) next += 1;
+      const id = String(next);
+      ids.add(id);
+      added.push({ url, title: item.title || url, id, addedAt });
+    }
+    if (added.length === 0) return added;
+
+    const updatedFeeds = [...current, ...added];
+    stateRef.current = { ...stateRef.current, feeds: updatedFeeds };
+    // With no feeds before, the first ones would set off the start-up refresh
+    // as well, loading the same feeds twice at once
+    hasAutoRefreshed.current = true;
+    dispatch({ type: 'SET_FEEDS', payload: updatedFeeds });
+    await saveFeeds(updatedFeeds);
+    loadArticlesOf(added);
+    return added;
+  };
+
+  // The articles of feeds just added, a few feeds at a time, so the first ones
+  // show while the rest still load. A feed that doesn't load stays in the
+  // list; the next refresh tries it again.
+  const loadArticlesOf = async (newFeeds) => {
+    const { parseRSSFeed } = require('../utils/rssParser');
+    let maxArticleAge = 6;
+    try {
+      const stored = await AsyncStorage.getItem('maxArticleAge');
+      if (stored !== null) maxArticleAge = parseInt(stored, 10);
+    } catch (e) {
+      console.warn('Failed to read maxArticleAge:', e);
+    }
+    const AT_ONCE = 4;
+    for (let i = 0; i < newFeeds.length; i += AT_ONCE) {
+      const batches = await Promise.all(newFeeds.slice(i, i + AT_ONCE).map((feed) =>
+        parseRSSFeed(feed.url, maxArticleAge).then(
+          (parsed) => parsed.articles || [],
+          (error) => {
+            console.warn(`Couldn't load the new feed ${feed.url}:`, error?.message || error);
+            return [];
+          },
+        )));
+      const articles = batches.flat();
+      if (articles.length > 0) {
+        try {
+          await addArticles(articles);
+        } catch (error) {
+          console.error('Error adding the new feeds\' articles:', error);
+        }
+      }
+    }
+  };
+
   const removeFeed = async (feedUrl) => {
     console.log('FeedContext: removeFeed called with URL:', feedUrl);
     console.log('Current feeds:', state.feeds.map(f => ({ title: f.title, url: f.url })));
@@ -682,18 +750,9 @@ export function FeedProvider({ children }) {
     try {
       const storedAge = await AsyncStorage.getItem('maxArticleAge');
       const maxAge = storedAge !== null ? JSON.parse(storedAge) : 6;
-      if (maxAge > 0) {
-        const cutoff = new Date();
-        cutoff.setMonth(cutoff.getMonth() - maxAge);
-        cleanedArticles = mergedArticles.filter(article => {
-          if (!article.publishedDate) return true;
-          const pubDate = new Date(article.publishedDate);
-          if (isNaN(pubDate.getTime())) return true;
-          return pubDate >= cutoff;
-        });
-        if (cleanedArticles.length < mergedArticles.length) {
-          console.log(`[article-cleanup] Removed ${mergedArticles.length - cleanedArticles.length} old articles from storage`);
-        }
+      cleanedArticles = filterByArticleAge(mergedArticles, maxAge);
+      if (cleanedArticles.length < mergedArticles.length) {
+        console.log(`[article-cleanup] Removed ${mergedArticles.length - cleanedArticles.length} old articles from storage`);
       }
     } catch (e) {
       console.warn('Failed to apply article age cleanup:', e);
@@ -1201,6 +1260,7 @@ export function FeedProvider({ children }) {
     ...state,
     isInitialized,
     addFeed,
+    addFeeds,
     removeFeed,
     addArticles,
     clearAllData,

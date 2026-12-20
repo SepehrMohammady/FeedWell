@@ -70,8 +70,6 @@ export default {
   "addFeed.popularDescription": "Wybierz spośród wyselekcjonowanych kanałów w różnych kategoriach",
   "language.appTitle": "Język aplikacji",
   "language.pickerTitle": "Wybierz język aplikacji",
-  "language.offlineModelTitle": "Pobrać tłumaczenie offline?",
-  "language.offlineModelBody": "Pobrać model tłumaczenia offline dla języka {language}, aby tłumaczyć artykuły bez internetu?",
   "notif.title": "Czas na czytanie",
   "notif.body": "Nadeszła pora Twojego codziennego czytania. Otwórz FeedWell i nadrób zaległości w kanałach.",
   "notif.channelName": "Przypomnienie o czytaniu",
@@ -327,7 +325,7 @@ export default {
   "settings.readingReminderOffDesc": "Bez przypomnień o czytaniu",
   "settings.articleAgeFilter": "Filtr wieku artykułów",
   "settings.articleAgeFilterNoLimitDesc": "Bez limitu — pokaż wszystkie artykuły",
-  "settings.articleAgeFilterDesc": "Pokazuj tylko artykuły z ostatnich {period}",
+  "settings.articleAgeFilterDesc": "Ukrywaj artykuły starsze niż {period}",
   "settings.articleAgeNoLimit": "Bez limitu",
   "settings.articleAge1Month": "1 miesiąc",
   "settings.articleAge3Months": "3 miesiące",
@@ -393,7 +391,7 @@ export default {
   "settings.backupData": "Kopia zapasowa danych",
   "settings.backupDataDesc": "Eksportuj wszystkie kanały, artykuły i ustawienia",
   "settings.restoreData": "Przywróć dane",
-  "settings.restoreDataDesc": "Importuj dane z pliku kopii zapasowej",
+  "settings.restoreDataDesc": "Importuj kopię zapasową lub kanały z pliku OPML",
   "settings.clearAllData": "Wyczyść wszystkie dane",
   "settings.clearAllDataDesc": "Usuwa kanały, artykuły, zapisane artykuły i notatki. Ustawienia zostają.",
   "settings.clearAllDataTitle": "Wyczyść wszystkie dane",
@@ -660,15 +658,6 @@ export default {
   "feedFilter.clear": "Wyczyść filtry",
   "feedFilter.noMatchTitle": "Brak pasujących artykułów",
   "feedFilter.noMatchBody": "Wybierz coś innego albo wyczyść filtry.",
-  // 1.21.3: an address typed without https:// (npr.org) gets it added
-  "whatsNew.shortAddressTitle": "Krótsze adresy",
-  "whatsNew.shortAddressBody": "Wpisz adres strony bez https://, na przykład npr.org, a FeedWell sam go uzupełni.",
-  // 1.21.3: Firebase Cloud Messaging, which came with expo-notifications, left out of the build
-  "whatsNew.lessGoogleTitle": "Mniej kodu Google",
-  "whatsNew.lessGoogleBody": "Razem z kodem, którego FeedWell używa do powiadomień, trafiły do aplikacji fragmenty usługi powiadomień push Google. FeedWell nigdy z nich nie korzystał, a teraz zostały usunięte. Przypomnienie o czytaniu działa jak wcześniej.",
-  // 1.21.3: the reading reminder was scheduled twice and could arrive twice
-  "whatsNew.oneReminderTitle": "Jedno przypomnienie naraz",
-  "whatsNew.oneReminderBody": "Przypomnienie o czytaniu mogło przychodzić dwa razy. Teraz przychodzi raz.",
   // 1.22.0: the search above the Settings list; Theme names System, Light and Dark in its results
   "settings.searchPlaceholder": "Szukaj w ustawieniach...",
   "settings.searchNoResults": "Brak pasujących ustawień",
@@ -680,4 +669,24 @@ export default {
   // 1.22.0: the new app icon, the logo in light gray on the dark wash
   "whatsNew.newIconTitle": "Nowa ikona",
   "whatsNew.newIconBody": "FeedWell ma nową ikonę: logo w kolorze jasnoszarym na ciemnym tle. Jeśli używasz ikon z motywem, wygląda tak jak wcześniej.",
+  // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
+  "settings.articleAge1Day": "1 dzień",
+  "settings.articleAge1Week": "1 tydzień",
+  // 1.23.0: OPML. Restore Data adds an OPML file's feeds; Export as OPML writes the list as one
+  "settings.exportOpml": "Eksportuj jako OPML",
+  "settings.exportOpmlDesc": "Zapisz swoje kanały w pliku, który inne czytniki RSS mogą zaimportować",
+  "settings.exportOpmlEmpty": "Nie ma jeszcze kanałów do wyeksportowania.",
+  "settings.exportOpmlError": "Nie udało się wyeksportować kanałów. Spróbuj ponownie.",
+  "settings.opmlImportMessage": "Nowe kanały w tym pliku OPML: {count}\nJuż na Twojej liście: {existing}\n\nDodać nowe kanały?",
+  "settings.opmlImportDone": "Nowe kanały są na Twojej liście, a ich artykuły się wczytują.",
+  "settings.opmlNothingNew": "Wszystkie kanały z tego pliku OPML są już na Twojej liście.",
+  "settings.opmlNoFeeds": "W tym pliku OPML nie znaleziono żadnych kanałów.",
+  // 1.23.0: OPML import and export
+  "whatsNew.opmlTitle": "Import i eksport OPML",
+  "whatsNew.opmlBody": "Przywróć dane dodaje teraz także kanały z pliku OPML innego czytnika, a Eksportuj jako OPML zapisuje Twoje kanały dla dowolnego czytnika.",
+  // 1.23.0: the article age filter's day and week (its title is settings.articleAgeFilter)
+  "whatsNew.articleAgeBody": "Filtr wieku artykułów ma teraz także 1 dzień i 1 tydzień, żeby zostały tylko najświeższe wiadomości.",
+  // 1.23.0: changing the app language no longer asks ML Kit about the offline model
+  "whatsNew.mlKitTitle": "ML Kit działa rzadziej",
+  "whatsNew.mlKitBody": "Zmiana języka aplikacji nie sprawdza już modelu tłumaczenia offline. ML Kit od Google działa tylko przy tłumaczeniu i w Pobranych modelach.",
 };
