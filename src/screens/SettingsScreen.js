@@ -1635,7 +1635,7 @@ export default function SettingsScreen({ navigation }) {
         <TesterItem>Amir Arsalan Serajoddin Mirghaed</TesterItem>
         <TesterItem>Amirhossein Yaghoubnezhad</TesterItem>
         <TesterItem>Basel Badich</TesterItem>
-        <TesterItem>Chris (few-thoughts)</TesterItem>
+        <TesterItem>Chris Smith</TesterItem>
         <TesterItem>Danoush Faryar</TesterItem>
         <TesterItem>Houriyeh Emadoleslami</TesterItem>
         <TesterItem>Mohammad Torabi</TesterItem>
