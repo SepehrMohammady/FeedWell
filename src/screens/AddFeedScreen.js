@@ -20,7 +20,7 @@ import { offerOpmlFeeds } from '../services/opmlImport';
 import { looksLikeOpml } from '../utils/opml';
 import { useTheme, makeStyles } from '../context/ThemeContext';
 import { useUi, ListCard, SectionTitle } from '../theme/ui';
-import { FONT, TYPE, RADIUS } from '../theme/type';
+import { FONT, TYPE, RADIUS, titleSpacing } from '../theme/type';
 import { parseRSSFeed, isValidRSSUrl, discoverFeedUrl, withWebScheme } from '../utils/rssParser';
 import { parseRSSFeedWithProxy } from '../utils/corsRssParser';
 import { useAppSettings } from '../context/AppSettingsContext';
@@ -441,7 +441,7 @@ export default function AddFeedScreen({ navigation }) {
           >
             <Ionicons name="close" size={22} color={colors.text} />
           </TouchableOpacity>
-          <Text style={[ui.screenTitle, styles.headerTitle]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+          <Text style={[ui.screenTitle, titleSpacing(t('addFeed.addButton')), styles.headerTitle]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
             {t('addFeed.addButton')}
           </Text>
         </View>

@@ -6,7 +6,7 @@ import { getLastLanguage } from '../context/LanguageContext';
 import { getLastThemeColors } from '../context/ThemeContext';
 import { APP_VERSION } from '../config/version';
 import { buildColors, DEFAULT_MAIN_COLOR } from '../theme/palette';
-import { FONT, TYPE, RADIUS } from '../theme/type';
+import { FONT, TYPE, RADIUS, titleSpacing } from '../theme/type';
 
 // The crash screen. It sits outside the providers (around the whole app, and
 // around the reader), so it reads the language and the colors last in use from
@@ -42,7 +42,7 @@ export default class ErrorBoundary extends React.Component {
       return (
         <View style={styles.container}>
           <Ionicons name="warning-outline" size={64} color={colors.textSecondary} />
-          <Text style={[styles.title, { writingDirection }]}>{t('crash.title')}</Text>
+          <Text style={[styles.title, titleSpacing(t('crash.title')), { writingDirection }]}>{t('crash.title')}</Text>
           <Text style={[styles.message, { writingDirection }]}>{t('crash.message')}</Text>
           {__DEV__ && (
             <Text style={styles.errorDetails}>

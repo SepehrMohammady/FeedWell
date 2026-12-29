@@ -12,7 +12,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme, makeStyles } from '../context/ThemeContext';
 import { useUi } from '../theme/ui';
-import { FONT, TYPE, RADIUS } from '../theme/type';
+import { FONT, TYPE, RADIUS, titleSpacing } from '../theme/type';
 import { useFeed } from '../context/FeedContext';
 import { useAmbientSound } from '../context/AmbientSoundContext';
 import { useTranslation } from '../context/LanguageContext';
@@ -120,7 +120,7 @@ export default function ArticleActionsScreen({ route, navigation }) {
             <Text selectable={true} style={styles.articleDate}>{formatDate(article.publishedDate)}</Text>
           </View>
 
-          <Text selectable={true} style={styles.articleTitle}>{article.title}</Text>
+          <Text selectable={true} style={[styles.articleTitle, titleSpacing(article.title)]}>{article.title}</Text>
 
           {article.imageUrl && (
             <Image

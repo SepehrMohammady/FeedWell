@@ -25,6 +25,16 @@ export const TYPE = {
   count: { fontFamily: FONT.semiBold, fontVariant: ['tabular-nums'] }, // Counts line up
 };
 
+// Titles are set a little tighter, but not in every script: Android never spaces
+// letters that join (Arabic, Farsi, Hindi and a few more), and since Android 15
+// it still counts the spacing when it breaks the line. The title then doesn't fit
+// the width it was measured with, and ends in dots or breaks in two. So these
+// scripts get no spacing, and Hebrew neither. It goes by the title's own letters:
+// an article can be in any language.
+const NOT_TIGHTER = /[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\u07C0-\u07FF\u0840-\u085F\u0870-\u09FF\u0A00-\u0A7F\u1680-\u169F\u1800-\u18AF\uA800-\uA82F\uA840-\uA87F\uA8E0-\uA8FF\uFB1D-\uFDFF\uFE70-\uFEFC]/;
+/** For the style of a title with a negative letterSpacing, after that style */
+export const titleSpacing = (title) => (NOT_TIGHTER.test(title || '') ? { letterSpacing: 0 } : null);
+
 // Corners: cards and sheets 18, tiles 16, dialogs 20; buttons, chips and
 // fields are fully round.
 export const RADIUS = { card: 18, tile: 16, dialog: 20, round: 999 };

@@ -28,7 +28,7 @@ import * as DocumentPicker from 'expo-document-picker';
 import { APP_VERSION } from '../config/version';
 import { useTheme, makeStyles, COLOR_THEMES } from '../context/ThemeContext';
 import { useUi, ListCard, SectionTitle, Segmented, ThemedSwitch } from '../theme/ui';
-import { FONT, TYPE, RADIUS } from '../theme/type';
+import { FONT, TYPE, RADIUS, titleSpacing } from '../theme/type';
 import { useAppSettings } from '../context/AppSettingsContext';
 import { useTranslation } from '../context/LanguageContext';
 import { APP_LANGUAGES, getAppLanguage } from '../i18n/appLanguages';
@@ -1698,6 +1698,8 @@ export default function SettingsScreen({ navigation }) {
     about: renderAbout,
   };
 
+  const title = page ? pageTitles[page] : t('tab.settings');
+
   return (
     <SafeScreen style={ui.page}>
       {/* The list's title, or a page's with a way back to the list */}
@@ -1707,8 +1709,8 @@ export default function SettingsScreen({ navigation }) {
             <Ionicons name={isRTL ? 'arrow-forward' : 'arrow-back'} size={22} color={colors.text} />
           </TouchableOpacity>
         )}
-        <Text style={[ui.screenTitle, styles.headerTitle]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
-          {page ? pageTitles[page] : t('tab.settings')}
+        <Text style={[ui.screenTitle, titleSpacing(title), styles.headerTitle]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+          {title}
         </Text>
       </View>
 

@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme, makeStyles } from '../context/ThemeContext';
-import { FONT, TYPE, RADIUS } from '../theme/type';
+import { FONT, TYPE, RADIUS, titleSpacing } from '../theme/type';
 import { useTranslation } from '../context/LanguageContext';
 import { formatLocalizedDate } from '../utils/formatDate';
 import { useAppSettings } from '../context/AppSettingsContext';
@@ -216,7 +216,7 @@ export default function ReadLaterScreen({ navigation }) {
   const renderHeader = () => (
     <View style={styles.header}>
       <View ref={tourHeaderRef} collapsable={false} style={styles.headerContent}>
-        <Text style={styles.headerTitle}>
+        <Text style={[styles.headerTitle, titleSpacing(t('readLater.title'))]}>
           {t('readLater.title')}
         </Text>
         <Text style={styles.headerSubtitle}>

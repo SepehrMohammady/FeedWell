@@ -23,7 +23,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useTheme, makeStyles } from '../context/ThemeContext';
-import { FONT, TYPE, RADIUS } from '../theme/type';
+import { FONT, TYPE, RADIUS, titleSpacing } from '../theme/type';
 import { withAlpha } from '../theme/palette';
 import { useTranslation } from '../context/LanguageContext';
 import { formatLocalizedDate } from '../utils/formatDate';
@@ -1273,6 +1273,7 @@ function ArticleReaderScreenContent({ route, navigation }) {
             selectable={true}
             style={[
               styles.articleTitle,
+              titleSpacing(isTranslated && translatedTitle ? translatedTitle : article.title),
               {
                 writingDirection: isTranslated ? getTextDirection(translatedTitle || article.title) : getTextDirection(article.title),
                 textAlign: isTranslated ? getTextAlignment(translatedTitle || article.title) : getTextAlignment(article.title),
