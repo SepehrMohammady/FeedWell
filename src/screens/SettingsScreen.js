@@ -19,7 +19,7 @@ import {
 } from 'react-native';
 import Slider from '@react-native-community/slider';
 import { READING_FONTS, getReadingFont, readingFontStyle } from '../config/readingFonts';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from '@react-navigation/native';
@@ -41,6 +41,7 @@ import { WIDGET_SLIDE_SECONDS, DEFAULT_WIDGET_SLIDE_SECONDS, setWidgetSlideSecon
 import { SWIPE_ACTIONS, SWIPE_ACTION_INFO } from '../config/swipeActions';
 import { countedKey } from '../utils/plural';
 import { useFeed } from '../context/FeedContext';
+import SafeScreen from '../components/SafeScreen';
 import { DragSheet, SheetDragArea } from '../components/DragSheet';
 import { useAmbientSound } from '../context/AmbientSoundContext';
 import { useTour, useTourTarget } from '../context/TourContext';
@@ -1698,7 +1699,7 @@ export default function SettingsScreen({ navigation }) {
   };
 
   return (
-    <SafeAreaView edges={["top", "left", "right"]} style={ui.page}>
+    <SafeScreen style={ui.page}>
       {/* The list's title, or a page's with a way back to the list */}
       <View style={styles.header}>
         {page && (
@@ -2261,7 +2262,7 @@ export default function SettingsScreen({ navigation }) {
           </View>
         </View>
       )}
-    </SafeAreaView>
+    </SafeScreen>
   );
 }
 

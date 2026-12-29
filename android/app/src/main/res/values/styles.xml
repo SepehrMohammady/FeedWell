@@ -5,8 +5,13 @@
     <item name="android:enforceNavigationBarContrast" tools:targetApi="29">true</item>
     <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
     <item name="colorPrimary">@color/colorPrimary</item>
+    <!-- The start: the symbol on the page color, light or dark with the phone,
+         and the system bars' icons to match, until the app draws its own -->
+    <item name="android:windowBackground">@drawable/launch_screen</item>
+    <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
+    <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/light_system_bars</item>
   </style>
-  <style name="Theme.App.SplashScreen" parent="AppTheme">
-    <item name="android:windowBackground">@drawable/ic_launcher_background</item>
-  </style>
+  <!-- The theme the app starts in. Android 12 and newer add their own splash to
+       it (values-v31). -->
+  <style name="Theme.App.SplashScreen" parent="AppTheme" />
 </resources>

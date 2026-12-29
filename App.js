@@ -6,15 +6,17 @@ import { NavigationContainer, createNavigationContainerRef, CommonActions, Defau
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import * as ScreenOrientation from 'expo-screen-orientation';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { FeedProvider } from './src/context/FeedContext';
+import { Ionicons } from '@expo/vector-icons';
+import { FeedProvider, useFeed } from './src/context/FeedContext';
 import { ThemeProvider, useTheme } from './src/context/ThemeContext';
 import { LanguageProvider, useTranslation } from './src/context/LanguageContext';
 import { AppSettingsProvider, useAppSettings } from './src/context/AppSettingsContext';
-import { ReadLaterProvider } from './src/context/ReadLaterContext';
-import { NotesProvider } from './src/context/NotesContext';
+import { ReadLaterProvider, useReadLater } from './src/context/ReadLaterContext';
+import { NotesProvider, useNotes } from './src/context/NotesContext';
 import { AmbientSoundProvider } from './src/context/AmbientSoundContext';
 import ErrorBoundary from './src/components/ErrorBoundary';
 import AppNavigator from './src/navigation/AppNavigator';
+import LoadingScreen from './src/components/LoadingScreen';
 import AppTour from './src/components/AppTour';
 import { TourProvider, useTour } from './src/context/TourContext';
 import WhatsNewModal from './src/components/WhatsNewModal';
@@ -32,6 +34,9 @@ import SaleCardModal from './src/components/SaleCardModal';
 import WidgetSync from './src/components/WidgetSync';
 import { clearSaleCards, loadDebugToday, markCardOpened, nextSaleCard, onDebugToday, setDebugToday, shareApp } from './src/services/sales';
 import { openSettingsAt } from './src/utils/settingsNavigation';
+import { readBookmarks } from './src/utils/readingBookmarks';
+import { reportFullyDrawn, setWindowBackground } from './src/utils/appWindow';
+import { shutGate } from './src/utils/startOrder';
 
 // Keep the native layer LTR so our per-component RTL (for Farsi) is the only
 // RTL source — prevents a Farsi/Arabic *system* locale from auto-mirroring the
@@ -74,6 +79,12 @@ const navigationThemeFor = (colors) => {
   }
   return navTheme;
 };
+// The icons' font. Without it the first screen shows for a moment with no icons;
+// a start waits for it, though never for long.
+const ICONS_LIMIT = 1500;
+const loadIcons = () =>
+  Promise.race([Ionicons.loadFont(), new Promise((resolve) => setTimeout(resolve, ICONS_LIMIT))]).catch(() => {});
+
 const navigationRef = createNavigationContainerRef();
 let pendingDeepLinkUrl = null;
 // The link the app was launched with (a widget article) is handled once per
@@ -195,20 +206,42 @@ function handleDeepLink(url) {
   }
 }
 
+// Home is made of the feeds, Saved and the notes: this tells AppContent when all
+// three have been read. A component of its own, so AppContent doesn't render
+// again each time an article changes.
+function WhenDataLoaded({ onLoaded }) {
+  const { isInitialized } = useFeed();
+  const { loading: savedLoading } = useReadLater();
+  const { isLoading: notesLoading } = useNotes();
+  const loaded = isInitialized && !savedLoading && !notesLoading;
+  useEffect(() => {
+    if (loaded) onLoaded();
+  }, [loaded]); // eslint-disable-line react-hooks/exhaustive-deps
+  return null;
+}
+
 function AppContent() {
   const { hasSeenOnboarding, completeOnboarding, isLoading, allowRotation, readingReminder, lastSeenVersion, updateLastSeenVersion } = useAppSettings();
-  const { theme } = useTheme();
+  const { theme, isLoading: themeLoading } = useTheme();
   const { langLoading, language } = useTranslation();
   const tour = useTour();
   const [showWhatsNew, setShowWhatsNew] = useState(false);
   const [navStateReady, setNavStateReady] = useState(false);
   const [initialNavState, setInitialNavState] = useState(undefined);
+  const [dataLoaded, setDataLoaded] = useState(false);
+  const [navReady, setNavReady] = useState(false);
+  // The first screen has drawn, and the loading screen over it is gone
+  const [started, setStarted] = useState(false);
 
-  // Restore navigation state on mount
+  // Restore navigation state on mount, and get what else the first screen shows
   useEffect(() => {
     (async () => {
       try {
-        const saved = await AsyncStorage.getItem(NAV_STATE_KEY);
+        const [saved] = await Promise.all([
+          AsyncStorage.getItem(NAV_STATE_KEY),
+          readBookmarks().catch(() => {}),
+          loadIcons(),
+        ]);
         if (saved) {
           setInitialNavState(cleanRestoredNavState(JSON.parse(saved)));
         }
@@ -219,6 +252,27 @@ function AppContent() {
       }
     })();
   }, []);
+
+  // The loading screen stays until everything is read, so no empty list shows
+  // before the real one, and goes only once the first screen has drawn under it:
+  // two frames after the navigator is there.
+  const loaded = dataLoaded && navStateReady && !isLoading && !langLoading && !themeLoading;
+  useEffect(() => {
+    if (!navReady) return undefined;
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => setStarted(true));
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [navReady]);
+
+  useEffect(() => {
+    if (started) reportFullyDrawn();
+  }, [started]);
+
+  // Behind the app from then on: the page color, not the start's symbol
+  useEffect(() => {
+    if (started) setWindowBackground(theme.colors.background);
+  }, [started, theme.colors.background]);
 
   const onNavStateChange = useCallback((state) => {
     AsyncStorage.setItem(NAV_STATE_KEY, JSON.stringify(state));
@@ -234,8 +288,11 @@ function AppContent() {
     }
   }, [allowRotation, isLoading]);
 
-  // Set up notification channel and schedule reminder on app open/foreground
+  // Set up notification channel and schedule reminder on app open/foreground.
+  // Not before the first screen is up: by then the setting has been read, and
+  // Android's question about notifications doesn't open over the loading screen.
   useEffect(() => {
+    if (!started) return undefined;
     setupNotificationChannel();
     if (readingReminder) {
       scheduleReminderNotification();
@@ -252,7 +309,7 @@ function AppContent() {
     });
 
     return () => subscription.remove();
-  }, [readingReminder, language]);
+  }, [started, readingReminder, language]);
 
   // The automatic backup, if it's on, runs as the app goes to the background:
   // at most once a day, and only if something changed (BackupService)
@@ -263,9 +320,9 @@ function AppContent() {
     return () => subscription.remove();
   }, []);
 
-  // Load the bundled reading fonts (and on the web, Inter). Deliberately not
-  // gated behind a splash screen: a failure here must never block the app, it
-  // just means the reader falls back to the system font.
+  // Load the bundled reading fonts (and on the web, Inter). The loading screen
+  // deliberately doesn't wait for them: a failure here must never block the app,
+  // it just means the reader falls back to the system font.
   useEffect(() => {
     Font.loadAsync({ ...BUNDLED_FONT_ASSETS, ...INTERFACE_FONT_ASSETS }).catch((e) => {
       console.warn('Reading fonts failed to load:', e?.message);
@@ -287,10 +344,10 @@ function AppContent() {
   // First launch: walk the new user through the app. Finishing or skipping the
   // tour marks onboarding done (and stamps the version, so no What's New popup).
   useEffect(() => {
-    if (!isLoading && !hasSeenOnboarding && tour && !tour.active) {
+    if (started && !hasSeenOnboarding && tour && !tour.active) {
       tour.startTour(completeOnboarding);
     }
-  }, [isLoading, hasSeenOnboarding]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [started, hasSeenOnboarding]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Show the "What's New" popup once after updating to a new version. Never on a
   // fresh install (those see onboarding, which stamps lastSeenVersion on finish).
@@ -319,12 +376,11 @@ function AppContent() {
   // opens as soon as they close, so a card due only today isn't lost (as in
   // LedgerWell; design-handoff/sale-cards.md).
   const [saleCard, setSaleCard] = useState(null);
-  const [navReady, setNavReady] = useState(false);
   const [opens, setOpens] = useState(0);
   const [debugDayLoaded, setDebugDayLoaded] = useState(!__DEV__);
   const openTaken = useRef(false);
   const whatsNewDue = !isLoading && hasSeenOnboarding && lastSeenVersion !== APP_VERSION.version;
-  const whatsNewVisible = (showWhatsNew || !!tour?.whatsNewOpen) && !tour?.active;
+  const whatsNewVisible = started && (showWhatsNew || !!tour?.whatsNewOpen) && !tour?.active;
 
   useEffect(() => {
     if (__DEV__) loadDebugToday().finally(() => setDebugDayLoaded(true));
@@ -348,7 +404,7 @@ function AppContent() {
   }, []);
 
   useEffect(() => {
-    if (isLoading || langLoading || !navReady || !debugDayLoaded || !tour || saleCard) return undefined;
+    if (!started || !debugDayLoaded || !tour || saleCard) return undefined;
     // A first run: the tour starts, and no card opens until the next open
     if (!hasSeenOnboarding) {
       openTaken.current = true;
@@ -370,7 +426,7 @@ function AppContent() {
     return () => {
       cancelled = true;
     };
-  }, [isLoading, langLoading, navReady, debugDayLoaded, hasSeenOnboarding, tour?.active, whatsNewDue, whatsNewVisible, opens]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [started, debugDayLoaded, hasSeenOnboarding, tour?.active, whatsNewDue, whatsNewVisible, opens]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleSaleShare = () => {
     shareApp().catch((error) => console.error('Share failed:', error));
@@ -383,55 +439,66 @@ function AppContent() {
     openSettingsAt('about', 'moreApps');
   };
 
-  if (isLoading || langLoading || !navStateReady) {
-    return null; // Wait for settings + language so the first paint is correct (no flash)
-  }
-
   return (
     <View style={styles.fill}>
-      {/* The wash sits behind every screen; the pages are transparent over it */}
-      <ScreenWash />
-      <WidgetSync />
-      <NavigationContainer
-        ref={navigationRef}
-        initialState={initialNavState}
-        onStateChange={onNavStateChange}
-        theme={navigationThemeFor(theme.colors)}
-        onReady={() => {
-          setNavReady(true);
-          if (pendingDeepLinkUrl) {
-            handleDeepLink(pendingDeepLinkUrl);
-          }
-        }}
-      >
-        <AppNavigator />
-        <KinetosisOverlay />
-        <StatusBar style={theme.colors.statusBarStyle} />
-      </NavigationContainer>
-      <AppTour navigationRef={navigationRef} />
-      <WhatsNewModal
-        visible={whatsNewVisible}
-        onClose={handleWhatsNewClose}
-        onTakeTour={handleWhatsNewTour}
-      />
-      <SaleCardModal
-        card={saleCard}
-        onShare={handleSaleShare}
-        onSeeOtherApps={handleSaleSeeOtherApps}
-        onClose={() => setSaleCard(null)}
-      />
+      {/* Until the theme is read, the bars keep the start's own style */}
+      {!themeLoading && <StatusBar style={theme.colors.statusBarStyle} />}
+      {loaded ? (
+        // Drawn, but not seen until the loading screen makes room in the same
+        // frame. On a quick start that screen hasn't come up yet either, and the
+        // start's symbol on the window shows till then, never an empty page.
+        <View style={[styles.fill, !started && styles.unseen]} collapsable={false}>
+          {/* The wash sits behind every screen; the pages are transparent over it */}
+          <ScreenWash />
+          <WidgetSync />
+          <NavigationContainer
+            ref={navigationRef}
+            initialState={initialNavState}
+            onStateChange={onNavStateChange}
+            theme={navigationThemeFor(theme.colors)}
+            onReady={() => {
+              setNavReady(true);
+              if (pendingDeepLinkUrl) {
+                handleDeepLink(pendingDeepLinkUrl);
+              }
+            }}
+          >
+            <AppNavigator />
+            <KinetosisOverlay />
+          </NavigationContainer>
+          <AppTour navigationRef={navigationRef} />
+          <WhatsNewModal
+            visible={whatsNewVisible}
+            onClose={handleWhatsNewClose}
+            onTakeTour={handleWhatsNewTour}
+          />
+          <SaleCardModal
+            card={saleCard}
+            onShare={handleSaleShare}
+            onSeeOtherApps={handleSaleSeeOtherApps}
+            onClose={() => setSaleCard(null)}
+          />
+        </View>
+      ) : (
+        <WhenDataLoaded onLoaded={() => setDataLoaded(true)} />
+      )}
+      {!started && <LoadingScreen ready={!themeLoading && !langLoading} />}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
+  unseen: { opacity: 0 },
 });
 
 export default function App() {
   // A new number remounts every provider, so each loads again from storage
   const [generation, setGeneration] = useState(0);
-  const reloadApp = useCallback(() => setGeneration((n) => n + 1), []);
+  const reloadApp = useCallback(() => {
+    shutGate();
+    setGeneration((n) => n + 1);
+  }, []);
   return (
     <ErrorBoundary>
       <SafeAreaProvider>

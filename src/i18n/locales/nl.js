@@ -16,8 +16,6 @@ export default {
   "common.loading": "Laden...",
   "common.search": "Zoeken",
   "common.clearAll": "Alles wissen",
-  "common.later": "Later",
-  "common.download": "Downloaden",
   "common.gotIt": "Begrepen",
 
   // --- Tab bar / navigation ---
@@ -95,7 +93,6 @@ export default {
 
   // --- Home screen ---
   "home.refreshError": "Feeds vernieuwen is mislukt. Controleer je internetverbinding.",
-  "home.welcome": "Welkom bij FeedWell",
   "home.subtitle": "Je dashboard voor RSS-lezen",
   "home.overview": "Overzicht",
   "home.feeds": "Feeds",
@@ -697,12 +694,6 @@ export default {
   "settings.searchNoResults": "Geen instellingen gevonden",
   "settings.searchClear": "Zoekopdracht wissen",
   "settings.theme": "Thema",
-  // 1.22.0: Settings search
-  "whatsNew.settingsSearchTitle": "Zoeken in Instellingen",
-  "whatsNew.settingsSearchBody": "Bovenaan Instellingen staat nu een zoekveld. Typ een woord en tik op een resultaat om meteen naar die instelling te gaan.",
-  // 1.22.0: the new app icon, the logo in light gray on the dark wash
-  "whatsNew.newIconTitle": "Een nieuw pictogram",
-  "whatsNew.newIconBody": "FeedWell heeft een nieuw pictogram: het logo in lichtgrijs op een donkere achtergrond. Gebruik je pictogrammen met thema, dan ziet het eruit zoals voorheen.",
   // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
   "settings.articleAge1Day": "1 dag",
   "settings.articleAge1Week": "1 week",
@@ -727,4 +718,13 @@ export default {
   "addFeed.opmlTitle": "OPML importeren",
   "addFeed.opmlDescription": "Voeg alle feeds toe uit een OPML-bestand dat een andere RSS-reader heeft geëxporteerd",
   "addFeed.notOpml": "Er konden geen feeds uit dit bestand worden gelezen. Kies een OPML-bestand dat een andere RSS-reader heeft geëxporteerd.",
+  // 1.24.0: the start with the logo, the loading screen
+  "whatsNew.startTitle": "Een nieuw openingsscherm",
+  "whatsNew.startBody": "FeedWell opent nu met zijn logo en toont een laadscherm als je artikelen wat langer nodig hebben. Voorheen zag je eerst een wit en daarna een leeg scherm.",
+  // 1.24.0: the logo as Home's title
+  "whatsNew.homeLogoTitle": "Het logo op Start",
+  "whatsNew.homeLogoBody": "Het FeedWell-logo is nu de titel van Start. Als Start leeg is, is het groter en staat het boven de knop om je eerste feed toe te voegen.",
+  // 1.24.0: an article tapped in the widget opens after Android closed the app
+  "whatsNew.widgetTapTitle": "Artikelen vanuit de widget",
+  "whatsNew.widgetTapBody": "Tik je in de widget op een artikel, dan opent het nu ook als Android FeedWell op de achtergrond heeft gesloten. Voorheen opende FeedWell zonder het artikel.",
 };

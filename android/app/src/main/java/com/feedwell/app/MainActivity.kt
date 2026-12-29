@@ -1,7 +1,9 @@
 package com.feedwell.app
 
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import androidx.core.view.WindowCompat
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
@@ -12,11 +14,38 @@ import expo.modules.ReactActivityDelegateWrapper
 
 class MainActivity : ReactActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
-    // Set the theme to AppTheme BEFORE onCreate to support
-    // coloring the background, status bar, and navigation bar.
-    // This is required for expo-splash-screen.
-    setTheme(R.style.AppTheme);
+    // Android 12 and newer: take the phone's splash away in one step. Its own way
+    // out fades the symbol and wipes the app in, and the same symbol, already on
+    // the window behind it (drawable/launch_screen), would blink.
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+      splashScreen.setOnExitAnimationListener { splash ->
+        splash.remove()
+        // On Android 12, remove() turns the clock and the status icons white, and
+        // they disappear on a light page: back to the theme's choice (AndroidX's
+        // splash library repairs it the same way)
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+          WindowCompat.getInsetsController(window, window.decorView).run {
+            val light = resources.getBoolean(R.bool.light_system_bars)
+            isAppearanceLightStatusBars = light
+            isAppearanceLightNavigationBars = light
+          }
+        }
+      }
+    }
+    // Android closed FeedWell in the background and now builds this screen again,
+    // with the link it was first opened with: that article has had its turn
+    if (savedInstanceState != null) intent = Intent(intent).setData(null)
     super.onCreate(null)
+  }
+
+  /**
+   * An article tapped in the widget can bring back a FeedWell that Android had closed. Its link
+   * comes here before React Native listens, which drops it, so it's kept where
+   * Linking.getInitialURL reads it.
+   */
+  override fun onNewIntent(intent: Intent) {
+    super.onNewIntent(intent)
+    setIntent(intent)
   }
 
   /**

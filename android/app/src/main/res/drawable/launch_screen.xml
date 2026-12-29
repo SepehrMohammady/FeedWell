@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The window until FeedWell draws its first frame: the symbol on the page
+     color, at the size and place of the phone's own splash, so nothing blinks or
+     moves between the two. It is also the whole first moment on Android 7 to 11.
+     Once a screen is up, the plain page color takes its place
+     (AppWindowModule.setBackground).
+     "opaque": the symbol's clear edges would make Android treat the whole
+     window as see-through. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android"
+    android:opacity="opaque">
+  <item android:drawable="@color/splash_background" />
+  <item
+      android:width="109.5dp"
+      android:height="109.5dp"
+      android:gravity="center">
+    <bitmap
+        android:src="@drawable/logo_symbol"
+        android:tint="@color/logo_ink" />
+  </item>
+</layer-list>

@@ -1,6 +1,8 @@
 <resources>
-  <color name="splashscreen_background">#ffffff</color>
-  <color name="iconBackground">#ffffff</color>
+  <!-- The page color the app starts on, until it draws its own theme -->
+  <color name="splash_background">#F6F5F3</color>
+  <!-- The symbol on it: the text color -->
+  <color name="logo_ink">#22272C</color>
   <!-- Fills the circle behind the notification icon. White to match the
        FeedWell logo's own white background. -->
   <color name="notification_accent">#FFFFFFFF</color>

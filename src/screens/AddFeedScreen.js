@@ -11,7 +11,7 @@ import {
   ActionSheetIOS,
   Modal,
 } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import * as DocumentPicker from 'expo-document-picker';
 import { useFeed } from '../context/FeedContext';
@@ -27,6 +27,7 @@ import { useAppSettings } from '../context/AppSettingsContext';
 import { useTranslation } from '../context/LanguageContext';
 import { FEED_REGIONS, getCuratedFeeds, CURATED_FEEDS } from '../data/curatedFeeds';
 import { formatLocalizedDate } from '../utils/formatDate';
+import SafeScreen from '../components/SafeScreen';
 import CustomAlert from '../components/CustomAlert';
 import { DragSheet, SheetDragArea } from '../components/DragSheet';
 import { useTourTarget } from '../context/TourContext';
@@ -425,7 +426,7 @@ export default function AddFeedScreen({ navigation }) {
   const region = FEED_REGIONS.find((r) => r.code === selectedRegion) || FEED_REGIONS[0];
 
   return (
-    <SafeAreaView edges={["top", "left", "right"]} style={ui.page}>
+    <SafeScreen style={ui.page}>
       <KeyboardAvoidingView
         style={styles.keyboardContainer}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -690,7 +691,7 @@ export default function AddFeedScreen({ navigation }) {
         buttons={alertConfig.buttons}
         onDismiss={() => setAlertConfig(prev => ({ ...prev, visible: false }))}
       />
-    </SafeAreaView>
+    </SafeScreen>
   );
 }
 

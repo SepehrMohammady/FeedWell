@@ -16,8 +16,6 @@ export default {
   "common.loading": "Đang tải...",
   "common.search": "Tìm kiếm",
   "common.clearAll": "Xóa tất cả",
-  "common.later": "Để sau",
-  "common.download": "Tải xuống",
   "common.gotIt": "Đã hiểu",
 
   // --- Tab bar / navigation ---
@@ -95,7 +93,6 @@ export default {
 
   // --- Home screen ---
   "home.refreshError": "Không thể làm mới nguồn cấp. Vui lòng kiểm tra kết nối internet.",
-  "home.welcome": "Chào mừng đến với FeedWell",
   "home.subtitle": "Bảng điều khiển đọc RSS của bạn",
   "home.overview": "Tổng quan",
   "home.feeds": "Nguồn cấp",
@@ -688,12 +685,6 @@ export default {
   "settings.searchNoResults": "Không có cài đặt nào khớp",
   "settings.searchClear": "Xóa tìm kiếm",
   "settings.theme": "Chủ đề",
-  // 1.22.0: Settings search
-  "whatsNew.settingsSearchTitle": "Tìm kiếm trong Cài đặt",
-  "whatsNew.settingsSearchBody": "Phía trên Cài đặt giờ có ô tìm kiếm. Nhập một từ rồi nhấn vào kết quả để đến thẳng cài đặt đó.",
-  // 1.22.0: the new app icon, the logo in light gray on the dark wash
-  "whatsNew.newIconTitle": "Biểu tượng mới",
-  "whatsNew.newIconBody": "FeedWell có biểu tượng mới: logo màu xám nhạt trên nền tối. Nếu bạn dùng biểu tượng theo chủ đề, biểu tượng vẫn trông như trước.",
   // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
   "settings.articleAge1Day": "1 ngày",
   "settings.articleAge1Week": "1 tuần",
@@ -718,4 +709,13 @@ export default {
   "addFeed.opmlTitle": "Nhập OPML",
   "addFeed.opmlDescription": "Thêm mọi nguồn cấp từ tệp OPML mà trình đọc RSS khác đã xuất",
   "addFeed.notOpml": "Không đọc được nguồn cấp nào từ tệp này. Hãy chọn tệp OPML mà trình đọc RSS khác đã xuất.",
+  // 1.24.0: the start with the logo, the loading screen
+  "whatsNew.startTitle": "Màn hình khởi động mới",
+  "whatsNew.startBody": "FeedWell giờ mở ra với logo của mình và hiện màn hình tải nếu các bài viết của bạn cần thêm chút thời gian. Trước đây hiện màn hình trắng, rồi đến màn hình trống.",
+  // 1.24.0: the logo as Home's title
+  "whatsNew.homeLogoTitle": "Logo trên Trang chủ",
+  "whatsNew.homeLogoBody": "Logo FeedWell giờ là tiêu đề của Trang chủ. Khi Trang chủ trống, logo lớn hơn và nằm phía trên nút thêm nguồn cấp đầu tiên.",
+  // 1.24.0: an article tapped in the widget opens after Android closed the app
+  "whatsNew.widgetTapTitle": "Bài viết từ tiện ích",
+  "whatsNew.widgetTapBody": "Khi bạn nhấn vào một bài viết trên tiện ích, bài viết giờ sẽ mở ra ngay cả khi Android đã đóng FeedWell trong nền. Trước đây FeedWell mở ra mà không có bài viết đó.",
 };

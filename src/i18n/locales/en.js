@@ -18,8 +18,6 @@ export default {
   'common.loading': 'Loading...',
   'common.search': 'Search',
   'common.clearAll': 'Clear All',
-  'common.later': 'Later',
-  'common.download': 'Download',
   'common.gotIt': 'Got it',
 
   // --- Tab bar / navigation ---
@@ -97,7 +95,6 @@ export default {
 
   // --- Home screen ---
   'home.refreshError': 'Failed to refresh feeds. Please check your internet connection.',
-  'home.welcome': 'Welcome to FeedWell',
   'home.subtitle': 'Your RSS reading dashboard',
   'home.overview': 'Overview',
   'home.feeds': 'Feeds',
@@ -699,12 +696,6 @@ export default {
   'settings.searchNoResults': 'No settings match',
   'settings.searchClear': 'Clear search',
   'settings.theme': 'Theme',
-  // 1.22.0: Settings search
-  'whatsNew.settingsSearchTitle': 'Search in Settings',
-  'whatsNew.settingsSearchBody': 'Settings has a search field at the top now. Type a word and tap a result to go straight to that setting.',
-  // 1.22.0: the new app icon, the logo in light gray on the dark wash
-  'whatsNew.newIconTitle': 'A new icon',
-  'whatsNew.newIconBody': 'FeedWell has a new icon: the logo in light gray on a dark background. If you use themed icons, it looks as before.',
   // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
   'settings.articleAge1Day': '1 day',
   'settings.articleAge1Week': '1 week',
@@ -729,4 +720,13 @@ export default {
   'addFeed.opmlTitle': 'Import OPML',
   'addFeed.opmlDescription': 'Add every feed from an OPML file exported by another RSS reader',
   'addFeed.notOpml': 'No feeds could be read from this file. Choose an OPML file exported by another RSS reader.',
+  // 1.24.0: the start with the logo, the loading screen
+  'whatsNew.startTitle': 'A new start screen',
+  'whatsNew.startBody': 'FeedWell now opens with its logo, and a loading screen shows if your articles need a moment. Before, a white screen came first, then an empty one.',
+  // 1.24.0: the logo as Home's title
+  'whatsNew.homeLogoTitle': 'The logo on Home',
+  'whatsNew.homeLogoBody': "The FeedWell logo is now the title of Home. When Home is empty, it's larger and sits above the button for adding your first feed.",
+  // 1.24.0: an article tapped in the widget opens after Android closed the app
+  'whatsNew.widgetTapTitle': 'Articles from the widget',
+  'whatsNew.widgetTapBody': 'A tap on an article in the widget now opens it even when Android has closed FeedWell in the background. Before, FeedWell opened without the article.',
 };

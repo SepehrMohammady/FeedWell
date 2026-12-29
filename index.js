@@ -1,3 +1,4 @@
+import './src/utils/quietLog';
 // Inter for all text, before anything renders (Calm Surfaces 3)
 import './src/utils/defaultFont';
 import { registerRootComponent } from 'expo';

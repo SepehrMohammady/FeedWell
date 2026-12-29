@@ -4,6 +4,7 @@ import * as NavigationBar from 'expo-navigation-bar';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { COLOR_THEMES, DEFAULT_MAIN_COLOR, accentFor, buildColors, isColorIndex } from '../theme/palette';
 import { CARD_SHADOW } from '../theme/type';
+import { setSplashMode } from '../utils/appWindow';
 
 const { WidgetBridge } = NativeModules;
 
@@ -44,6 +45,8 @@ export const getLastThemeColors = () => lastColors;
 // choice and everyone else follows the phone.
 const MODES = ['system', 'light', 'dark'];
 
+const THEME_KEYS = ['theme', 'paletteIndex', 'accentIndex', 'amoledBlack'];
+
 export function ThemeProvider({ children }) {
   const [themeMode, setThemeModeState] = useState('system');
   // The main color: what you tap. Stored under `paletteIndex`, the key the
@@ -53,6 +56,10 @@ export function ThemeProvider({ children }) {
   const [pickedAccent, setPickedAccent] = useState(null);
   const [amoledBlack, setAmoledBlack] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  // Asked for during the first render, so before anything else: storage answers
+  // in turn, and the loading screen needs this before the feeds and articles
+  // keep JavaScript busy
+  const [stored] = useState(() => AsyncStorage.multiGet(THEME_KEYS));
   // The phone's mode. While the app forces Light or Dark this reports the
   // forced one, which is then also the app's.
   const phoneScheme = useColorScheme();
@@ -64,12 +71,12 @@ export function ThemeProvider({ children }) {
 
   const loadThemePreference = async () => {
     try {
-      const [savedTheme, savedPalette, savedAccent, savedAmoled] = await Promise.all([
-        AsyncStorage.getItem('theme'),
-        AsyncStorage.getItem('paletteIndex'),
-        AsyncStorage.getItem('accentIndex'),
-        AsyncStorage.getItem('amoledBlack'),
-      ]);
+      const {
+        theme: savedTheme,
+        paletteIndex: savedPalette,
+        accentIndex: savedAccent,
+        amoledBlack: savedAmoled,
+      } = Object.fromEntries(await stored);
       if (savedAmoled !== null) setAmoledBlack(savedAmoled === 'true');
       if (savedTheme === 'light' || savedTheme === 'dark') setThemeModeState(savedTheme);
       // Defaults are never written back: someone who never picked a color
@@ -87,11 +94,12 @@ export function ThemeProvider({ children }) {
   // The rest of the phone follows the mode in use. Sheets and other Modals are
   // windows of their own and take their navigation bar buttons from the app's
   // night mode: forced to Light or Dark, or left to follow the phone in System
-  // (a forced scheme would stop the app following the phone). The main
-  // window's buttons are set directly, and the home-screen widget's App Theme
-  // option follows too.
+  // (a forced scheme would stop the app following the phone). The next start's
+  // splash follows it too. The main window's buttons are set directly, and the
+  // home-screen widget's App Theme option follows too.
   useEffect(() => {
     if (isLoading) return;
+    setSplashMode(themeMode);
     if (Platform.OS === 'android' || Platform.OS === 'ios') {
       Appearance.setColorScheme(themeMode === 'system' ? null : themeMode);
     }

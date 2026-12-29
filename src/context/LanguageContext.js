@@ -37,12 +37,15 @@ export const getLastLanguage = () => lastLanguage;
 export function LanguageProvider({ children }) {
   const [language, setLanguageState] = useState('en');
   const [langLoading, setLangLoading] = useState(true);
+  // Asked for during the first render, as the theme is (ThemeContext): the
+  // loading screen speaks this language
+  const [stored] = useState(() => AsyncStorage.getItem(APP_LANGUAGE_KEY));
 
   useEffect(() => {
     let mounted = true;
     (async () => {
       try {
-        const saved = await AsyncStorage.getItem(APP_LANGUAGE_KEY);
+        const saved = await stored;
         if (!mounted) return;
         if (saved && SUPPORTED_LANGUAGES.includes(saved)) {
           setLanguageState(saved);

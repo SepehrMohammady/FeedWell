@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useReducer, useEffect, useCallback, useRef } from 'react';
 import { SafeStorage } from '../utils/SafeStorage';
 import { withDecodedText } from '../utils/htmlEntities';
+import { afterLoadingScreen } from '../utils/startOrder';
 
 const ReadLaterContext = createContext();
 
@@ -15,7 +16,7 @@ const SET_LOADING = 'SET_LOADING';
 // Initial state
 const initialState = {
   articles: [],
-  loading: false,
+  loading: true, // Until the saved articles have been read
 };
 
 // Reducer function
@@ -103,6 +104,7 @@ export function ReadLaterProvider({ children }) {
     try {
       dispatch({ type: SET_LOADING, payload: true });
       const stored = await SafeStorage.getItem(READ_LATER_STORAGE_KEY);
+      await afterLoadingScreen();
       if (stored) {
         try {
           const articles = JSON.parse(stored);

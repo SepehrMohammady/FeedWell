@@ -9,7 +9,6 @@ import {
   Share,
   Platform,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme, makeStyles } from '../context/ThemeContext';
 import { useUi } from '../theme/ui';
@@ -18,6 +17,7 @@ import { useFeed } from '../context/FeedContext';
 import { useAmbientSound } from '../context/AmbientSoundContext';
 import { useTranslation } from '../context/LanguageContext';
 import { formatLocalizedDate } from '../utils/formatDate';
+import SafeScreen from '../components/SafeScreen';
 import SaveButton from '../components/SaveButton';
 
 export default function ArticleActionsScreen({ route, navigation }) {
@@ -85,7 +85,7 @@ export default function ArticleActionsScreen({ route, navigation }) {
   const colors = theme.colors;
 
   return (
-    <SafeAreaView edges={["top", "left", "right"]} style={ui.page}>
+    <SafeScreen style={ui.page}>
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.headerButton}
@@ -165,7 +165,7 @@ export default function ArticleActionsScreen({ route, navigation }) {
       </ScrollView>
 
 
-    </SafeAreaView>
+    </SafeScreen>
   );
 }
 

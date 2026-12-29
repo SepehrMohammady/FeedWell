@@ -3,6 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SafeStorage } from '../utils/SafeStorage';
 import { withDecodedText } from '../utils/htmlEntities';
 import { filterByArticleAge } from '../utils/articleAge';
+import { afterLoadingScreen } from '../utils/startOrder';
 
 const FeedContext = createContext();
 
@@ -259,9 +260,10 @@ export function FeedProvider({ children }) {
     try {
       console.log('Loading data from SafeStorage...');
       
-      const feeds = await SafeStorage.getItem('feeds');
-      const articles = await SafeStorage.getItem('articles');
-      const readingPosition = await SafeStorage.getItem('readingPosition');
+      const [feeds, articles, readingPosition] = await Promise.all(
+        ['feeds', 'articles', 'readingPosition'].map((key) => SafeStorage.getItem(key))
+      );
+      await afterLoadingScreen();
       
       console.log('Raw feeds data:', feeds);
       console.log('Raw articles data:', articles ? 'Found' : 'None');

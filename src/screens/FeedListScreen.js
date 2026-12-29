@@ -11,7 +11,6 @@ import {
   Share,
   TextInput,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useFocusEffect } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
@@ -21,6 +20,7 @@ import { FONT, TYPE, RADIUS } from '../theme/type';
 import { useAppSettings } from '../context/AppSettingsContext';
 import { parseRSSFeed } from '../utils/rssParser';
 import { filterByArticleAge } from '../utils/articleAge';
+import SafeScreen from '../components/SafeScreen';
 import ArticleImage from '../components/ArticleImage';
 import SaveButton from '../components/SaveButton';
 import ReadingPositionIndicator from '../components/ReadingPositionIndicator';
@@ -998,7 +998,7 @@ export default function FeedListScreen({ navigation, route }) {
 
   if (feeds.length === 0) {
     return (
-      <SafeAreaView edges={["top", "left", "right"]} style={styles.container}>
+      <SafeScreen style={styles.container}>
         <View style={styles.header}>
           <Text style={styles.headerTitle}>FeedWell</Text>
           <TouchableOpacity
@@ -1039,13 +1039,13 @@ export default function FeedListScreen({ navigation, route }) {
             </View>
           </View>
         </View>
-      </SafeAreaView>
+      </SafeScreen>
     );
   }
 
   return (
     <GestureHandlerRootView style={styles.container}>
-    <SafeAreaView edges={["top", "left", "right"]} style={styles.container}>
+    <SafeScreen style={styles.container}>
       <View style={styles.header}>
         {selectionMode ? (
           <View style={styles.headerButtons}>
@@ -1305,7 +1305,7 @@ export default function FeedListScreen({ navigation, route }) {
         buttons={alertConfig.buttons}
         onDismiss={() => setAlertConfig(prev => ({ ...prev, visible: false }))}
       />
-    </SafeAreaView>
+    </SafeScreen>
     </GestureHandlerRootView>
   );
 }

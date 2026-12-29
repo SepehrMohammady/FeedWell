@@ -13,8 +13,6 @@ export default {
   "common.loading": "लोड हो रहा है...",
   "common.search": "खोजें",
   "common.clearAll": "सभी साफ़ करें",
-  "common.later": "बाद में",
-  "common.download": "डाउनलोड करें",
   "common.gotIt": "समझ गया",
 
   "tab.home": "होम",
@@ -83,7 +81,6 @@ export default {
   "notif.channelName": "पढ़ने का अनुस्मारक",
 
   "home.refreshError": "फ़ीड्स ताज़ा करने में विफल। कृपया अपना इंटरनेट कनेक्शन जाँचें।",
-  "home.welcome": "FeedWell में आपका स्वागत है",
   "home.subtitle": "आपका RSS पढ़ने का डैशबोर्ड",
   "home.overview": "अवलोकन",
   "home.feeds": "फ़ीड्स",
@@ -672,12 +669,6 @@ export default {
   "settings.searchNoResults": "कोई सेटिंग मेल नहीं खाती",
   "settings.searchClear": "खोज साफ़ करें",
   "settings.theme": "थीम",
-  // 1.22.0: Settings search
-  "whatsNew.settingsSearchTitle": "सेटिंग्स में खोज",
-  "whatsNew.settingsSearchBody": "अब सेटिंग्स में सबसे ऊपर खोजने का बॉक्स है। कोई शब्द लिखें और किसी नतीजे पर टैप करके सीधे उस सेटिंग पर पहुँचें।",
-  // 1.22.0: the new app icon, the logo in light gray on the dark wash
-  "whatsNew.newIconTitle": "नया आइकन",
-  "whatsNew.newIconBody": "FeedWell का आइकन नया है: गहरे बैकग्राउंड पर हल्के स्लेटी रंग का लोगो। अगर आप थीम वाले आइकन इस्तेमाल करते हैं, तो यह पहले जैसा दिखता है।",
   // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
   "settings.articleAge1Day": "1 दिन",
   "settings.articleAge1Week": "1 हफ़्ता",
@@ -702,4 +693,13 @@ export default {
   "addFeed.opmlTitle": "OPML आयात करें",
   "addFeed.opmlDescription": "किसी दूसरे RSS रीडर से निर्यात की गई OPML फ़ाइल के सभी फ़ीड जोड़ें",
   "addFeed.notOpml": "इस फ़ाइल से कोई फ़ीड नहीं पढ़ा जा सका। किसी दूसरे RSS रीडर से निर्यात की गई OPML फ़ाइल चुनें।",
+  // 1.24.0: the start with the logo, the loading screen
+  "whatsNew.startTitle": "नई शुरुआती स्क्रीन",
+  "whatsNew.startBody": "FeedWell अब अपने लोगो के साथ खुलता है और आपके लेख तैयार होने में थोड़ा समय लगे तो लोडिंग स्क्रीन दिखाता है। पहले एक सफ़ेद स्क्रीन और फिर एक खाली स्क्रीन दिखती थी।",
+  // 1.24.0: the logo as Home's title
+  "whatsNew.homeLogoTitle": "होम पर लोगो",
+  "whatsNew.homeLogoBody": "FeedWell का लोगो अब होम का शीर्षक है। होम खाली होने पर यह बड़ा दिखता है और पहला फ़ीड जोड़ने वाले बटन के ऊपर रहता है।",
+  // 1.24.0: an article tapped in the widget opens after Android closed the app
+  "whatsNew.widgetTapTitle": "विजेट से लेख",
+  "whatsNew.widgetTapBody": "विजेट में किसी लेख पर टैप करने से अब वह खुलता है, भले ही Android ने FeedWell को बैकग्राउंड में बंद कर दिया हो। पहले FeedWell उस लेख के बिना खुलता था।",
 };

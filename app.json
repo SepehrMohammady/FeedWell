@@ -2,17 +2,12 @@
   "expo": {
     "name": "FeedWell",
     "slug": "feedwell",
-    "version": "1.23.0",
+    "version": "1.24.0",
     "sdkVersion": "54.0.0",
     "orientation": "default",
     "icon": "./assets/icon-dark-wash.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
-    "splash": {
-      "image": "./assets/splash-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.feedwell.app",
@@ -33,7 +28,7 @@
         "ACCESS_NETWORK_STATE",
         "POST_NOTIFICATIONS"
       ],
-      "versionCode": 152
+      "versionCode": 153
     },
     "web": {
       "favicon": "./assets/favicon.png",

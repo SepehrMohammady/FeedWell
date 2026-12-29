@@ -4,18 +4,19 @@
 // locale (titles may reuse existing keys, such as the Settings row names).
 export const WHATS_NEW_RELEASES = [
   {
+    version: '1.24.0',
+    items: [
+      { icon: 'phone-portrait', title: 'whatsNew.startTitle', body: 'whatsNew.startBody' },
+      { icon: 'home', title: 'whatsNew.homeLogoTitle', body: 'whatsNew.homeLogoBody' },
+      { icon: 'apps', title: 'whatsNew.widgetTapTitle', body: 'whatsNew.widgetTapBody' },
+    ],
+  },
+  {
     version: '1.23.0',
     items: [
       { icon: 'swap-horizontal', title: 'whatsNew.opmlTitle', body: 'whatsNew.opmlBody' },
       { icon: 'time', title: 'settings.articleAgeFilter', body: 'whatsNew.articleAgeBody' },
       { icon: 'shield-checkmark', title: 'whatsNew.mlKitTitle', body: 'whatsNew.mlKitBody' },
-    ],
-  },
-  {
-    version: '1.22.0',
-    items: [
-      { icon: 'search', title: 'whatsNew.settingsSearchTitle', body: 'whatsNew.settingsSearchBody' },
-      { icon: 'color-palette', title: 'whatsNew.newIconTitle', body: 'whatsNew.newIconBody' },
     ],
   },
 ];

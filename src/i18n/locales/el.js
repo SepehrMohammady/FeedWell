@@ -16,8 +16,6 @@ export default {
   "common.loading": "Φόρτωση...",
   "common.search": "Αναζήτηση",
   "common.clearAll": "Καθαρισμός όλων",
-  "common.later": "Αργότερα",
-  "common.download": "Λήψη",
   "common.gotIt": "Το κατάλαβα",
 
   // --- Tab bar / navigation ---
@@ -95,7 +93,6 @@ export default {
 
   // --- Home screen ---
   "home.refreshError": "Η ανανέωση των ροών απέτυχε. Ελέγξτε τη σύνδεσή σας στο internet.",
-  "home.welcome": "Καλώς ήρθατε στο FeedWell",
   "home.subtitle": "Ο πίνακας ανάγνωσης RSS σας",
   "home.overview": "Επισκόπηση",
   "home.feeds": "Ροές",
@@ -697,12 +694,6 @@ export default {
   "settings.searchNoResults": "Καμία ρύθμιση δεν ταιριάζει",
   "settings.searchClear": "Απαλοιφή αναζήτησης",
   "settings.theme": "Θέμα",
-  // 1.22.0: Settings search
-  "whatsNew.settingsSearchTitle": "Αναζήτηση στις Ρυθμίσεις",
-  "whatsNew.settingsSearchBody": "Στο πάνω μέρος των Ρυθμίσεων υπάρχει τώρα πεδίο αναζήτησης. Πληκτρολογήστε μια λέξη και πατήστε ένα αποτέλεσμα για να μεταβείτε κατευθείαν σε αυτή τη ρύθμιση.",
-  // 1.22.0: the new app icon, the logo in light gray on the dark wash
-  "whatsNew.newIconTitle": "Νέο εικονίδιο",
-  "whatsNew.newIconBody": "Το FeedWell έχει νέο εικονίδιο: το λογότυπο σε ανοιχτό γκρι πάνω σε σκούρο φόντο. Αν χρησιμοποιείτε θεματικά εικονίδια, φαίνεται όπως πριν.",
   // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
   "settings.articleAge1Day": "1 ημέρα",
   "settings.articleAge1Week": "1 εβδομάδα",
@@ -727,4 +718,13 @@ export default {
   "addFeed.opmlTitle": "Εισαγωγή OPML",
   "addFeed.opmlDescription": "Προσθήκη όλων των ροών από αρχείο OPML που εξήγαγε άλλο πρόγραμμα ανάγνωσης RSS",
   "addFeed.notOpml": "Δεν ήταν δυνατή η ανάγνωση ροών από αυτό το αρχείο. Επιλέξτε ένα αρχείο OPML που εξήγαγε άλλο πρόγραμμα ανάγνωσης RSS.",
+  // 1.24.0: the start with the logo, the loading screen
+  "whatsNew.startTitle": "Νέα οθόνη έναρξης",
+  "whatsNew.startBody": "Το FeedWell ανοίγει τώρα με το λογότυπό του και δείχνει μια οθόνη φόρτωσης αν αργήσουν λίγο τα άρθρα σας. Πριν εμφανιζόταν πρώτα μια λευκή οθόνη και μετά μια άδεια.",
+  // 1.24.0: the logo as Home's title
+  "whatsNew.homeLogoTitle": "Το λογότυπο στην Αρχική",
+  "whatsNew.homeLogoBody": "Το λογότυπο του FeedWell είναι τώρα ο τίτλος της Αρχικής. Όταν η Αρχική είναι άδεια, είναι μεγαλύτερο και βρίσκεται πάνω από το κουμπί για να προσθέσετε την πρώτη σας ροή.",
+  // 1.24.0: an article tapped in the widget opens after Android closed the app
+  "whatsNew.widgetTapTitle": "Άρθρα από το widget",
+  "whatsNew.widgetTapBody": "Το άρθρο που πατάτε στο widget ανοίγει τώρα ακόμη κι αν το Android έχει κλείσει το FeedWell στο παρασκήνιο. Πριν, το FeedWell άνοιγε χωρίς αυτό.",
 };

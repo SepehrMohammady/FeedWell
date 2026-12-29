@@ -16,8 +16,6 @@ export default {
   "common.loading": "Chargement...",
   "common.search": "Rechercher",
   "common.clearAll": "Tout effacer",
-  "common.later": "Plus tard",
-  "common.download": "Télécharger",
   "common.gotIt": "Compris",
 
   // --- Tab bar / navigation ---
@@ -95,7 +93,6 @@ export default {
 
   // --- Home screen ---
   "home.refreshError": "Impossible d'actualiser les flux. Veuillez vérifier votre connexion Internet.",
-  "home.welcome": "Bienvenue dans FeedWell",
   "home.subtitle": "Votre tableau de bord de lecture RSS",
   "home.overview": "Aperçu",
   "home.feeds": "Flux",
@@ -697,12 +694,6 @@ export default {
   "settings.searchNoResults": "Aucun réglage ne correspond",
   "settings.searchClear": "Effacer la recherche",
   "settings.theme": "Thème",
-  // 1.22.0: Settings search
-  "whatsNew.settingsSearchTitle": "Recherche dans les Réglages",
-  "whatsNew.settingsSearchBody": "Les Réglages ont maintenant un champ de recherche en haut. Saisissez un mot et touchez un résultat pour aller directement à ce réglage.",
-  // 1.22.0: the new app icon, the logo in light gray on the dark wash
-  "whatsNew.newIconTitle": "Une nouvelle icône",
-  "whatsNew.newIconBody": "FeedWell a une nouvelle icône : le logo en gris clair sur un fond sombre. Si vous utilisez les icônes à thème, elle reste comme avant.",
   // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
   "settings.articleAge1Day": "1 jour",
   "settings.articleAge1Week": "1 semaine",
@@ -727,4 +718,13 @@ export default {
   "addFeed.opmlTitle": "Importer un OPML",
   "addFeed.opmlDescription": "Ajouter tous les flux d'un fichier OPML exporté par un autre lecteur RSS",
   "addFeed.notOpml": "Aucun flux n'a pu être lu dans ce fichier. Choisissez un fichier OPML exporté par un autre lecteur RSS.",
+  // 1.24.0: the start with the logo, the loading screen
+  "whatsNew.startTitle": "Un nouvel écran de démarrage",
+  "whatsNew.startBody": "FeedWell s'ouvre maintenant avec son logo et affiche un écran de chargement si vos articles se font attendre. Avant, un écran blanc apparaissait, puis un écran vide.",
+  // 1.24.0: the logo as Home's title
+  "whatsNew.homeLogoTitle": "Le logo sur l'accueil",
+  "whatsNew.homeLogoBody": "Le logo de FeedWell est maintenant le titre de l'accueil. Quand l'accueil est vide, il est plus grand et se trouve au-dessus du bouton pour ajouter votre premier flux.",
+  // 1.24.0: an article tapped in the widget opens after Android closed the app
+  "whatsNew.widgetTapTitle": "Les articles depuis le widget",
+  "whatsNew.widgetTapBody": "Un article touché dans le widget s'ouvre maintenant même si Android a fermé FeedWell en arrière-plan. Avant, FeedWell s'ouvrait sans l'article.",
 };

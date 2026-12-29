@@ -17,8 +17,6 @@ export default {
   "common.loading": "בטעינה...",
   "common.search": "חיפוש",
   "common.clearAll": "ניקוי הכול",
-  "common.later": "אחר כך",
-  "common.download": "הורדה",
   "common.gotIt": "הבנתי",
 
   // --- Tab bar / navigation ---
@@ -96,7 +94,6 @@ export default {
 
   // --- Home screen ---
   "home.refreshError": "רענון הפידים נכשל. כדאי לבדוק את החיבור לאינטרנט.",
-  "home.welcome": "ברוכים הבאים ל-FeedWell",
   "home.subtitle": "לוח קריאת ה-RSS שלך",
   "home.overview": "סקירה",
   "home.feeds": "פידים",
@@ -707,12 +704,6 @@ export default {
   "settings.searchNoResults": "אין הגדרות מתאימות",
   "settings.searchClear": "ניקוי החיפוש",
   "settings.theme": "ערכת נושא",
-  // 1.22.0: Settings search
-  "whatsNew.settingsSearchTitle": "חיפוש בהגדרות",
-  "whatsNew.settingsSearchBody": "בראש ההגדרות יש עכשיו שדה חיפוש. אפשר להקליד מילה ולהקיש על תוצאה כדי לעבור ישר להגדרה הזאת.",
-  // 1.22.0: the new app icon, the logo in light gray on the dark wash
-  "whatsNew.newIconTitle": "סמל חדש",
-  "whatsNew.newIconBody": "ל-FeedWell יש סמל חדש: הלוגו באפור בהיר על רקע כהה. עם סמלים בצבעי ערכת הנושא, הוא נראה כמו קודם.",
   // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
   "settings.articleAge1Day": "יום",
   "settings.articleAge1Week": "שבוע",
@@ -737,4 +728,13 @@ export default {
   "addFeed.opmlTitle": "ייבוא OPML",
   "addFeed.opmlDescription": "הוספת כל הפידים מקובץ OPML שקורא RSS אחר ייצא",
   "addFeed.notOpml": "לא ניתן היה לקרוא פידים מהקובץ הזה. כדאי לבחור קובץ OPML שקורא RSS אחר ייצא.",
+  // 1.24.0: the start with the logo, the loading screen
+  "whatsNew.startTitle": "מסך פתיחה חדש",
+  "whatsNew.startBody": "עכשיו FeedWell נפתחת עם הלוגו שלה, ומציגה מסך טעינה אם הכתבות צריכות עוד רגע. קודם הופיע מסך לבן ואחריו מסך ריק.",
+  // 1.24.0: the logo as Home's title
+  "whatsNew.homeLogoTitle": "הלוגו במסך הבית",
+  "whatsNew.homeLogoBody": "הלוגו של FeedWell הוא עכשיו הכותרת של מסך הבית. כשמסך הבית ריק, הלוגו גדול יותר ומופיע מעל הכפתור להוספת הפיד הראשון.",
+  // 1.24.0: an article tapped in the widget opens after Android closed the app
+  "whatsNew.widgetTapTitle": "כתבות מהווידג׳ט",
+  "whatsNew.widgetTapBody": "הקשה על כתבה בווידג׳ט פותחת אותה עכשיו גם אם מערכת Android סגרה את FeedWell ברקע. קודם FeedWell נפתחה בלי הכתבה.",
 };

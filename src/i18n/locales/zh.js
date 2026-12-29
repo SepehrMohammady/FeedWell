@@ -13,8 +13,6 @@ export default {
   "common.loading": "加载中...",
   "common.search": "搜索",
   "common.clearAll": "全部清除",
-  "common.later": "稍后",
-  "common.download": "下载",
   "common.gotIt": "知道了",
   "tab.home": "主页",
   "tab.feeds": "订阅源",
@@ -74,7 +72,6 @@ export default {
   "notif.body": "您的每日阅读时间到了。打开 FeedWell 查看最新订阅内容吧。",
   "notif.channelName": "阅读提醒",
   "home.refreshError": "刷新订阅源失败。请检查您的网络连接。",
-  "home.welcome": "欢迎使用 FeedWell",
   "home.subtitle": "您的 RSS 阅读面板",
   "home.overview": "概览",
   "home.feeds": "订阅源",
@@ -643,12 +640,6 @@ export default {
   "settings.searchNoResults": "没有符合的设置",
   "settings.searchClear": "清除搜索",
   "settings.theme": "主题",
-  // 1.22.0: Settings search
-  "whatsNew.settingsSearchTitle": "在设置中搜索",
-  "whatsNew.settingsSearchBody": "设置顶部现在有搜索框。输入一个词，点按结果即可直接前往该设置。",
-  // 1.22.0: the new app icon, the logo in light gray on the dark wash
-  "whatsNew.newIconTitle": "新图标",
-  "whatsNew.newIconBody": "FeedWell 换了新图标：深色背景上的浅灰色标志。如果你使用主题图标，它看起来和以前一样。",
   // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
   "settings.articleAge1Day": "1 天",
   "settings.articleAge1Week": "1 周",
@@ -673,4 +664,13 @@ export default {
   "addFeed.opmlTitle": "导入 OPML",
   "addFeed.opmlDescription": "添加其他 RSS 阅读器导出的 OPML 文件中的全部订阅源",
   "addFeed.notOpml": "无法从此文件读取订阅源。请选择其他 RSS 阅读器导出的 OPML 文件。",
+  // 1.24.0: the start with the logo, the loading screen
+  "whatsNew.startTitle": "新的启动画面",
+  "whatsNew.startBody": "现在打开 FeedWell 会先看到标志，如果准备文章需要一点时间，就会显示加载画面。以前会先出现白屏，再出现空白屏幕。",
+  // 1.24.0: the logo as Home's title
+  "whatsNew.homeLogoTitle": "主页上的标志",
+  "whatsNew.homeLogoBody": "主页的标题现在是 FeedWell 标志。主页为空时，标志会更大，并位于添加第一个订阅源的按钮上方。",
+  // 1.24.0: an article tapped in the widget opens after Android closed the app
+  "whatsNew.widgetTapTitle": "从小组件打开文章",
+  "whatsNew.widgetTapBody": "现在点按小组件中的文章，即使 Android 已在后台关闭 FeedWell，也会打开该文章。以前只会打开 FeedWell，不会打开文章。",
 };

@@ -16,8 +16,6 @@ export default {
   "common.loading": "불러오는 중...",
   "common.search": "검색",
   "common.clearAll": "모두 지우기",
-  "common.later": "나중에",
-  "common.download": "다운로드",
   "common.gotIt": "알겠습니다",
 
   // --- Tab bar / navigation ---
@@ -95,7 +93,6 @@ export default {
 
   // --- Home screen ---
   "home.refreshError": "피드를 새로고침하지 못했습니다. 인터넷 연결을 확인해 주세요.",
-  "home.welcome": "FeedWell에 오신 것을 환영합니다",
   "home.subtitle": "나만의 RSS 읽기 대시보드",
   "home.overview": "개요",
   "home.feeds": "피드",
@@ -688,12 +685,6 @@ export default {
   "settings.searchNoResults": "맞는 설정이 없습니다",
   "settings.searchClear": "검색어 지우기",
   "settings.theme": "테마",
-  // 1.22.0: Settings search
-  "whatsNew.settingsSearchTitle": "설정 검색",
-  "whatsNew.settingsSearchBody": "이제 설정 맨 위에 검색창이 있습니다. 단어를 입력하고 결과를 누르면 그 설정으로 바로 이동합니다.",
-  // 1.22.0: the new app icon, the logo in light gray on the dark wash
-  "whatsNew.newIconTitle": "새 아이콘",
-  "whatsNew.newIconBody": "FeedWell 아이콘이 바뀌었습니다. 어두운 배경에 밝은 회색 로고입니다. 테마 아이콘을 사용 중이라면 예전과 똑같이 보입니다.",
   // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
   "settings.articleAge1Day": "1일",
   "settings.articleAge1Week": "1주",
@@ -718,4 +709,13 @@ export default {
   "addFeed.opmlTitle": "OPML 가져오기",
   "addFeed.opmlDescription": "다른 RSS 리더에서 내보낸 OPML 파일의 피드를 모두 추가합니다",
   "addFeed.notOpml": "이 파일에서 피드를 읽지 못했습니다. 다른 RSS 리더에서 내보낸 OPML 파일을 선택하세요.",
+  // 1.24.0: the start with the logo, the loading screen
+  "whatsNew.startTitle": "새로운 시작 화면",
+  "whatsNew.startBody": "이제 FeedWell을 열면 로고가 먼저 나오고, 기사를 준비하는 데 시간이 걸리면 로딩 화면이 보입니다. 전에는 흰 화면이 나온 다음 빈 화면이 보였습니다.",
+  // 1.24.0: the logo as Home's title
+  "whatsNew.homeLogoTitle": "홈에 표시되는 로고",
+  "whatsNew.homeLogoBody": "이제 홈의 제목이 FeedWell 로고입니다. 홈이 비어 있으면 첫 피드 추가 버튼 위에 더 크게 보입니다.",
+  // 1.24.0: an article tapped in the widget opens after Android closed the app
+  "whatsNew.widgetTapTitle": "위젯에서 기사 열기",
+  "whatsNew.widgetTapBody": "이제 Android가 백그라운드에서 FeedWell을 종료한 뒤에도 위젯에서 기사를 누르면 그 기사가 열립니다. 전에는 기사 없이 FeedWell만 열렸습니다.",
 };

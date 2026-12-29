@@ -13,8 +13,6 @@ export default {
   "common.loading": "در حال بارگذاری...",
   "common.search": "جستجو",
   "common.clearAll": "پاک کردن همه",
-  "common.later": "بعداً",
-  "common.download": "دانلود",
   "common.gotIt": "متوجه شدم",
   "tab.home": "خانه",
   "tab.feeds": "خوراک‌ها",
@@ -74,7 +72,6 @@ export default {
   "notif.body": "زمان مطالعه روزانه شما رسیده است. FeedWell را باز کنید و خوراک‌های خود را دنبال کنید.",
   "notif.channelName": "یادآور مطالعه",
   "home.refreshError": "به‌روزرسانی خوراک‌ها ناموفق بود. لطفاً اتصال اینترنت خود را بررسی کنید.",
-  "home.welcome": "به FeedWell خوش آمدید",
   "home.subtitle": "داشبورد مطالعه RSS شما",
   "home.overview": "نمای کلی",
   "home.feeds": "خوراک‌ها",
@@ -652,12 +649,6 @@ export default {
   "settings.searchNoResults": "هیچ تنظیمی پیدا نشد",
   "settings.searchClear": "پاک کردن جستجو",
   "settings.theme": "تم",
-  // 1.22.0: Settings search
-  "whatsNew.settingsSearchTitle": "جستجو در تنظیمات",
-  "whatsNew.settingsSearchBody": "حالا بالای تنظیمات یک کادر جستجو هست. کلمه‌ای بنویسید و روی یک نتیجه بزنید تا مستقیم به همان تنظیم بروید.",
-  // 1.22.0: the new app icon, the logo in light gray on the dark wash
-  "whatsNew.newIconTitle": "نماد تازه",
-  "whatsNew.newIconBody": "نماد FeedWell عوض شده است: لوگو به رنگ خاکستری روشن روی زمینهٔ تیره. اگر نمادها را با رنگ‌های گوشی نشان می‌دهید، مثل قبل دیده می‌شود.",
   // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
   "settings.articleAge1Day": "۱ روز",
   "settings.articleAge1Week": "۱ هفته",
@@ -682,4 +673,13 @@ export default {
   "addFeed.opmlTitle": "وارد کردن OPML",
   "addFeed.opmlDescription": "همه خوراک‌های یک فایل OPML از خوراک‌خوانی دیگر را اضافه کنید",
   "addFeed.notOpml": "هیچ خوراکی از این فایل خوانده نشد. یک فایل OPML از خوراک‌خوانی دیگر انتخاب کنید.",
+  // 1.24.0: the start with the logo, the loading screen
+  "whatsNew.startTitle": "صفحهٔ شروع تازه",
+  "whatsNew.startBody": "حالا FeedWell با لوگوی خودش باز می‌شود و اگر آماده شدن مقاله‌ها کمی طول بکشد، صفحهٔ بارگذاری را نشان می‌دهد. قبلاً اول یک صفحهٔ سفید دیده می‌شد و بعد یک صفحهٔ خالی.",
+  // 1.24.0: the logo as Home's title
+  "whatsNew.homeLogoTitle": "لوگو در خانه",
+  "whatsNew.homeLogoBody": "حالا لوگوی FeedWell عنوان خانه است. وقتی خانه خالی باشد، لوگو بزرگ‌تر و بالای دکمهٔ افزودن اولین خوراک نشان داده می‌شود.",
+  // 1.24.0: an article tapped in the widget opens after Android closed the app
+  "whatsNew.widgetTapTitle": "مقاله‌ها از ویجت",
+  "whatsNew.widgetTapBody": "حالا وقتی در ویجت روی مقاله‌ای بزنید باز می‌شود، حتی اگر اندروید FeedWell را در پس‌زمینه بسته باشد. قبلاً FeedWell بدون آن مقاله باز می‌شد.",
 };

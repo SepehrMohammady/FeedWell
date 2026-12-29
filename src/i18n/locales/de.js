@@ -16,8 +16,6 @@ export default {
   "common.loading": "Wird geladen...",
   "common.search": "Suchen",
   "common.clearAll": "Alle löschen",
-  "common.later": "Später",
-  "common.download": "Herunterladen",
   "common.gotIt": "Verstanden",
 
   // --- Tab bar / navigation ---
@@ -95,7 +93,6 @@ export default {
 
   // --- Home screen ---
   "home.refreshError": "Feeds konnten nicht aktualisiert werden. Bitte prüfen Sie Ihre Internetverbindung.",
-  "home.welcome": "Willkommen bei FeedWell",
   "home.subtitle": "Ihr RSS-Lese-Dashboard",
   "home.overview": "Übersicht",
   "home.feeds": "Feeds",
@@ -697,12 +694,6 @@ export default {
   "settings.searchNoResults": "Keine passenden Einstellungen",
   "settings.searchClear": "Suche löschen",
   "settings.theme": "Design",
-  // 1.22.0: Settings search
-  "whatsNew.settingsSearchTitle": "Suche in den Einstellungen",
-  "whatsNew.settingsSearchBody": "Oben in den Einstellungen gibt es jetzt ein Suchfeld. Geben Sie ein Wort ein und tippen Sie auf ein Ergebnis, um direkt zu dieser Einstellung zu gelangen.",
-  // 1.22.0: the new app icon, the logo in light gray on the dark wash
-  "whatsNew.newIconTitle": "Ein neues Symbol",
-  "whatsNew.newIconBody": "FeedWell hat ein neues Symbol: das Logo in Hellgrau auf dunklem Hintergrund. Mit designbasierten Symbolen sieht es aus wie bisher.",
   // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
   "settings.articleAge1Day": "1 Tag",
   "settings.articleAge1Week": "1 Woche",
@@ -727,4 +718,13 @@ export default {
   "addFeed.opmlTitle": "OPML importieren",
   "addFeed.opmlDescription": "Alle Feeds aus einer OPML-Datei hinzufügen, die ein anderer RSS-Reader exportiert hat",
   "addFeed.notOpml": "Aus dieser Datei konnten keine Feeds gelesen werden. Wählen Sie eine OPML-Datei, die ein anderer RSS-Reader exportiert hat.",
+  // 1.24.0: the start with the logo, the loading screen
+  "whatsNew.startTitle": "Ein neuer Ladebildschirm",
+  "whatsNew.startBody": "FeedWell öffnet sich jetzt mit seinem Logo und zeigt einen Ladebildschirm, wenn Ihre Artikel länger brauchen. Vorher kam erst ein weißer und dann ein leerer Bildschirm.",
+  // 1.24.0: the logo as Home's title
+  "whatsNew.homeLogoTitle": "Das Logo auf der Startseite",
+  "whatsNew.homeLogoBody": "Das FeedWell-Logo ist jetzt der Titel der Startseite. Ist sie leer, steht es größer über der Schaltfläche, mit der Sie Ihren ersten Feed hinzufügen.",
+  // 1.24.0: an article tapped in the widget opens after Android closed the app
+  "whatsNew.widgetTapTitle": "Artikel aus dem Widget",
+  "whatsNew.widgetTapBody": "Tippen Sie im Widget auf einen Artikel, öffnet er sich jetzt auch dann, wenn Android FeedWell im Hintergrund geschlossen hat. Vorher öffnete sich FeedWell ohne den Artikel.",
 };

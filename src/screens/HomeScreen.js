@@ -5,13 +5,11 @@ import {
   StyleSheet,
   TouchableOpacity,
   ScrollView,
-  Image,
   RefreshControl,
   Modal,
 } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme, makeStyles } from '../context/ThemeContext';
 import { useFeed } from '../context/FeedContext';
@@ -22,15 +20,17 @@ import { useAmbientSound } from '../context/AmbientSoundContext';
 import { useTourTarget } from '../context/TourContext';
 import { parseRSSFeed } from '../utils/rssParser';
 import { filterByArticleAge } from '../utils/articleAge';
+import SafeScreen from '../components/SafeScreen';
 import CustomAlert from '../components/CustomAlert';
 import { DragSheet, SheetDragArea } from '../components/DragSheet';
+import { BigLogo, LogoTitle } from '../components/Logo';
 import { useTranslation } from '../context/LanguageContext';
 import { formatRelativeDate } from '../utils/formatDate';
+import { knownBookmarks, readBookmarks } from '../utils/readingBookmarks';
 import { HOME_SECTIONS } from '../config/homeSections';
 import { useUi, ListCard, SectionTitle, ThemedSwitch } from '../theme/ui';
 import { FONT, TYPE } from '../theme/type';
 
-const BOOKMARK_PREFIX = 'reading_bookmark_';
 const LIST_LIMIT = 5;
 const FEEDS_LIMIT = 8;
 
@@ -41,7 +41,7 @@ const timeOf = (value) => {
 };
 
 export default function HomeScreen({ navigation }) {
-  const { theme, isDarkMode } = useTheme();
+  const { theme } = useTheme();
   const { t, isRTL, formatNumber, language } = useTranslation();
   const { feeds, articles, addArticles, setLoading, setError } = useFeed();
   const { articles: readLaterArticles } = useReadLater();
@@ -51,7 +51,7 @@ export default function HomeScreen({ navigation }) {
   const tourCustomizeRef = useTourTarget('home.customize');
   const [refreshing, setRefreshing] = useState(false);
   const [customizeVisible, setCustomizeVisible] = useState(false);
-  const [bookmarks, setBookmarks] = useState([]);
+  const [bookmarks, setBookmarks] = useState(knownBookmarks);
   const [alertConfig, setAlertConfig] = useState({ visible: false, title: '', message: '', buttons: [] });
 
   const ui = useUi();
@@ -78,29 +78,9 @@ export default function HomeScreen({ navigation }) {
   useFocusEffect(
     useCallback(() => {
       let cancelled = false;
-      (async () => {
-        try {
-          const keys = (await AsyncStorage.getAllKeys()).filter((key) => key.startsWith(BOOKMARK_PREFIX));
-          if (keys.length === 0) {
-            if (!cancelled) setBookmarks([]);
-            return;
-          }
-          const pairs = await AsyncStorage.multiGet(keys);
-          const list = [];
-          pairs.forEach(([key, value]) => {
-            try {
-              const data = JSON.parse(value);
-              if (data && typeof data.scrollPercent === 'number') {
-                list.push({ id: key.slice(BOOKMARK_PREFIX.length), scrollPercent: data.scrollPercent, timestamp: data.timestamp || 0 });
-              }
-            } catch (e) { /* skip a damaged bookmark */ }
-          });
-          list.sort((a, b) => b.timestamp - a.timestamp);
-          if (!cancelled) setBookmarks(list);
-        } catch (e) {
-          console.warn('Failed to read reading bookmarks:', e);
-        }
-      })();
+      readBookmarks()
+        .then((list) => { if (!cancelled) setBookmarks(list); })
+        .catch((e) => console.warn('Failed to read reading bookmarks:', e));
       return () => { cancelled = true; };
     }, [])
   );
@@ -112,6 +92,8 @@ export default function HomeScreen({ navigation }) {
   const totalFeeds = feeds.length;
   const unreadCount = ageFilteredArticles.filter(a => !a.isRead).length;
   const readLaterCount = readLaterArticles.length;
+  // Nothing at all yet: the big logo and a start button in place of the sections
+  const isEmpty = totalFeeds === 0 && articles.length === 0 && readLaterCount === 0;
 
   // The newest articles first
   const recentArticles = useMemo(
@@ -204,6 +186,7 @@ export default function HomeScreen({ navigation }) {
   };
 
   const onRefresh = () => {
+    if (feeds.length === 0) return;
     setRefreshing(true);
     refreshFeeds();
   };
@@ -437,11 +420,29 @@ export default function HomeScreen({ navigation }) {
     </Modal>
   );
 
+  // The words and the button for someone with no feeds
+  const getStarted = (
+    <>
+      <Text style={styles.emptyTitle}>
+        {t('home.getStarted')}
+      </Text>
+      <Text style={styles.emptyMessage}>
+        {t('home.getStartedMessage')}
+      </Text>
+      <TouchableOpacity
+        style={[ui.primaryButton, styles.emptyButton]}
+        onPress={() => openInFeeds('AddFeed')}
+      >
+        <Text style={ui.primaryLabel}>{t('home.addFirstFeed')}</Text>
+      </TouchableOpacity>
+    </>
+  );
+
   return (
-    <SafeAreaView edges={["top", "left", "right"]} style={ui.page}>
+    <SafeScreen style={ui.page}>
       <ScrollView
         style={styles.scrollView}
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={[styles.scrollContent, isEmpty && styles.scrollContentEmpty]}
         showsVerticalScrollIndicator={false}
         refreshControl={
           <RefreshControl
@@ -453,22 +454,14 @@ export default function HomeScreen({ navigation }) {
           />
         }
       >
-        {/* Header: the logo, the welcome as the screen's title, and a round
-            button to customize the sections below */}
+        {/* Header: the logo as the screen's title (not on an empty Home, where
+            it stands large below), and a round button to customize the sections */}
         <View style={styles.header}>
-          <Image
-            source={isDarkMode ? require('../../assets/logo-invert.png') : require('../../assets/logo.png')}
-            style={styles.logoIcon}
-            resizeMode="contain"
-          />
-          <View style={styles.headerText}>
-            <Text style={ui.screenTitle} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8}>
-              {t('home.welcome')}
-            </Text>
-            <Text style={[ui.secondaryOnWash, styles.subtitleText]}>
-              {t('home.subtitle')}
-            </Text>
-          </View>
+          {isEmpty ? (
+            <View style={styles.headerTitle} />
+          ) : (
+            <LogoTitle line={t('home.subtitle')} style={styles.headerTitle} />
+          )}
           <TouchableOpacity
             ref={tourCustomizeRef}
             style={ui.roundButton}
@@ -479,7 +472,12 @@ export default function HomeScreen({ navigation }) {
           </TouchableOpacity>
         </View>
 
-        {visibleSections.map(({ id, body }) => (
+        {isEmpty ? (
+          <View style={styles.empty}>
+            <BigLogo />
+            {getStarted}
+          </View>
+        ) : visibleSections.map(({ id, body }) => (
           <View key={id} style={styles.section}>
             <SectionTitle title={t(sectionInfo.get(id).titleKey)} />
             {body}
@@ -492,28 +490,8 @@ export default function HomeScreen({ navigation }) {
           </Text>
         )}
 
-        {/* Empty State for New Users */}
-        {totalFeeds === 0 && (
-          <View style={styles.emptyState}>
-            <Ionicons
-              name="library-outline"
-              size={64}
-              color={theme.colors.textSecondary}
-            />
-            <Text style={styles.emptyTitle}>
-              {t('home.getStarted')}
-            </Text>
-            <Text style={styles.emptyMessage}>
-              {t('home.getStartedMessage')}
-            </Text>
-            <TouchableOpacity
-              style={ui.primaryButton}
-              onPress={() => openInFeeds('AddFeed')}
-            >
-              <Text style={ui.primaryLabel}>{t('home.addFirstFeed')}</Text>
-            </TouchableOpacity>
-          </View>
-        )}
+        {/* Articles saved, but no feed left to follow */}
+        {!isEmpty && totalFeeds === 0 && <View style={styles.noFeeds}>{getStarted}</View>}
       </ScrollView>
 
       {renderCustomizeSheet()}
@@ -526,7 +504,7 @@ export default function HomeScreen({ navigation }) {
         buttons={alertConfig.buttons}
         onDismiss={() => setAlertConfig(prev => ({ ...prev, visible: false }))}
       />
-    </SafeAreaView>
+    </SafeScreen>
   );
 }
 
@@ -541,21 +519,19 @@ const useStyles = makeStyles(({ colors: c }, isRTL) => {
       paddingTop: 8,
       paddingBottom: 24,
     },
+    scrollContentEmpty: {
+      flexGrow: 1,
+      paddingBottom: 8,
+    },
     header: {
       flexDirection: row,
       alignItems: 'center',
-      gap: 10,
+      gap: 11,
+      minHeight: 56,
       marginBottom: 8,
     },
-    logoIcon: {
-      width: 48,
-      height: 48,
-    },
-    headerText: {
+    headerTitle: {
       flex: 1,
-    },
-    subtitleText: {
-      marginTop: 2,
     },
     section: {
       marginBottom: 4,
@@ -623,25 +599,31 @@ const useStyles = makeStyles(({ colors: c }, isRTL) => {
       textAlign: 'center',
       marginTop: 16,
     },
-    emptyState: {
+    // Centered between the header and the tab bar
+    empty: {
+      flexGrow: 1,
       alignItems: 'center',
       justifyContent: 'center',
-      paddingVertical: 40,
+    },
+    noFeeds: {
+      alignItems: 'center',
+      paddingBottom: 24,
     },
     emptyTitle: {
-      fontFamily: FONT.bold,
-      fontSize: 22,
+      fontFamily: FONT.semiBold,
+      fontSize: 18,
       color: c.text,
-      marginTop: 16,
-      marginBottom: 8,
+      textAlign: 'center',
+      marginTop: 22,
     },
     emptyMessage: {
       ...TYPE.body,
-      fontSize: 15,
-      color: c.textSecondary,
+      color: c.textSecondaryOnWash,
       textAlign: 'center',
-      lineHeight: 22,
-      marginBottom: 24,
+      marginTop: 8,
+    },
+    emptyButton: {
+      marginTop: 18,
     },
     sheetBackdrop: {
       flex: 1,

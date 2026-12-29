@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import { SafeStorage } from '../utils/SafeStorage';
+import { afterLoadingScreen } from '../utils/startOrder';
 
 const NotesContext = createContext();
 
@@ -23,6 +24,7 @@ export function NotesProvider({ children }) {
   const loadNotes = async () => {
     try {
       const stored = await SafeStorage.getItem(NOTES_STORAGE_KEY);
+      await afterLoadingScreen();
       if (stored) {
         try {
           const parsed = JSON.parse(stored);

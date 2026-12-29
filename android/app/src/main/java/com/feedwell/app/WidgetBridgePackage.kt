@@ -7,7 +7,7 @@ import com.facebook.react.uimanager.ViewManager
 
 class WidgetBridgePackage : ReactPackage {
     override fun createNativeModules(reactContext: ReactApplicationContext): List<NativeModule> {
-        return listOf(WidgetBridgeModule(reactContext))
+        return listOf(WidgetBridgeModule(reactContext), AppWindowModule(reactContext))
     }
 
     // The app's own views: the motion cues

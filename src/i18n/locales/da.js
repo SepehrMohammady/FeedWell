@@ -16,8 +16,6 @@ export default {
   "common.loading": "Indlæser...",
   "common.search": "Søg",
   "common.clearAll": "Ryd alt",
-  "common.later": "Senere",
-  "common.download": "Download",
   "common.gotIt": "Forstået",
 
   // --- Tab bar / navigation ---
@@ -95,7 +93,6 @@ export default {
 
   // --- Home screen ---
   "home.refreshError": "Feedene kunne ikke opdateres. Tjek din internetforbindelse.",
-  "home.welcome": "Velkommen til FeedWell",
   "home.subtitle": "Dit overblik over RSS-læsning",
   "home.overview": "Overblik",
   "home.feeds": "Feeds",
@@ -697,12 +694,6 @@ export default {
   "settings.searchNoResults": "Ingen indstillinger passer",
   "settings.searchClear": "Ryd søgning",
   "settings.theme": "Tema",
-  // 1.22.0: Settings search
-  "whatsNew.settingsSearchTitle": "Søg i Indstillinger",
-  "whatsNew.settingsSearchBody": "Øverst i Indstillinger er der nu et søgefelt. Skriv et ord, og tryk på et resultat for at gå direkte til den indstilling.",
-  // 1.22.0: the new app icon, the logo in light gray on the dark wash
-  "whatsNew.newIconTitle": "Et nyt ikon",
-  "whatsNew.newIconBody": "FeedWell har fået et nyt ikon: logoet i lysegråt på en mørk baggrund. Bruger du ikoner med tema, ser det ud som før.",
   // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
   "settings.articleAge1Day": "1 dag",
   "settings.articleAge1Week": "1 uge",
@@ -727,4 +718,13 @@ export default {
   "addFeed.opmlTitle": "Importér OPML",
   "addFeed.opmlDescription": "Tilføj alle feeds fra en OPML-fil, som en anden RSS-læser har eksporteret",
   "addFeed.notOpml": "Der kunne ikke læses nogen feeds fra denne fil. Vælg en OPML-fil, som en anden RSS-læser har eksporteret.",
+  // 1.24.0: the start with the logo, the loading screen
+  "whatsNew.startTitle": "En ny indlæsningsskærm",
+  "whatsNew.startBody": "FeedWell åbner nu med sit logo og viser en indlæsningsskærm, hvis dine artikler er længere om at blive klar. Før kom der først en hvid skærm og så en tom.",
+  // 1.24.0: the logo as Home's title
+  "whatsNew.homeLogoTitle": "Logoet på Hjem",
+  "whatsNew.homeLogoBody": "FeedWells logo er nu overskriften på Hjem. Når Hjem er tomt, er logoet større og står over knappen til at tilføje dit første feed.",
+  // 1.24.0: an article tapped in the widget opens after Android closed the app
+  "whatsNew.widgetTapTitle": "Artikler fra widgetten",
+  "whatsNew.widgetTapBody": "Et tryk på en artikel i widgetten åbner den nu, også når Android har lukket FeedWell i baggrunden. Før åbnede FeedWell uden artiklen.",
 };

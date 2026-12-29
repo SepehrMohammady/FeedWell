@@ -16,8 +16,6 @@ export default {
   "common.loading": "Inapakia...",
   "common.search": "Tafuta",
   "common.clearAll": "Futa Zote",
-  "common.later": "Baadaye",
-  "common.download": "Pakua",
   "common.gotIt": "Nimeelewa",
 
   // --- Tab bar / navigation ---
@@ -95,7 +93,6 @@ export default {
 
   // --- Home screen ---
   "home.refreshError": "Imeshindwa kuonyesha upya mipasho. Tafadhali angalia muunganisho wako wa intaneti.",
-  "home.welcome": "Karibu FeedWell",
   "home.subtitle": "Dashibodi yako ya kusoma RSS",
   "home.overview": "Muhtasari",
   "home.feeds": "Mipasho",
@@ -697,12 +694,6 @@ export default {
   "settings.searchNoResults": "Hakuna mipangilio inayolingana",
   "settings.searchClear": "Futa utafutaji",
   "settings.theme": "Mandhari",
-  // 1.22.0: Settings search
-  "whatsNew.settingsSearchTitle": "Kutafuta katika Mipangilio",
-  "whatsNew.settingsSearchBody": "Sasa kuna kisanduku cha kutafuta juu ya Mipangilio. Andika neno kisha uguse tokeo ili uende moja kwa moja kwenye mpangilio huo.",
-  // 1.22.0: the new app icon, the logo in light gray on the dark wash
-  "whatsNew.newIconTitle": "Aikoni mpya",
-  "whatsNew.newIconBody": "FeedWell ina aikoni mpya: nembo ya rangi ya kijivu hafifu kwenye mandharinyuma meusi. Ukitumia aikoni zenye mandhari, inaonekana kama awali.",
   // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
   "settings.articleAge1Day": "siku 1",
   "settings.articleAge1Week": "wiki 1",
@@ -727,4 +718,13 @@ export default {
   "addFeed.opmlTitle": "Ingiza OPML",
   "addFeed.opmlDescription": "Ongeza mipasho yote kutoka faili ya OPML iliyohamishwa na kisomaji kingine cha RSS",
   "addFeed.notOpml": "Hakuna mipasho iliyoweza kusomwa kutoka faili hii. Chagua faili ya OPML iliyohamishwa na kisomaji kingine cha RSS.",
+  // 1.24.0: the start with the logo, the loading screen
+  "whatsNew.startTitle": "Skrini mpya ya kuanzia",
+  "whatsNew.startBody": "FeedWell sasa hufunguka na nembo yake, na makala zako zikichukua muda zaidi huonyesha skrini ya kupakia. Awali ilionekana skrini nyeupe, kisha skrini tupu.",
+  // 1.24.0: the logo as Home's title
+  "whatsNew.homeLogoTitle": "Nembo kwenye Mwanzo",
+  "whatsNew.homeLogoBody": "Nembo ya FeedWell sasa ni kichwa cha Mwanzo. Mwanzo ikiwa tupu, nembo huwa kubwa zaidi na hukaa juu ya kitufe cha kuongeza mpasho wako wa kwanza.",
+  // 1.24.0: an article tapped in the widget opens after Android closed the app
+  "whatsNew.widgetTapTitle": "Makala kutoka kwenye wijeti",
+  "whatsNew.widgetTapBody": "Ukigusa makala kwenye wijeti, sasa hufunguka hata kama Android imefunga FeedWell chinichini. Awali FeedWell ilifunguka bila makala hiyo.",
 };

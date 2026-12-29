@@ -16,8 +16,6 @@ export default {
   "common.loading": "Načítání...",
   "common.search": "Hledat",
   "common.clearAll": "Vymazat vše",
-  "common.later": "Později",
-  "common.download": "Stáhnout",
   "common.gotIt": "Rozumím",
 
   // --- Tab bar / navigation ---
@@ -95,7 +93,6 @@ export default {
 
   // --- Home screen ---
   "home.refreshError": "Kanály se nepodařilo obnovit. Zkontrolujte prosím připojení k internetu.",
-  "home.welcome": "Vítejte ve FeedWellu",
   "home.subtitle": "Váš přehled čtení RSS",
   "home.overview": "Přehled",
   "home.feeds": "Kanály",
@@ -706,12 +703,6 @@ export default {
   "settings.searchNoResults": "Žádné odpovídající nastavení",
   "settings.searchClear": "Vymazat hledání",
   "settings.theme": "Motiv",
-  // 1.22.0: Settings search
-  "whatsNew.settingsSearchTitle": "Hledání v nastavení",
-  "whatsNew.settingsSearchBody": "Nahoře v Nastavení je teď pole pro hledání. Napište slovo a klepnutím na výsledek přejdete rovnou k danému nastavení.",
-  // 1.22.0: the new app icon, the logo in light gray on the dark wash
-  "whatsNew.newIconTitle": "Nová ikona",
-  "whatsNew.newIconBody": "FeedWell má novou ikonu: logo ve světle šedé barvě na tmavém pozadí. Pokud používáte ikony s motivem, vypadá stejně jako dřív.",
   // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
   "settings.articleAge1Day": "1 den",
   "settings.articleAge1Week": "1 týden",
@@ -736,4 +727,13 @@ export default {
   "addFeed.opmlTitle": "Import OPML",
   "addFeed.opmlDescription": "Přidejte všechny kanály ze souboru OPML z jiné RSS čtečky",
   "addFeed.notOpml": "Z tohoto souboru se nepodařilo načíst žádné kanály. Vyberte soubor OPML exportovaný z jiné RSS čtečky.",
+  // 1.24.0: the start with the logo, the loading screen
+  "whatsNew.startTitle": "Nová úvodní obrazovka",
+  "whatsNew.startBody": "FeedWell se teď otevírá se svým logem, a když příprava článků trvá déle, ukáže se obrazovka načítání. Dřív se ukázala bílá obrazovka a potom prázdná.",
+  // 1.24.0: the logo as Home's title
+  "whatsNew.homeLogoTitle": "Logo na domovské obrazovce",
+  "whatsNew.homeLogoBody": "Nadpisem domovské obrazovky je teď logo FeedWell. Když je prázdná, je logo větší a stojí nad tlačítkem pro přidání prvního kanálu.",
+  // 1.24.0: an article tapped in the widget opens after Android closed the app
+  "whatsNew.widgetTapTitle": "Články z widgetu",
+  "whatsNew.widgetTapBody": "Klepnutí na článek ve widgetu ho teď otevře, i když Android mezitím FeedWell na pozadí zavřel. Dřív se FeedWell otevřel bez článku.",
 };

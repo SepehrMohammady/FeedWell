@@ -9,6 +9,18 @@ import { EMPTY_FEED_FILTER, normalizeFeedFilter } from '../config/feedFilter';
 
 const AppSettingsContext = createContext();
 
+// Everything loadSettings reads, in one trip to storage: one at a time, they
+// held up every start
+const SETTING_KEYS = [
+  'showImages', 'autoRefresh', 'articleFilter', 'sortOrder', 'maxArticleAge',
+  'showBookmarkIndicators', 'skipArticleView', 'showReadingPositionInFeeds', 'allowRotation',
+  'speechRate', 'readerHeaderActions', 'hasSeenOnboarding', 'reduceMotion', 'motionCuesStyle',
+  'readingReminder', 'feedRegion', 'feedRegionUserSet', 'translationTargetUserSet',
+  'lastSeenVersion', 'readLaterSortOrder', 'readingFont', 'autoScrollEnabled', 'autoScrollDelay',
+  'autoScrollSpeed', 'keepAwakeEnabled', 'autoTranslate', 'homeSections', 'widgetSource',
+  'widgetFeedUrl', 'dimReadArticles', 'swipeRightAction', 'swipeLeftAction', 'feedFilter',
+];
+
 export function AppSettingsProvider({ children }) {
   const [showImages, setShowImages] = useState(true);
   const [autoRefresh, setAutoRefresh] = useState(true);
@@ -74,169 +86,137 @@ export function AppSettingsProvider({ children }) {
 
   const loadSettings = async () => {
     try {
-      const savedShowImages = await AsyncStorage.getItem('showImages');
-      const savedAutoRefresh = await AsyncStorage.getItem('autoRefresh');
-      const savedArticleFilter = await AsyncStorage.getItem('articleFilter');
-      const savedSortOrder = await AsyncStorage.getItem('sortOrder');
-      const savedMaxArticleAge = await AsyncStorage.getItem('maxArticleAge');
-      const savedShowBookmarkIndicators = await AsyncStorage.getItem('showBookmarkIndicators');
-      const savedSkipArticleView = await AsyncStorage.getItem('skipArticleView');
-      const savedShowReadingPositionInFeeds = await AsyncStorage.getItem('showReadingPositionInFeeds');
-      const savedAllowRotation = await AsyncStorage.getItem('allowRotation');
-      const savedSpeechRate = await AsyncStorage.getItem('speechRate');
-      const savedReaderHeaderActions = await AsyncStorage.getItem('readerHeaderActions');
-      const savedHasSeenOnboarding = await AsyncStorage.getItem('hasSeenOnboarding');
-      const savedReduceMotion = await AsyncStorage.getItem('reduceMotion');
-      const savedMotionCuesStyle = await AsyncStorage.getItem('motionCuesStyle');
-      const savedReadingReminder = await AsyncStorage.getItem('readingReminder');
-      const savedFeedRegion = await AsyncStorage.getItem('feedRegion');
-      const savedFeedRegionUserSet = await AsyncStorage.getItem('feedRegionUserSet');
-      const savedTranslationTargetUserSet = await AsyncStorage.getItem('translationTargetUserSet');
-      const savedLastSeenVersion = await AsyncStorage.getItem('lastSeenVersion');
-      const savedReadLaterSortOrder = await AsyncStorage.getItem('readLaterSortOrder');
-      const savedReadingFont = await AsyncStorage.getItem('readingFont');
-      const savedAutoScrollEnabled = await AsyncStorage.getItem('autoScrollEnabled');
-      const savedAutoScrollDelay = await AsyncStorage.getItem('autoScrollDelay');
-      const savedAutoScrollSpeed = await AsyncStorage.getItem('autoScrollSpeed');
-      const savedKeepAwakeEnabled = await AsyncStorage.getItem('keepAwakeEnabled');
-      const savedAutoTranslate = await AsyncStorage.getItem('autoTranslate');
-      const savedHomeSections = await AsyncStorage.getItem('homeSections');
-      const savedWidgetSource = await AsyncStorage.getItem('widgetSource');
-      const savedWidgetFeedUrl = await AsyncStorage.getItem('widgetFeedUrl');
-      const savedDimReadArticles = await AsyncStorage.getItem('dimReadArticles');
-      const savedSwipeRight = await AsyncStorage.getItem('swipeRightAction');
-      const savedSwipeLeft = await AsyncStorage.getItem('swipeLeftAction');
-      const savedFeedFilter = await AsyncStorage.getItem('feedFilter');
+      const saved = Object.fromEntries(await AsyncStorage.multiGet(SETTING_KEYS));
 
-      if (savedWidgetSource !== null) {
-        const value = JSON.parse(savedWidgetSource);
+      if (saved.widgetSource !== null) {
+        const value = JSON.parse(saved.widgetSource);
         if (['all', 'unread', 'saved'].includes(value)) setWidgetSource(value);
       }
-      if (savedWidgetFeedUrl !== null) {
-        setWidgetFeedUrl(JSON.parse(savedWidgetFeedUrl) || null);
+      if (saved.widgetFeedUrl !== null) {
+        setWidgetFeedUrl(JSON.parse(saved.widgetFeedUrl) || null);
       }
-      if (savedDimReadArticles !== null) {
-        setDimReadArticles(JSON.parse(savedDimReadArticles));
+      if (saved.dimReadArticles !== null) {
+        setDimReadArticles(JSON.parse(saved.dimReadArticles));
       }
-      if (savedSwipeRight !== null) {
-        const value = JSON.parse(savedSwipeRight);
+      if (saved.swipeRightAction !== null) {
+        const value = JSON.parse(saved.swipeRightAction);
         if (SWIPE_ACTIONS.includes(value)) setSwipeRightAction(value);
       }
-      if (savedSwipeLeft !== null) {
-        const value = JSON.parse(savedSwipeLeft);
+      if (saved.swipeLeftAction !== null) {
+        const value = JSON.parse(saved.swipeLeftAction);
         if (SWIPE_ACTIONS.includes(value)) setSwipeLeftAction(value);
       }
-      if (savedFeedFilter !== null) {
-        setFeedFilter(normalizeFeedFilter(JSON.parse(savedFeedFilter)));
+      if (saved.feedFilter !== null) {
+        setFeedFilter(normalizeFeedFilter(JSON.parse(saved.feedFilter)));
       }
 
-      if (savedShowImages !== null) {
-        setShowImages(JSON.parse(savedShowImages));
+      if (saved.showImages !== null) {
+        setShowImages(JSON.parse(saved.showImages));
       }
       
-      if (savedAutoRefresh !== null) {
-        setAutoRefresh(JSON.parse(savedAutoRefresh));
+      if (saved.autoRefresh !== null) {
+        setAutoRefresh(JSON.parse(saved.autoRefresh));
       }
 
-      if (savedArticleFilter !== null) {
-        setArticleFilter(JSON.parse(savedArticleFilter));
+      if (saved.articleFilter !== null) {
+        setArticleFilter(JSON.parse(saved.articleFilter));
       }
 
-      if (savedSortOrder !== null) {
-        setSortOrder(JSON.parse(savedSortOrder));
+      if (saved.sortOrder !== null) {
+        setSortOrder(JSON.parse(saved.sortOrder));
       }
 
-      if (savedMaxArticleAge !== null) {
-        setMaxArticleAge(JSON.parse(savedMaxArticleAge));
+      if (saved.maxArticleAge !== null) {
+        setMaxArticleAge(JSON.parse(saved.maxArticleAge));
       }
 
-      if (savedShowBookmarkIndicators !== null) {
-        setShowBookmarkIndicators(JSON.parse(savedShowBookmarkIndicators));
+      if (saved.showBookmarkIndicators !== null) {
+        setShowBookmarkIndicators(JSON.parse(saved.showBookmarkIndicators));
       }
 
-      if (savedSkipArticleView !== null) {
-        setSkipArticleView(JSON.parse(savedSkipArticleView));
+      if (saved.skipArticleView !== null) {
+        setSkipArticleView(JSON.parse(saved.skipArticleView));
       }
 
-      if (savedShowReadingPositionInFeeds !== null) {
-        setShowReadingPositionInFeeds(JSON.parse(savedShowReadingPositionInFeeds));
+      if (saved.showReadingPositionInFeeds !== null) {
+        setShowReadingPositionInFeeds(JSON.parse(saved.showReadingPositionInFeeds));
       }
 
-      if (savedAllowRotation !== null) {
-        setAllowRotation(JSON.parse(savedAllowRotation));
+      if (saved.allowRotation !== null) {
+        setAllowRotation(JSON.parse(saved.allowRotation));
       }
 
-      if (savedSpeechRate !== null) {
-        setSpeechRate(JSON.parse(savedSpeechRate));
+      if (saved.speechRate !== null) {
+        setSpeechRate(JSON.parse(saved.speechRate));
       }
 
-      if (savedReaderHeaderActions !== null) {
-        setReaderHeaderActions(JSON.parse(savedReaderHeaderActions));
+      if (saved.readerHeaderActions !== null) {
+        setReaderHeaderActions(JSON.parse(saved.readerHeaderActions));
       }
 
-      if (savedHasSeenOnboarding !== null) {
-        setHasSeenOnboarding(JSON.parse(savedHasSeenOnboarding));
+      if (saved.hasSeenOnboarding !== null) {
+        setHasSeenOnboarding(JSON.parse(saved.hasSeenOnboarding));
       }
 
-      if (savedReduceMotion !== null) {
-        setReduceMotion(JSON.parse(savedReduceMotion));
+      if (saved.reduceMotion !== null) {
+        setReduceMotion(JSON.parse(saved.reduceMotion));
       }
 
-      if (savedMotionCuesStyle === 'dots' || savedMotionCuesStyle === 'horizon') {
-        setMotionCuesStyle(savedMotionCuesStyle);
+      if (saved.motionCuesStyle === 'dots' || saved.motionCuesStyle === 'horizon') {
+        setMotionCuesStyle(saved.motionCuesStyle);
       }
 
-      if (savedReadingReminder !== null) {
-        setReadingReminder(JSON.parse(savedReadingReminder));
+      if (saved.readingReminder !== null) {
+        setReadingReminder(JSON.parse(saved.readingReminder));
       }
 
-      if (savedFeedRegion !== null) {
-        setFeedRegion(JSON.parse(savedFeedRegion));
+      if (saved.feedRegion !== null) {
+        setFeedRegion(JSON.parse(saved.feedRegion));
       }
 
-      if (savedFeedRegionUserSet !== null) {
-        setFeedRegionUserSet(JSON.parse(savedFeedRegionUserSet));
+      if (saved.feedRegionUserSet !== null) {
+        setFeedRegionUserSet(JSON.parse(saved.feedRegionUserSet));
       }
 
-      if (savedTranslationTargetUserSet !== null) {
-        setTranslationTargetUserSet(JSON.parse(savedTranslationTargetUserSet));
+      if (saved.translationTargetUserSet !== null) {
+        setTranslationTargetUserSet(JSON.parse(saved.translationTargetUserSet));
       }
 
-      if (savedLastSeenVersion !== null) {
-        setLastSeenVersion(JSON.parse(savedLastSeenVersion));
+      if (saved.lastSeenVersion !== null) {
+        setLastSeenVersion(JSON.parse(saved.lastSeenVersion));
       }
 
-      if (savedReadLaterSortOrder !== null) {
-        setReadLaterSortOrder(JSON.parse(savedReadLaterSortOrder));
+      if (saved.readLaterSortOrder !== null) {
+        setReadLaterSortOrder(JSON.parse(saved.readLaterSortOrder));
       }
 
-      if (savedReadingFont !== null) {
+      if (saved.readingFont !== null) {
         // getReadingFont falls back to the default for an unknown key.
-        setReadingFont(getReadingFont(JSON.parse(savedReadingFont)).key);
+        setReadingFont(getReadingFont(JSON.parse(saved.readingFont)).key);
       }
 
-      if (savedAutoScrollEnabled !== null) {
-        setAutoScrollEnabled(JSON.parse(savedAutoScrollEnabled));
+      if (saved.autoScrollEnabled !== null) {
+        setAutoScrollEnabled(JSON.parse(saved.autoScrollEnabled));
       }
 
-      if (savedAutoScrollDelay !== null) {
-        setAutoScrollDelay(JSON.parse(savedAutoScrollDelay));
+      if (saved.autoScrollDelay !== null) {
+        setAutoScrollDelay(JSON.parse(saved.autoScrollDelay));
       }
 
-      if (savedKeepAwakeEnabled !== null) {
-        setKeepAwakeEnabled(JSON.parse(savedKeepAwakeEnabled));
+      if (saved.keepAwakeEnabled !== null) {
+        setKeepAwakeEnabled(JSON.parse(saved.keepAwakeEnabled));
       }
 
-      if (savedAutoTranslate !== null) {
-        setAutoTranslate(JSON.parse(savedAutoTranslate));
+      if (saved.autoTranslate !== null) {
+        setAutoTranslate(JSON.parse(saved.autoTranslate));
       }
 
-      if (savedHomeSections !== null) {
-        setHomeSections(normalizeHomeSections(JSON.parse(savedHomeSections)));
+      if (saved.homeSections !== null) {
+        setHomeSections(normalizeHomeSections(JSON.parse(saved.homeSections)));
       }
 
-      if (savedAutoScrollSpeed !== null) {
-        setAutoScrollSpeed(normalizeAutoScrollSpeed(JSON.parse(savedAutoScrollSpeed)));
+      if (saved.autoScrollSpeed !== null) {
+        setAutoScrollSpeed(normalizeAutoScrollSpeed(JSON.parse(saved.autoScrollSpeed)));
       }
     } catch (error) {
       console.error('Error loading app settings:', error);

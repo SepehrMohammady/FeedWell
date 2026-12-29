@@ -16,8 +16,6 @@ export default {
   "common.loading": "Se încarcă...",
   "common.search": "Caută",
   "common.clearAll": "Șterge tot",
-  "common.later": "Mai târziu",
-  "common.download": "Descarcă",
   "common.gotIt": "Am înțeles",
 
   // --- Tab bar / navigation ---
@@ -95,7 +93,6 @@ export default {
 
   // --- Home screen ---
   "home.refreshError": "Fluxurile nu au putut fi actualizate. Verifică-ți conexiunea la internet.",
-  "home.welcome": "Bine ai venit la FeedWell",
   "home.subtitle": "Panoul tău de lectură RSS",
   "home.overview": "Prezentare generală",
   "home.feeds": "Fluxuri",
@@ -706,12 +703,6 @@ export default {
   "settings.searchNoResults": "Nicio setare nu se potrivește",
   "settings.searchClear": "Șterge căutarea",
   "settings.theme": "Temă",
-  // 1.22.0: Settings search
-  "whatsNew.settingsSearchTitle": "Căutare în Setări",
-  "whatsNew.settingsSearchBody": "În partea de sus a Setărilor există acum un câmp de căutare. Scrie un cuvânt și atinge un rezultat ca să ajungi direct la setarea respectivă.",
-  // 1.22.0: the new app icon, the logo in light gray on the dark wash
-  "whatsNew.newIconTitle": "O pictogramă nouă",
-  "whatsNew.newIconBody": "FeedWell are o pictogramă nouă: sigla în gri deschis pe un fundal închis. Dacă folosești pictograme tematice, arată ca înainte.",
   // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
   "settings.articleAge1Day": "1 zi",
   "settings.articleAge1Week": "1 săptămână",
@@ -736,4 +727,13 @@ export default {
   "addFeed.opmlTitle": "Importă OPML",
   "addFeed.opmlDescription": "Adaugă toate fluxurile dintr-un fișier OPML exportat de alt cititor RSS",
   "addFeed.notOpml": "Nu s-a putut citi niciun flux din acest fișier. Alege un fișier OPML exportat de alt cititor RSS.",
+  // 1.24.0: the start with the logo, the loading screen
+  "whatsNew.startTitle": "Un nou ecran de pornire",
+  "whatsNew.startBody": "FeedWell se deschide acum cu sigla sa și arată un ecran de încărcare dacă articolele tale au nevoie de mai mult timp. Înainte apărea un ecran alb, apoi unul gol.",
+  // 1.24.0: the logo as Home's title
+  "whatsNew.homeLogoTitle": "Sigla în Acasă",
+  "whatsNew.homeLogoBody": "Sigla FeedWell este acum titlul din Acasă. Când Acasă este gol, sigla este mai mare și stă deasupra butonului pentru adăugarea primului tău flux.",
+  // 1.24.0: an article tapped in the widget opens after Android closed the app
+  "whatsNew.widgetTapTitle": "Articole din widget",
+  "whatsNew.widgetTapBody": "Când atingi un articol în widget, acesta se deschide acum chiar dacă Android a închis FeedWell în fundal. Înainte, FeedWell se deschidea fără articol.",
 };

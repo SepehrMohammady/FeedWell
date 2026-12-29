@@ -16,8 +16,6 @@ export default {
   "common.loading": "Ladataan...",
   "common.search": "Hae",
   "common.clearAll": "Tyhjennä kaikki",
-  "common.later": "Myöhemmin",
-  "common.download": "Lataa",
   "common.gotIt": "Selvä",
 
   // --- Tab bar / navigation ---
@@ -95,7 +93,6 @@ export default {
 
   // --- Home screen ---
   "home.refreshError": "Syötteiden päivitys epäonnistui. Tarkista internetyhteytesi.",
-  "home.welcome": "Tervetuloa FeedWelliin",
   "home.subtitle": "RSS-lukemisesi yleisnäkymä",
   "home.overview": "Yleiskatsaus",
   "home.feeds": "Syötteet",
@@ -697,12 +694,6 @@ export default {
   "settings.searchNoResults": "Ei osuvia asetuksia",
   "settings.searchClear": "Tyhjennä haku",
   "settings.theme": "Teema",
-  // 1.22.0: Settings search
-  "whatsNew.settingsSearchTitle": "Haku asetuksissa",
-  "whatsNew.settingsSearchBody": "Asetusten yläreunassa on nyt hakukenttä. Kirjoita sana ja napauta tulosta, niin pääset suoraan siihen asetukseen.",
-  // 1.22.0: the new app icon, the logo in light gray on the dark wash
-  "whatsNew.newIconTitle": "Uusi kuvake",
-  "whatsNew.newIconBody": "FeedWellillä on uusi kuvake: logo vaaleanharmaana tummalla taustalla. Jos käytät teemakuvakkeita, se näyttää samalta kuin ennen.",
   // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
   "settings.articleAge1Day": "1 päivä",
   "settings.articleAge1Week": "1 viikko",
@@ -727,4 +718,13 @@ export default {
   "addFeed.opmlTitle": "Tuo OPML",
   "addFeed.opmlDescription": "Lisää kaikki syötteet OPML-tiedostosta, jonka toinen RSS-lukija on vienyt",
   "addFeed.notOpml": "Tästä tiedostosta ei voitu lukea syötteitä. Valitse OPML-tiedosto, jonka toinen RSS-lukija on vienyt.",
+  // 1.24.0: the start with the logo, the loading screen
+  "whatsNew.startTitle": "Uusi käynnistysnäkymä",
+  "whatsNew.startBody": "FeedWell näyttää nyt avautuessaan logonsa, ja jos artikkelisi eivät ole heti valmiina, näkyviin tulee latausnäkymä. Aiemmin näkyi ensin valkoinen ja sitten tyhjä näyttö.",
+  // 1.24.0: the logo as Home's title
+  "whatsNew.homeLogoTitle": "Logo Kodissa",
+  "whatsNew.homeLogoBody": "Kodin otsikkona on nyt FeedWellin logo. Kun Koti on tyhjä, logo on suurempi ja näkyy ensimmäisen syötteen lisäyspainikkeen yläpuolella.",
+  // 1.24.0: an article tapped in the widget opens after Android closed the app
+  "whatsNew.widgetTapTitle": "Artikkelit widgetistä",
+  "whatsNew.widgetTapBody": "Kun napautat artikkelia widgetissä, se avautuu nyt myös silloin, kun Android on sulkenut FeedWellin taustalla. Aiemmin FeedWell avautui ilman artikkelia.",
 };

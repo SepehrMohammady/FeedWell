@@ -16,8 +16,6 @@ export default {
   "common.loading": "Betöltés...",
   "common.search": "Keresés",
   "common.clearAll": "Összes törlése",
-  "common.later": "Később",
-  "common.download": "Letöltés",
   "common.gotIt": "Értem",
 
   // --- Tab bar / navigation ---
@@ -95,7 +93,6 @@ export default {
 
   // --- Home screen ---
   "home.refreshError": "A források frissítése nem sikerült. Ellenőrizd az internetkapcsolatot.",
-  "home.welcome": "Üdvözlünk a FeedWellben",
   "home.subtitle": "Az RSS-olvasó vezérlőpultod",
   "home.overview": "Áttekintés",
   "home.feeds": "Hírforrások",
@@ -697,12 +694,6 @@ export default {
   "settings.searchNoResults": "Nincs egyező beállítás",
   "settings.searchClear": "Keresés törlése",
   "settings.theme": "Téma",
-  // 1.22.0: Settings search
-  "whatsNew.settingsSearchTitle": "Keresés a Beállításokban",
-  "whatsNew.settingsSearchBody": "A Beállítások tetején most keresőmező van. Írj be egy szót, és koppints egy találatra, hogy egyenesen ahhoz a beállításhoz juss.",
-  // 1.22.0: the new app icon, the logo in light gray on the dark wash
-  "whatsNew.newIconTitle": "Új ikon",
-  "whatsNew.newIconBody": "A FeedWell új ikont kapott: világosszürke logó sötét háttéren. Ha témás ikonokat használsz, ugyanúgy néz ki, mint eddig.",
   // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
   "settings.articleAge1Day": "1 nap",
   "settings.articleAge1Week": "1 hét",
@@ -727,4 +718,13 @@ export default {
   "addFeed.opmlTitle": "OPML importálása",
   "addFeed.opmlDescription": "Egy másik RSS-olvasóból exportált OPML-fájl összes forrásának hozzáadása",
   "addFeed.notOpml": "Ebből a fájlból nem sikerült forrásokat beolvasni. Válassz egy másik RSS-olvasóból exportált OPML-fájlt.",
+  // 1.24.0: the start with the logo, the loading screen
+  "whatsNew.startTitle": "Új indítóképernyő",
+  "whatsNew.startBody": "A FeedWell most a logójával nyílik meg, és betöltőképernyőt mutat, ha a cikkeid betöltése tovább tart. Korábban előbb egy fehér, majd egy üres képernyő jelent meg.",
+  // 1.24.0: the logo as Home's title
+  "whatsNew.homeLogoTitle": "A logó a Kezdőlapon",
+  "whatsNew.homeLogoBody": "A Kezdőlap címe most a FeedWell logója. Ha a Kezdőlap üres, a logó nagyobb, és az első forrást hozzáadó gomb fölött van.",
+  // 1.24.0: an article tapped in the widget opens after Android closed the app
+  "whatsNew.widgetTapTitle": "Cikkek a modulból",
+  "whatsNew.widgetTapBody": "Ha a modulban egy cikkre koppintasz, most akkor is megnyílik, ha az Android közben bezárta a háttérben a FeedWellt. Korábban a FeedWell a cikk nélkül nyílt meg.",
 };

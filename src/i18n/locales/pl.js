@@ -13,8 +13,6 @@ export default {
   "common.loading": "Ładowanie...",
   "common.search": "Szukaj",
   "common.clearAll": "Wyczyść wszystko",
-  "common.later": "Później",
-  "common.download": "Pobierz",
   "common.gotIt": "Rozumiem",
   "tab.home": "Główna",
   "tab.feeds": "Kanały",
@@ -74,7 +72,6 @@ export default {
   "notif.body": "Nadeszła pora Twojego codziennego czytania. Otwórz FeedWell i nadrób zaległości w kanałach.",
   "notif.channelName": "Przypomnienie o czytaniu",
   "home.refreshError": "Nie udało się odświeżyć kanałów. Sprawdź połączenie z internetem.",
-  "home.welcome": "Witamy w FeedWell",
   "home.subtitle": "Twój panel czytania RSS",
   "home.overview": "Przegląd",
   "home.feeds": "Kanały",
@@ -663,12 +660,6 @@ export default {
   "settings.searchNoResults": "Brak pasujących ustawień",
   "settings.searchClear": "Wyczyść wyszukiwanie",
   "settings.theme": "Motyw",
-  // 1.22.0: Settings search
-  "whatsNew.settingsSearchTitle": "Wyszukiwanie w Ustawieniach",
-  "whatsNew.settingsSearchBody": "Na górze Ustawień jest teraz pole wyszukiwania. Wpisz słowo i stuknij wynik, aby przejść prosto do tego ustawienia.",
-  // 1.22.0: the new app icon, the logo in light gray on the dark wash
-  "whatsNew.newIconTitle": "Nowa ikona",
-  "whatsNew.newIconBody": "FeedWell ma nową ikonę: logo w kolorze jasnoszarym na ciemnym tle. Jeśli używasz ikon z motywem, wygląda tak jak wcześniej.",
   // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
   "settings.articleAge1Day": "1 dzień",
   "settings.articleAge1Week": "1 tydzień",
@@ -693,4 +684,13 @@ export default {
   "addFeed.opmlTitle": "Importuj OPML",
   "addFeed.opmlDescription": "Dodaj wszystkie kanały z pliku OPML wyeksportowanego z innego czytnika RSS",
   "addFeed.notOpml": "Nie udało się odczytać żadnych kanałów z tego pliku. Wybierz plik OPML wyeksportowany z innego czytnika RSS.",
+  // 1.24.0: the start with the logo, the loading screen
+  "whatsNew.startTitle": "Nowy ekran startowy",
+  "whatsNew.startBody": "FeedWell otwiera się teraz ze swoim logo, a gdy przygotowanie artykułów trwa dłużej, pokazuje ekran ładowania. Wcześniej pojawiał się biały ekran, a potem pusty.",
+  // 1.24.0: the logo as Home's title
+  "whatsNew.homeLogoTitle": "Logo na ekranie głównym",
+  "whatsNew.homeLogoBody": "Tytułem ekranu głównego jest teraz logo FeedWell. Gdy ekran główny jest pusty, logo jest większe i znajduje się nad przyciskiem dodawania pierwszego kanału.",
+  // 1.24.0: an article tapped in the widget opens after Android closed the app
+  "whatsNew.widgetTapTitle": "Artykuły z widżetu",
+  "whatsNew.widgetTapBody": "Dotknięcie artykułu w widżecie otwiera go teraz także wtedy, gdy Android zamknął FeedWell w tle. Wcześniej FeedWell otwierał się bez artykułu.",
 };

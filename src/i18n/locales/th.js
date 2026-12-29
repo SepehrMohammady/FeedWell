@@ -13,8 +13,6 @@ export default {
   "common.loading": "กำลังโหลด...",
   "common.search": "ค้นหา",
   "common.clearAll": "ล้างทั้งหมด",
-  "common.later": "ภายหลัง",
-  "common.download": "ดาวน์โหลด",
   "common.gotIt": "เข้าใจแล้ว",
   "tab.home": "หน้าแรก",
   "tab.feeds": "ฟีด",
@@ -74,7 +72,6 @@ export default {
   "notif.body": "ถึงเวลาอ่านประจำวันของคุณแล้ว เปิด FeedWell แล้วตามอ่านฟีดของคุณ",
   "notif.channelName": "การแจ้งเตือนการอ่าน",
   "home.refreshError": "ไม่สามารถรีเฟรชฟีดได้ โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ตของคุณ",
-  "home.welcome": "ยินดีต้อนรับสู่ FeedWell",
   "home.subtitle": "แดชบอร์ดการอ่าน RSS ของคุณ",
   "home.overview": "ภาพรวม",
   "home.feeds": "ฟีด",
@@ -643,12 +640,6 @@ export default {
   "settings.searchNoResults": "ไม่มีการตั้งค่าที่ตรงกัน",
   "settings.searchClear": "ล้างการค้นหา",
   "settings.theme": "ธีม",
-  // 1.22.0: Settings search
-  "whatsNew.settingsSearchTitle": "ค้นหาในการตั้งค่า",
-  "whatsNew.settingsSearchBody": "ตอนนี้ด้านบนของการตั้งค่ามีช่องค้นหาแล้ว พิมพ์คำแล้วแตะผลลัพธ์เพื่อไปยังการตั้งค่านั้นได้ทันที",
-  // 1.22.0: the new app icon, the logo in light gray on the dark wash
-  "whatsNew.newIconTitle": "ไอคอนใหม่",
-  "whatsNew.newIconBody": "FeedWell มีไอคอนใหม่ เป็นโลโก้สีเทาอ่อนบนพื้นหลังสีเข้ม หากใช้ไอคอนตามธีม ไอคอนจะดูเหมือนเดิม",
   // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
   "settings.articleAge1Day": "1 วัน",
   "settings.articleAge1Week": "1 สัปดาห์",
@@ -673,4 +664,13 @@ export default {
   "addFeed.opmlTitle": "นำเข้า OPML",
   "addFeed.opmlDescription": "เพิ่มฟีดทั้งหมดจากไฟล์ OPML ที่ส่งออกจากโปรแกรมอ่าน RSS อื่น",
   "addFeed.notOpml": "อ่านฟีดจากไฟล์นี้ไม่ได้ โปรดเลือกไฟล์ OPML ที่ส่งออกจากโปรแกรมอ่าน RSS อื่น",
+  // 1.24.0: the start with the logo, the loading screen
+  "whatsNew.startTitle": "หน้าจอเปิดแอปแบบใหม่",
+  "whatsNew.startBody": "ตอนนี้ FeedWell เปิดขึ้นมาพร้อมโลโก้ และจะแสดงหน้าจอกำลังโหลดหากบทความของคุณต้องใช้เวลาสักครู่ ก่อนหน้านี้จะเห็นหน้าจอสีขาวก่อน แล้วตามด้วยหน้าจอว่างเปล่า",
+  // 1.24.0: the logo as Home's title
+  "whatsNew.homeLogoTitle": "โลโก้ในหน้าแรก",
+  "whatsNew.homeLogoBody": "ตอนนี้โลโก้ FeedWell เป็นหัวเรื่องของหน้าแรก เมื่อหน้าแรกยังว่าง โลโก้จะใหญ่ขึ้นและอยู่เหนือปุ่มเพิ่มฟีดแรกของคุณ",
+  // 1.24.0: an article tapped in the widget opens after Android closed the app
+  "whatsNew.widgetTapTitle": "เปิดบทความจากวิดเจ็ต",
+  "whatsNew.widgetTapBody": "เมื่อคุณแตะบทความบนวิดเจ็ต ตอนนี้บทความจะเปิดขึ้นแม้ Android จะปิด FeedWell ที่อยู่เบื้องหลังไปแล้ว ก่อนหน้านี้ FeedWell จะเปิดขึ้นมาโดยไม่มีบทความนั้น",
 };

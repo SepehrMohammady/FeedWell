@@ -17,8 +17,6 @@ export default {
   "common.loading": "A carregar...",
   "common.search": "Pesquisar",
   "common.clearAll": "Limpar tudo",
-  "common.later": "Mais tarde",
-  "common.download": "Descarregar",
   "common.gotIt": "Entendi",
 
   // --- Tab bar / navigation ---
@@ -96,7 +94,6 @@ export default {
 
   // --- Home screen ---
   "home.refreshError": "Falha ao atualizar os feeds. Verifique a sua ligação à internet.",
-  "home.welcome": "Bem-vindo ao FeedWell",
   "home.subtitle": "O seu painel de leitura RSS",
   "home.overview": "Resumo",
   "home.feeds": "Feeds",
@@ -698,12 +695,6 @@ export default {
   "settings.searchNoResults": "Nenhuma definição corresponde",
   "settings.searchClear": "Limpar pesquisa",
   "settings.theme": "Tema",
-  // 1.22.0: Settings search
-  "whatsNew.settingsSearchTitle": "Pesquisa nas Definições",
-  "whatsNew.settingsSearchBody": "As Definições têm agora um campo de pesquisa no topo. Escreva uma palavra e toque num resultado para ir diretamente a essa definição.",
-  // 1.22.0: the new app icon, the logo in light gray on the dark wash
-  "whatsNew.newIconTitle": "Um ícone novo",
-  "whatsNew.newIconBody": "O FeedWell tem um ícone novo: o logótipo em cinzento-claro sobre um fundo escuro. Se usar ícones temáticos, fica como antes.",
   // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
   "settings.articleAge1Day": "1 dia",
   "settings.articleAge1Week": "1 semana",
@@ -728,4 +719,13 @@ export default {
   "addFeed.opmlTitle": "Importar OPML",
   "addFeed.opmlDescription": "Adicionar todos os feeds de um ficheiro OPML exportado por outro leitor RSS",
   "addFeed.notOpml": "Não foi possível ler feeds deste ficheiro. Escolha um ficheiro OPML exportado por outro leitor RSS.",
+  // 1.24.0: the start with the logo, the loading screen
+  "whatsNew.startTitle": "Um novo ecrã de abertura",
+  "whatsNew.startBody": "O FeedWell abre agora com o seu logótipo e mostra um ecrã de carregamento se os seus artigos demorarem um pouco mais. Antes aparecia um ecrã branco e depois um vazio.",
+  // 1.24.0: the logo as Home's title
+  "whatsNew.homeLogoTitle": "O logótipo no Início",
+  "whatsNew.homeLogoBody": "O logótipo do FeedWell é agora o título do Início. Quando o Início está vazio, é maior e fica por cima do botão para adicionar o seu primeiro feed.",
+  // 1.24.0: an article tapped in the widget opens after Android closed the app
+  "whatsNew.widgetTapTitle": "Artigos a partir do widget",
+  "whatsNew.widgetTapBody": "Um toque num artigo no widget passa a abri-lo, mesmo que o Android tenha fechado o FeedWell em segundo plano. Antes, o FeedWell abria sem o artigo.",
 };

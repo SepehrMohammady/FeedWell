@@ -16,8 +16,6 @@ export default {
   "common.loading": "Naglo-load...",
   "common.search": "Maghanap",
   "common.clearAll": "Burahin Lahat",
-  "common.later": "Mamaya",
-  "common.download": "I-download",
   "common.gotIt": "Naintindihan ko",
 
   // --- Tab bar / navigation ---
@@ -95,7 +93,6 @@ export default {
 
   // --- Home screen ---
   "home.refreshError": "Hindi na-refresh ang mga feed. Pakisuri ang iyong koneksyon sa internet.",
-  "home.welcome": "Maligayang pagdating sa FeedWell",
   "home.subtitle": "Ang iyong dashboard sa pagbabasa ng RSS",
   "home.overview": "Buod",
   "home.feeds": "Mga Feed",
@@ -697,12 +694,6 @@ export default {
   "settings.searchNoResults": "Walang tugmang setting",
   "settings.searchClear": "I-clear ang paghahanap",
   "settings.theme": "Theme",
-  // 1.22.0: Settings search
-  "whatsNew.settingsSearchTitle": "Paghahanap sa Mga Setting",
-  "whatsNew.settingsSearchBody": "May search field na sa itaas ng Mga Setting. Mag-type ng salita at i-tap ang isang resulta para direktang pumunta sa setting na iyon.",
-  // 1.22.0: the new app icon, the logo in light gray on the dark wash
-  "whatsNew.newIconTitle": "Bagong icon",
-  "whatsNew.newIconBody": "May bagong icon ang FeedWell: ang logo na kulay light gray sa madilim na background. Kung gumagamit ka ng themed icons, mukha itong gaya ng dati.",
   // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
   "settings.articleAge1Day": "1 araw",
   "settings.articleAge1Week": "1 linggo",
@@ -727,4 +718,13 @@ export default {
   "addFeed.opmlTitle": "Mag-import ng OPML",
   "addFeed.opmlDescription": "Idagdag ang lahat ng feed mula sa OPML file na in-export ng ibang RSS reader",
   "addFeed.notOpml": "Walang feed na nabasa mula sa file na ito. Pumili ng OPML file na in-export ng ibang RSS reader.",
+  // 1.24.0: the start with the logo, the loading screen
+  "whatsNew.startTitle": "Bagong panimulang screen",
+  "whatsNew.startBody": "Bumubukas na ngayon ang FeedWell na may logo nito, at lumalabas ang loading screen kapag natatagalan ang iyong mga artikulo. Dati, puting screen muna ang lumalabas, saka isang blangkong screen.",
+  // 1.24.0: the logo as Home's title
+  "whatsNew.homeLogoTitle": "Ang logo sa Home",
+  "whatsNew.homeLogoBody": "Ang logo ng FeedWell na ang pamagat ng Home. Kapag walang laman ang Home, mas malaki ito at nasa itaas ng button para idagdag ang iyong unang feed.",
+  // 1.24.0: an article tapped in the widget opens after Android closed the app
+  "whatsNew.widgetTapTitle": "Mga artikulo mula sa widget",
+  "whatsNew.widgetTapBody": "Ang artikulong na-tap mo sa widget ay bumubukas na kahit isinara na ng Android ang FeedWell sa background. Dati, FeedWell lang ang bumubukas.",
 };

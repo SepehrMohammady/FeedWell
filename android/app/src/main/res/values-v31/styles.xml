@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+  <!-- Android 12 and newer draw the first moment themselves: the symbol on the
+       page color, in the phone's light or dark mode, or in FeedWell's own
+       (AppWindowModule.setNightMode). No icon background color: with one, the
+       symbol's area gets smaller. "icon_preferred" shows the symbol when a
+       widget or a notification opens the app too, not only the launcher. -->
+  <style name="Theme.App.SplashScreen" parent="AppTheme">
+    <item name="android:windowSplashScreenBackground">@color/splash_background</item>
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_symbol</item>
+    <item name="android:windowSplashScreenBehavior" tools:targetApi="33">icon_preferred</item>
+  </style>
+</resources>

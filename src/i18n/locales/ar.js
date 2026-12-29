@@ -17,8 +17,6 @@ export default {
   "common.loading": "جارٍ التحميل...",
   "common.search": "بحث",
   "common.clearAll": "مسح الكل",
-  "common.later": "لاحقًا",
-  "common.download": "تنزيل",
   "common.gotIt": "فهمت",
 
   // --- Tab bar / navigation ---
@@ -96,7 +94,6 @@ export default {
 
   // --- Home screen ---
   "home.refreshError": "فشل تحديث الخلاصات. يرجى التحقق من اتصالك بالإنترنت.",
-  "home.welcome": "مرحبًا بك في FeedWell",
   "home.subtitle": "لوحة قراءة RSS الخاصة بك",
   "home.overview": "نظرة عامة",
   "home.feeds": "الخلاصات",
@@ -727,12 +724,6 @@ export default {
   "settings.searchNoResults": "لا توجد إعدادات مطابقة",
   "settings.searchClear": "مسح البحث",
   "settings.theme": "السمة",
-  // 1.22.0: Settings search
-  "whatsNew.settingsSearchTitle": "البحث في الإعدادات",
-  "whatsNew.settingsSearchBody": "صار في أعلى الإعدادات حقل للبحث. اكتب كلمة واضغط على نتيجة لتنتقل مباشرة إلى ذلك الإعداد.",
-  // 1.22.0: the new app icon, the logo in light gray on the dark wash
-  "whatsNew.newIconTitle": "أيقونة جديدة",
-  "whatsNew.newIconBody": "صارت لـ FeedWell أيقونة جديدة: الشعار باللون الرمادي الفاتح على خلفية داكنة. وإذا كنت تستخدم الأيقونات بألوان الهاتف، فستبدو كما كانت.",
   // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
   "settings.articleAge1Day": "يوم واحد",
   "settings.articleAge1Week": "أسبوع واحد",
@@ -757,4 +748,13 @@ export default {
   "addFeed.opmlTitle": "استيراد OPML",
   "addFeed.opmlDescription": "أضف كل الخلاصات من ملف OPML صدّره قارئ RSS آخر",
   "addFeed.notOpml": "تعذّرت قراءة أي خلاصات من هذا الملف. اختر ملف OPML صدّره قارئ RSS آخر.",
+  // 1.24.0: the start with the logo, the loading screen
+  "whatsNew.startTitle": "شاشة بدء جديدة",
+  "whatsNew.startBody": "يفتح FeedWell الآن على شعاره، وتظهر شاشة تحميل إذا استغرق تجهيز مقالاتك وقتًا أطول. كانت تظهر من قبل شاشة بيضاء ثم شاشة فارغة.",
+  // 1.24.0: the logo as Home's title
+  "whatsNew.homeLogoTitle": "الشعار في الرئيسية",
+  "whatsNew.homeLogoBody": "صار شعار FeedWell عنوان الرئيسية. وحين تكون الرئيسية فارغة يظهر أكبر، فوق زر إضافة أول خلاصة.",
+  // 1.24.0: an article tapped in the widget opens after Android closed the app
+  "whatsNew.widgetTapTitle": "المقالات من الأداة",
+  "whatsNew.widgetTapBody": "الضغط على مقالة في الأداة يفتحها الآن حتى لو أغلق Android تطبيق FeedWell في الخلفية. كان FeedWell يفتح من قبل دون المقالة.",
 };

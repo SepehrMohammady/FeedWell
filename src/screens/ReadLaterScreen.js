@@ -8,7 +8,6 @@ import {
   RefreshControl,
   TextInput,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme, makeStyles } from '../context/ThemeContext';
 import { FONT, TYPE, RADIUS } from '../theme/type';
@@ -17,6 +16,7 @@ import { formatLocalizedDate } from '../utils/formatDate';
 import { useAppSettings } from '../context/AppSettingsContext';
 import { useReadLater } from '../context/ReadLaterContext';
 import { useAmbientSound } from '../context/AmbientSoundContext';
+import SafeScreen from '../components/SafeScreen';
 import ArticleImage from '../components/ArticleImage';
 import CustomAlert from '../components/CustomAlert';
 import { useTourTarget } from '../context/TourContext';
@@ -279,7 +279,7 @@ export default function ReadLaterScreen({ navigation }) {
   );
 
   return (
-    <SafeAreaView edges={["top", "left", "right"]} style={styles.container}>
+    <SafeScreen style={styles.container}>
       {renderHeader()}
       {articles.length > 0 && renderSearchBar()}
       <FlatList
@@ -308,7 +308,7 @@ export default function ReadLaterScreen({ navigation }) {
         buttons={alertConfig.buttons}
         onDismiss={() => setAlertConfig(prev => ({ ...prev, visible: false }))}
       />
-    </SafeAreaView>
+    </SafeScreen>
   );
 }
 

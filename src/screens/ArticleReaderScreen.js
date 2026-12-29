@@ -19,7 +19,7 @@ import {
   BackHandler,
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useTheme, makeStyles } from '../context/ThemeContext';
@@ -35,6 +35,7 @@ import { useAmbientSound } from '../context/AmbientSoundContext';
 import { cleanHtmlContent, extractArticleContent } from '../utils/rssParser';
 import { extractWithReadability, parseReadabilityContent } from '../utils/readabilityService';
 import { detectLanguage, getTextDirection, getTextAlignment, getLanguageName } from '../utils/languageDetection';
+import SafeScreen from '../components/SafeScreen';
 import ArticleImage from '../components/ArticleImage';
 import ErrorBoundary from '../components/ErrorBoundary';
 import CustomAlert from '../components/CustomAlert';
@@ -1205,7 +1206,7 @@ function ArticleReaderScreenContent({ route, navigation }) {
   );
 
   return (
-    <SafeAreaView edges={["top", "left", "right"]} style={styles.container}>
+    <SafeScreen style={styles.container}>
       <View style={[styles.header, { flexDirection: appRTL ? 'row-reverse' : 'row' }]}>
         <TouchableOpacity
           style={styles.headerButton}
@@ -1732,7 +1733,7 @@ function ArticleReaderScreenContent({ route, navigation }) {
           </View>
         </TouchableOpacity>
       </Modal>
-    </SafeAreaView>
+    </SafeScreen>
   );
 }
 

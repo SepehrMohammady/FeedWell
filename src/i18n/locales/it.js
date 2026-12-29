@@ -13,8 +13,6 @@ export default {
   "common.loading": "Caricamento...",
   "common.search": "Cerca",
   "common.clearAll": "Cancella tutto",
-  "common.later": "Più tardi",
-  "common.download": "Scarica",
   "common.gotIt": "Ho capito",
   "tab.home": "Home",
   "tab.feeds": "Feed",
@@ -74,7 +72,6 @@ export default {
   "notif.body": "È arrivato il tuo momento di lettura quotidiano. Apri FeedWell e mettiti in pari con i tuoi feed.",
   "notif.channelName": "Promemoria di lettura",
   "home.refreshError": "Impossibile aggiornare i feed. Controlla la connessione a internet.",
-  "home.welcome": "Benvenuto in FeedWell",
   "home.subtitle": "La tua bacheca di lettura RSS",
   "home.overview": "Panoramica",
   "home.feeds": "Feed",
@@ -652,12 +649,6 @@ export default {
   "settings.searchNoResults": "Nessuna impostazione corrisponde",
   "settings.searchClear": "Cancella la ricerca",
   "settings.theme": "Tema",
-  // 1.22.0: Settings search
-  "whatsNew.settingsSearchTitle": "Ricerca nelle Impostazioni",
-  "whatsNew.settingsSearchBody": "In cima alle Impostazioni ora c'è un campo di ricerca. Scrivi una parola e tocca un risultato per andare direttamente a quell'impostazione.",
-  // 1.22.0: the new app icon, the logo in light gray on the dark wash
-  "whatsNew.newIconTitle": "Una nuova icona",
-  "whatsNew.newIconBody": "FeedWell ha una nuova icona: il logo in grigio chiaro su sfondo scuro. Se usi le icone a tema, resta come prima.",
   // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
   "settings.articleAge1Day": "1 giorno",
   "settings.articleAge1Week": "1 settimana",
@@ -682,4 +673,13 @@ export default {
   "addFeed.opmlTitle": "Importa OPML",
   "addFeed.opmlDescription": "Aggiungi tutti i feed di un file OPML esportato da un altro lettore RSS",
   "addFeed.notOpml": "Non è stato possibile leggere nessun feed da questo file. Scegli un file OPML esportato da un altro lettore RSS.",
+  // 1.24.0: the start with the logo, the loading screen
+  "whatsNew.startTitle": "Una nuova schermata di avvio",
+  "whatsNew.startBody": "Ora FeedWell si apre con il suo logo e mostra una schermata di caricamento se i tuoi articoli si fanno attendere. Prima si vedeva una schermata bianca e poi una vuota.",
+  // 1.24.0: the logo as Home's title
+  "whatsNew.homeLogoTitle": "Il logo nella home",
+  "whatsNew.homeLogoBody": "Il logo di FeedWell è ora il titolo della home. Quando la home è vuota, è più grande e sta sopra il pulsante per aggiungere il tuo primo feed.",
+  // 1.24.0: an article tapped in the widget opens after Android closed the app
+  "whatsNew.widgetTapTitle": "Gli articoli dal widget",
+  "whatsNew.widgetTapBody": "Quando tocchi un articolo nel widget, ora si apre anche se Android ha chiuso FeedWell in background. Prima FeedWell si apriva senza l'articolo.",
 };

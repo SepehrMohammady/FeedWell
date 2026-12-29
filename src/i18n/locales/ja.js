@@ -16,8 +16,6 @@ export default {
   "common.loading": "読み込み中...",
   "common.search": "検索",
   "common.clearAll": "すべて消去",
-  "common.later": "後で",
-  "common.download": "ダウンロード",
   "common.gotIt": "わかりました",
 
   // --- Tab bar / navigation ---
@@ -95,7 +93,6 @@ export default {
 
   // --- Home screen ---
   "home.refreshError": "フィードの更新に失敗しました。インターネット接続を確認してください。",
-  "home.welcome": "FeedWell へようこそ",
   "home.subtitle": "あなたの RSS リーディングダッシュボード",
   "home.overview": "概要",
   "home.feeds": "フィード",
@@ -688,12 +685,6 @@ export default {
   "settings.searchNoResults": "一致する設定はありません",
   "settings.searchClear": "検索をクリア",
   "settings.theme": "テーマ",
-  // 1.22.0: Settings search
-  "whatsNew.settingsSearchTitle": "設定の検索",
-  "whatsNew.settingsSearchBody": "設定の上部に検索欄ができました。言葉を入力して結果をタップすると、その設定に直接移動します。",
-  // 1.22.0: the new app icon, the logo in light gray on the dark wash
-  "whatsNew.newIconTitle": "新しいアイコン",
-  "whatsNew.newIconBody": "FeedWell のアイコンが新しくなりました。暗い背景に薄いグレーのロゴです。テーマアイコンを使っている場合は、これまでどおりに表示されます。",
   // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
   "settings.articleAge1Day": "1日",
   "settings.articleAge1Week": "1週間",
@@ -718,4 +709,13 @@ export default {
   "addFeed.opmlTitle": "OPMLをインポート",
   "addFeed.opmlDescription": "ほかのRSSリーダーから書き出したOPMLファイルのフィードをすべて追加します",
   "addFeed.notOpml": "このファイルからフィードを読み込めませんでした。ほかのRSSリーダーから書き出したOPMLファイルを選んでください。",
+  // 1.24.0: the start with the logo, the loading screen
+  "whatsNew.startTitle": "新しい起動画面",
+  "whatsNew.startBody": "FeedWell を開くと最初にロゴが表示され、記事の準備に時間がかかるときは読み込み画面が出るようになりました。これまでは白い画面のあと、何もない画面が出ていました。",
+  // 1.24.0: the logo as Home's title
+  "whatsNew.homeLogoTitle": "ホームのロゴ",
+  "whatsNew.homeLogoBody": "ホームのタイトルが FeedWell のロゴになりました。ホームに何もないときは、最初のフィードを追加するボタンの上に大きく表示されます。",
+  // 1.24.0: an article tapped in the widget opens after Android closed the app
+  "whatsNew.widgetTapTitle": "ウィジェットから記事を開く",
+  "whatsNew.widgetTapBody": "ウィジェットで記事をタップすると、Android がバックグラウンドの FeedWell を閉じていても、その記事が開くようになりました。これまでは記事が開かず、FeedWell だけが開いていました。",
 };

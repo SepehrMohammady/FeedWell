@@ -16,8 +16,6 @@ export default {
   "common.loading": "Загрузка...",
   "common.search": "Поиск",
   "common.clearAll": "Очистить всё",
-  "common.later": "Позже",
-  "common.download": "Скачать",
   "common.gotIt": "Понятно",
 
   // --- Tab bar / navigation ---
@@ -95,7 +93,6 @@ export default {
 
   // --- Home screen ---
   "home.refreshError": "Не удалось обновить ленты. Проверьте подключение к интернету.",
-  "home.welcome": "Добро пожаловать в FeedWell",
   "home.subtitle": "Ваша панель чтения RSS",
   "home.overview": "Обзор",
   "home.feeds": "Ленты",
@@ -708,12 +705,6 @@ export default {
   "settings.searchNoResults": "Нет подходящих настроек",
   "settings.searchClear": "Очистить поиск",
   "settings.theme": "Тема",
-  // 1.22.0: Settings search
-  "whatsNew.settingsSearchTitle": "Поиск в настройках",
-  "whatsNew.settingsSearchBody": "Вверху настроек теперь есть поле поиска. Введите слово и нажмите на результат, чтобы сразу перейти к этой настройке.",
-  // 1.22.0: the new app icon, the logo in light gray on the dark wash
-  "whatsNew.newIconTitle": "Новый значок",
-  "whatsNew.newIconBody": "У FeedWell новый значок: светло-серый логотип на тёмном фоне. Если вы используете тематические значки, он выглядит как раньше.",
   // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
   "settings.articleAge1Day": "1 день",
   "settings.articleAge1Week": "1 неделя",
@@ -738,4 +729,13 @@ export default {
   "addFeed.opmlTitle": "Импорт OPML",
   "addFeed.opmlDescription": "Добавить все ленты из файла OPML, экспортированного другим RSS-ридером",
   "addFeed.notOpml": "Не удалось прочитать ленты из этого файла. Выберите файл OPML, экспортированный другим RSS-ридером.",
+  // 1.24.0: the start with the logo, the loading screen
+  "whatsNew.startTitle": "Новый экран запуска",
+  "whatsNew.startBody": "FeedWell теперь открывается с логотипом, а если статьям нужно чуть больше времени, показывает экран загрузки. Раньше сначала появлялся белый экран, а затем пустой.",
+  // 1.24.0: the logo as Home's title
+  "whatsNew.homeLogoTitle": "Логотип на главной",
+  "whatsNew.homeLogoBody": "Заголовком главной теперь служит логотип FeedWell. Если главная пуста, он крупнее и стоит над кнопкой для добавления первой ленты.",
+  // 1.24.0: an article tapped in the widget opens after Android closed the app
+  "whatsNew.widgetTapTitle": "Статьи из виджета",
+  "whatsNew.widgetTapBody": "Статья, которую вы нажали в виджете, теперь открывается, даже если Android закрыл FeedWell в фоне. Раньше FeedWell открывался без неё.",
 };

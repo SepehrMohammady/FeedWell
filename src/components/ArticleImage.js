@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { Image, View, StyleSheet } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
+import { LogoSymbol } from './Logo';
 
 export default function ArticleImage({ uri, style, resizeMode = 'cover', showPlaceholder = true }) {
   const [loadError, setLoadError] = useState(false);
   const [loading, setLoading] = useState(true);
-  const { theme, isDarkMode } = useTheme();
+  const { theme } = useTheme();
 
   // Upgrade http:// to https:// when possible (Android blocks cleartext by default)
   const safeUri = uri && uri.startsWith('http://') ? uri.replace('http://', 'https://') : uri;
@@ -13,17 +14,13 @@ export default function ArticleImage({ uri, style, resizeMode = 'cover', showPla
   if (!safeUri || loadError) {
     if (!showPlaceholder) return null;
     
-    // Use FeedWell logo as default image - use inverted logo for dark mode.
-    // The well behind it is Surface 2, as for every empty image.
+    // FeedWell's symbol as the default image. The well behind it is Surface 2,
+    // as for every empty image.
     const placeholderBg = theme.colors.surface2;
     
     return (
       <View style={[styles.placeholder, style, { backgroundColor: placeholderBg }]}>
-        <Image
-          source={isDarkMode ? require('../../assets/logo-invert.png') : require('../../assets/logo.png')}
-          style={styles.defaultLogo}
-          resizeMode="contain"
-        />
+        <LogoSymbol style={styles.defaultLogo} />
       </View>
     );
   }
@@ -52,8 +49,8 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   defaultLogo: {
-    width: '60%',
-    height: '60%',
+    width: '44%',
+    height: '44%',
     opacity: 0.4,
   },
 });

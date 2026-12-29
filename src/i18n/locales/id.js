@@ -16,8 +16,6 @@ export default {
   "common.loading": "Memuat...",
   "common.search": "Cari",
   "common.clearAll": "Hapus Semua",
-  "common.later": "Nanti",
-  "common.download": "Unduh",
   "common.gotIt": "Mengerti",
 
   // --- Tab bar / navigation ---
@@ -95,7 +93,6 @@ export default {
 
   // --- Home screen ---
   "home.refreshError": "Gagal menyegarkan feed. Silakan periksa koneksi internet Anda.",
-  "home.welcome": "Selamat Datang di FeedWell",
   "home.subtitle": "Dasbor bacaan RSS Anda",
   "home.overview": "Ringkasan",
   "home.feeds": "Feed",
@@ -688,12 +685,6 @@ export default {
   "settings.searchNoResults": "Tidak ada pengaturan yang cocok",
   "settings.searchClear": "Hapus pencarian",
   "settings.theme": "Tema",
-  // 1.22.0: Settings search
-  "whatsNew.settingsSearchTitle": "Pencarian di Pengaturan",
-  "whatsNew.settingsSearchBody": "Kini ada kolom pencarian di bagian atas Pengaturan. Ketik sebuah kata, lalu ketuk salah satu hasil untuk langsung menuju pengaturan itu.",
-  // 1.22.0: the new app icon, the logo in light gray on the dark wash
-  "whatsNew.newIconTitle": "Ikon baru",
-  "whatsNew.newIconBody": "FeedWell punya ikon baru: logo abu-abu muda di atas latar gelap. Jika Anda memakai ikon bertema, tampilannya tetap seperti sebelumnya.",
   // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
   "settings.articleAge1Day": "1 hari",
   "settings.articleAge1Week": "1 minggu",
@@ -718,4 +709,13 @@ export default {
   "addFeed.opmlTitle": "Impor OPML",
   "addFeed.opmlDescription": "Tambahkan semua feed dari file OPML yang diekspor pembaca RSS lain",
   "addFeed.notOpml": "Tidak ada feed yang bisa dibaca dari file ini. Pilih file OPML yang diekspor pembaca RSS lain.",
+  // 1.24.0: the start with the logo, the loading screen
+  "whatsNew.startTitle": "Layar pembuka baru",
+  "whatsNew.startBody": "FeedWell kini terbuka dengan logonya dan menampilkan layar pemuatan jika artikel Anda butuh waktu lebih lama. Sebelumnya muncul layar putih, lalu layar kosong.",
+  // 1.24.0: the logo as Home's title
+  "whatsNew.homeLogoTitle": "Logo di Beranda",
+  "whatsNew.homeLogoBody": "Logo FeedWell kini menjadi judul Beranda. Saat Beranda kosong, logonya lebih besar dan berada di atas tombol untuk menambahkan feed pertama Anda.",
+  // 1.24.0: an article tapped in the widget opens after Android closed the app
+  "whatsNew.widgetTapTitle": "Artikel dari widget",
+  "whatsNew.widgetTapBody": "Artikel yang Anda ketuk di widget kini terbuka meskipun Android telah menutup FeedWell di latar belakang. Sebelumnya FeedWell terbuka tanpa artikelnya.",
 };

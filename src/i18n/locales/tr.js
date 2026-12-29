@@ -13,8 +13,6 @@ export default {
   "common.loading": "Yükleniyor...",
   "common.search": "Ara",
   "common.clearAll": "Tümünü Temizle",
-  "common.later": "Daha Sonra",
-  "common.download": "İndir",
   "common.gotIt": "Anladım",
   "tab.home": "Ana Sayfa",
   "tab.feeds": "Akışlar",
@@ -74,7 +72,6 @@ export default {
   "notif.body": "Günlük okuma zamanınız geldi. FeedWell'i açın ve akışlarınızı yakalayın.",
   "notif.channelName": "Okuma Hatırlatıcısı",
   "home.refreshError": "Akışlar yenilenemedi. Lütfen internet bağlantınızı kontrol edin.",
-  "home.welcome": "FeedWell'e Hoş Geldiniz",
   "home.subtitle": "RSS okuma panonuz",
   "home.overview": "Genel Bakış",
   "home.feeds": "Akışlar",
@@ -652,12 +649,6 @@ export default {
   "settings.searchNoResults": "Eşleşen ayar yok",
   "settings.searchClear": "Aramayı temizle",
   "settings.theme": "Tema",
-  // 1.22.0: Settings search
-  "whatsNew.settingsSearchTitle": "Ayarlarda arama",
-  "whatsNew.settingsSearchBody": "Ayarlar'ın en üstünde artık bir arama alanı var. Bir kelime yaz, ardından bir sonuca dokunarak doğrudan o ayara git.",
-  // 1.22.0: the new app icon, the logo in light gray on the dark wash
-  "whatsNew.newIconTitle": "Yeni simge",
-  "whatsNew.newIconBody": "FeedWell'in yeni bir simgesi var: koyu arka plan üzerinde açık gri logo. Temalı simgeler kullanıyorsan eskisi gibi görünür.",
   // 1.23.0: the article age filter's day and week (stored as -1 and -7, utils/articleAge)
   "settings.articleAge1Day": "1 gün",
   "settings.articleAge1Week": "1 hafta",
@@ -682,4 +673,13 @@ export default {
   "addFeed.opmlTitle": "OPML İçe Aktar",
   "addFeed.opmlDescription": "Başka bir RSS okuyucusunun dışa aktardığı OPML dosyasındaki tüm akışları ekle",
   "addFeed.notOpml": "Bu dosyadan hiç akış okunamadı. Başka bir RSS okuyucusunun dışa aktardığı bir OPML dosyası seçin.",
+  // 1.24.0: the start with the logo, the loading screen
+  "whatsNew.startTitle": "Yeni açılış ekranı",
+  "whatsNew.startBody": "FeedWell artık logosuyla açılıyor ve makalelerinin hazırlanması biraz sürerse bir yükleme ekranı gösteriyor. Eskiden önce beyaz, sonra boş bir ekran geliyordu.",
+  // 1.24.0: the logo as Home's title
+  "whatsNew.homeLogoTitle": "Ana sayfada logo",
+  "whatsNew.homeLogoBody": "Ana sayfanın başlığı artık FeedWell logosu. Ana sayfa boşken logo daha büyük ve ilk akışını ekleme düğmesinin üstünde.",
+  // 1.24.0: an article tapped in the widget opens after Android closed the app
+  "whatsNew.widgetTapTitle": "Widget'taki makaleler",
+  "whatsNew.widgetTapBody": "Widget'ta bir makaleye dokunduğunda, Android FeedWell'i arka planda kapatmış olsa bile makale artık açılıyor. Eskiden FeedWell makale olmadan açılıyordu.",
 };
