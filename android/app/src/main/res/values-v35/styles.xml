@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Android 15 breaks lines by how wide the letters are drawn, not by the room
+       they take in the line. React Native measures the room, so a text whose last
+       letter reaches further, such as a Farsi word that ends in reh, broke into one
+       line more than there was space for, and its last word was gone. This is how
+       Android 14 and older break lines. -->
+  <style name="AppText" parent="Widget.AppCompat.TextView">
+    <item name="android:useBoundsForWidth">false</item>
+  </style>
+</resources>

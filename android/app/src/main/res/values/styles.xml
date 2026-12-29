@@ -10,7 +10,11 @@
     <item name="android:windowBackground">@drawable/launch_screen</item>
     <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
     <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/light_system_bars</item>
+    <item name="android:textViewStyle">@style/AppText</item>
   </style>
+  <!-- Every text in the app. AppCompat's own style, which it replaces; Android 15
+       and newer add one line to it (values-v35). -->
+  <style name="AppText" parent="Widget.AppCompat.TextView" />
   <!-- The theme the app starts in. Android 12 and newer add their own splash to
        it (values-v31). -->
   <style name="Theme.App.SplashScreen" parent="AppTheme" />
