@@ -313,6 +313,9 @@ export default {
   "settings.readingReminder": "การเตือนให้อ่าน",
   "settings.readingReminderOnDesc": "รับการแจ้งเตือนหากคุณไม่ได้อ่านมาสักระยะ",
   "settings.readingReminderOffDesc": "ไม่มีการเตือนให้อ่าน",
+  "settings.notificationsOffTitle": "การแจ้งเตือนปิดอยู่",
+  "settings.notificationsOffMessage": "หากต้องการรับการเตือนให้อ่าน โปรดอนุญาตการแจ้งเตือนของ FeedWell ในการตั้งค่าของ Android",
+  "settings.openAndroidSettings": "เปิดการตั้งค่า",
   "settings.autoScroll": "เลื่อนอัตโนมัติ",
   "settings.autoScrollDesc": "เลื่อนรายการฟีดและโปรแกรมอ่านโดยอัตโนมัติหลังจากไม่มีการใช้งานช่วงระยะเวลาหนึ่ง",
   "settings.keepAwake": "เปิดหน้าจอค้างไว้",
@@ -673,4 +676,9 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   "whatsNew.widgetTapTitle": "เปิดบทความจากวิดเจ็ต",
   "whatsNew.widgetTapBody": "เมื่อคุณแตะบทความบนวิดเจ็ต ตอนนี้บทความจะเปิดขึ้นแม้ Android จะปิด FeedWell ที่อยู่เบื้องหลังไปแล้ว ก่อนหน้านี้ FeedWell จะเปิดขึ้นมาโดยไม่มีบทความนั้น",
+  // 1.24.1: the buttons at the top fit every screen
+  "whatsNew.barTitle": "ปุ่มที่พอดีทุกหน้าจอ",
+  "whatsNew.barBody": "ตอนนี้ปุ่มด้านบนของหน้าแสดงได้ครบบนทุกหน้าจอและทุกขนาดตัวอักษร ก่อนหน้านี้ ในโทรศัพท์บางรุ่นที่หน้าจอแคบ ปุ่มทั้งหมดในหน้าฟีดอาจหายไป แม้แต่ปุ่มเพิ่ม",
+  "whatsNew.askOnceTitle": "ถามเรื่องการแจ้งเตือนเพียงครั้งเดียว",
+  "whatsNew.askOnceBody": "ตอนนี้ FeedWell จะถามเพียงครั้งเดียวว่าส่งการแจ้งเตือนถึงคุณได้ไหม ก่อนหน้านี้ หากคุณไม่อนุญาตบน Android 13 ขึ้นไป FeedWell จะถามซ้ำไม่หยุดจนใช้งานไม่ได้",
 };

@@ -357,6 +357,9 @@ export default {
   "settings.readingReminder": "Leesherinnering",
   "settings.readingReminderOnDesc": "Ontvang een melding als je een tijd niet hebt gelezen",
   "settings.readingReminderOffDesc": "Geen leesherinneringen",
+  "settings.notificationsOffTitle": "Meldingen staan uit",
+  "settings.notificationsOffMessage": "Sta in de instellingen van Android meldingen voor FeedWell toe om de leesherinnering te krijgen.",
+  "settings.openAndroidSettings": "Instellingen openen",
   "settings.articleAgeFilter": "Filter op artikelleeftijd",
   "settings.articleAgeFilterNoLimitDesc": "Geen limiet — toon alle artikelen",
   "settings.articleAgeFilterDesc": "Toon alleen artikelen van de afgelopen {period}",
@@ -727,4 +730,9 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   "whatsNew.widgetTapTitle": "Artikelen vanuit de widget",
   "whatsNew.widgetTapBody": "Tik je in de widget op een artikel, dan opent het nu ook als Android FeedWell op de achtergrond heeft gesloten. Voorheen opende FeedWell zonder het artikel.",
+  // 1.24.1: the buttons at the top fit every screen
+  "whatsNew.barTitle": "Knoppen die altijd passen",
+  "whatsNew.barBody": "De knoppen boven aan een pagina passen nu op elk scherm en bij elke tekstgrootte. Voorheen konden ze op sommige telefoons met een smal scherm allemaal uit Feeds verdwijnen, zelfs Toevoegen.",
+  "whatsNew.askOnceTitle": "Nog maar één vraag over meldingen",
+  "whatsNew.askOnceBody": "FeedWell vraagt nu maar één keer of de app je meldingen mag sturen. Als je dat voorheen op Android 13 of nieuwer niet toestond, bleef de app eindeloos vragen en was die niet te gebruiken.",
 };

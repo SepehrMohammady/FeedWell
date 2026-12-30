@@ -357,6 +357,9 @@ export default {
   "settings.readingReminder": "Nhắc nhở đọc bài",
   "settings.readingReminderOnDesc": "Nhận thông báo nếu bạn đã lâu không đọc",
   "settings.readingReminderOffDesc": "Không có nhắc nhở đọc bài",
+  "settings.notificationsOffTitle": "Thông báo đang tắt",
+  "settings.notificationsOffMessage": "Để nhận nhắc nhở đọc bài, hãy cho phép thông báo của FeedWell trong phần cài đặt của Android.",
+  "settings.openAndroidSettings": "Mở Cài đặt",
   "settings.articleAgeFilter": "Lọc theo thời gian bài viết",
   "settings.articleAgeFilterNoLimitDesc": "Không giới hạn — hiển thị tất cả bài viết",
   "settings.articleAgeFilterDesc": "Chỉ hiển thị bài viết trong {period} gần đây",
@@ -718,4 +721,9 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   "whatsNew.widgetTapTitle": "Bài viết từ tiện ích",
   "whatsNew.widgetTapBody": "Khi bạn nhấn vào một bài viết trên tiện ích, bài viết giờ sẽ mở ra ngay cả khi Android đã đóng FeedWell trong nền. Trước đây FeedWell mở ra mà không có bài viết đó.",
+  // 1.24.1: the buttons at the top fit every screen
+  "whatsNew.barTitle": "Các nút luôn vừa màn hình",
+  "whatsNew.barBody": "Các nút ở đầu trang giờ vừa với mọi màn hình và mọi cỡ chữ. Trước đây, trên một số điện thoại có màn hình hẹp, tất cả các nút trong Nguồn cấp có thể biến mất, kể cả nút Thêm.",
+  "whatsNew.askOnceTitle": "Chỉ hỏi một lần về thông báo",
+  "whatsNew.askOnceBody": "FeedWell giờ chỉ hỏi một lần xem có được gửi thông báo cho bạn không. Trước đây, nếu bạn không cho phép trên Android 13 trở lên, FeedWell hỏi đi hỏi lại mãi và không thể sử dụng được.",
 };

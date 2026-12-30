@@ -357,6 +357,9 @@ export default {
   "settings.readingReminder": "Olvasási emlékeztető",
   "settings.readingReminderOnDesc": "Értesítés, ha egy ideje nem olvastál",
   "settings.readingReminderOffDesc": "Nincsenek olvasási emlékeztetők",
+  "settings.notificationsOffTitle": "Az értesítések ki vannak kapcsolva",
+  "settings.notificationsOffMessage": "Az olvasási emlékeztetőhöz engedélyezd a FeedWell értesítéseit az Android beállításaiban.",
+  "settings.openAndroidSettings": "Beállítások megnyitása",
   "settings.articleAgeFilter": "Cikkek korának szűrése",
   "settings.articleAgeFilterNoLimitDesc": "Nincs korlát — minden cikk megjelenítése",
   "settings.articleAgeFilterDesc": "Csak az elmúlt {period} cikkeinek megjelenítése",
@@ -727,4 +730,9 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   "whatsNew.widgetTapTitle": "Cikkek a modulból",
   "whatsNew.widgetTapBody": "Ha a modulban egy cikkre koppintasz, most akkor is megnyílik, ha az Android közben bezárta a háttérben a FeedWellt. Korábban a FeedWell a cikk nélkül nyílt meg.",
+  // 1.24.1: the buttons at the top fit every screen
+  "whatsNew.barTitle": "Gombok, amelyek mindig elférnek",
+  "whatsNew.barBody": "Az oldalak tetején lévő gombok most minden képernyőn és minden szövegméretnél elférnek. Korábban néhány keskeny képernyőjű telefonon a Hírforrásokból mind eltűnhettek, még a Hozzáadás is.",
+  "whatsNew.askOnceTitle": "Csak egy kérdés az értesítésekről",
+  "whatsNew.askOnceBody": "A FeedWell most már csak egyszer kérdezi meg, küldhet-e neked értesítéseket. Korábban, ha Android 13-on vagy újabbon nem engedélyezted, vég nélkül újra megkérdezte, és nem lehetett használni.",
 };

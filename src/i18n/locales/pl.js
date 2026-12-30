@@ -320,6 +320,9 @@ export default {
   "settings.readingReminder": "Przypomnienie o czytaniu",
   "settings.readingReminderOnDesc": "Otrzymuj powiadomienie, jeśli dawno nie czytałeś",
   "settings.readingReminderOffDesc": "Bez przypomnień o czytaniu",
+  "settings.notificationsOffTitle": "Powiadomienia są wyłączone",
+  "settings.notificationsOffMessage": "Aby otrzymywać przypomnienie o czytaniu, zezwól na powiadomienia FeedWell w ustawieniach Androida.",
+  "settings.openAndroidSettings": "Otwórz ustawienia",
   "settings.articleAgeFilter": "Filtr wieku artykułów",
   "settings.articleAgeFilterNoLimitDesc": "Bez limitu — pokaż wszystkie artykuły",
   "settings.articleAgeFilterDesc": "Ukrywaj artykuły starsze niż {period}",
@@ -693,4 +696,9 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   "whatsNew.widgetTapTitle": "Artykuły z widżetu",
   "whatsNew.widgetTapBody": "Dotknięcie artykułu w widżecie otwiera go teraz także wtedy, gdy Android zamknął FeedWell w tle. Wcześniej FeedWell otwierał się bez artykułu.",
+  // 1.24.1: the buttons at the top fit every screen
+  "whatsNew.barTitle": "Przyciski, które zawsze się mieszczą",
+  "whatsNew.barBody": "Przyciski u góry strony mieszczą się teraz na każdym ekranie i przy każdym rozmiarze tekstu. Wcześniej na niektórych telefonach z wąskim ekranem wszystkie mogły zniknąć z Kanałów, nawet Dodaj.",
+  "whatsNew.askOnceTitle": "Tylko jedno pytanie o powiadomienia",
+  "whatsNew.askOnceBody": "FeedWell pyta teraz tylko raz, czy może wysyłać Ci powiadomienia. Wcześniej na Androidzie 13 i nowszych po odmowie pytał bez końca i nie dało się go używać.",
 };

@@ -15,7 +15,6 @@ import {
   FlatList,
   TextInput,
   Animated,
-  KeyboardAvoidingView,
   BackHandler,
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
@@ -36,6 +35,8 @@ import { cleanHtmlContent, extractArticleContent } from '../utils/rssParser';
 import { extractWithReadability, parseReadabilityContent } from '../utils/readabilityService';
 import { detectLanguage, getTextDirection, getTextAlignment, getLanguageName } from '../utils/languageDetection';
 import SafeScreen from '../components/SafeScreen';
+import AboveKeyboard from '../components/AboveKeyboard';
+import HeaderButton from '../components/HeaderButton';
 import ArticleImage from '../components/ArticleImage';
 import ErrorBoundary from '../components/ErrorBoundary';
 import CustomAlert from '../components/CustomAlert';
@@ -1209,36 +1210,32 @@ function ArticleReaderScreenContent({ route, navigation }) {
     <SafeScreen style={styles.container}>
       <View style={[styles.header, { flexDirection: appRTL ? 'row-reverse' : 'row' }]}>
         <TouchableOpacity
-          style={styles.headerButton}
+          style={styles.backButton}
           onPress={handleBackNavigation}
         >
           <Ionicons name={appRTL ? 'arrow-forward' : 'arrow-back'} size={24} color={theme.colors.text} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>{t('reader.headerTitle')}</Text>
+        <Text style={styles.headerTitle} numberOfLines={1} adjustsFontSizeToFit>{t('reader.headerTitle')}</Text>
         <View style={[styles.headerActions, { flexDirection: appRTL ? 'row-reverse' : 'row' }]}>
           {pinnedActions.map(action => (
-            <TouchableOpacity
+            <HeaderButton
               key={action.id}
-              style={styles.headerButton}
+              icon={action.icon}
+              label={action.shortLabel}
+              color={action.color}
+              labelColor={action.color}
+              loading={action.loading}
               onPress={action.onPress}
               onLongPress={action.onLongPress}
               disabled={action.disabled}
-            >
-              {action.loading ? (
-                <ActivityIndicator size="small" color={theme.colors.text} />
-              ) : (
-                <Ionicons name={action.icon} size={20} color={action.color} />
-              )}
-              <Text style={[styles.headerButtonLabel, { color: action.color }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{action.shortLabel}</Text>
-            </TouchableOpacity>
+            />
           ))}
-          <TouchableOpacity
-            style={styles.headerButton}
+          <HeaderButton
+            icon="ellipsis-vertical"
+            label={t('reader.more')}
+            labelColor={theme.colors.textSecondary}
             onPress={() => setShowOverflowMenu(true)}
-          >
-            <Ionicons name="ellipsis-vertical" size={20} color={theme.colors.text} />
-            <Text style={[styles.headerButtonLabel, { color: theme.colors.textSecondary }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('reader.more')}</Text>
-          </TouchableOpacity>
+          />
         </View>
       </View>
 
@@ -1601,10 +1598,7 @@ function ArticleReaderScreenContent({ route, navigation }) {
         transparent={true}
         onRequestClose={() => setShowNotesModal(false)}
       >
-        <KeyboardAvoidingView
-          style={styles.notesModalOverlay}
-          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        >
+        <AboveKeyboard style={styles.notesModalOverlay}>
           <View style={styles.notesModalContainer}>
             <View style={styles.sheetHandle} />
             <View style={[styles.notesModalHeader, { flexDirection: appRTL ? 'row-reverse' : 'row' }]}>
@@ -1650,7 +1644,7 @@ function ArticleReaderScreenContent({ route, navigation }) {
               <Text style={styles.notesSaveButtonText}>{t('reader.saveNote')}</Text>
             </TouchableOpacity>
           </View>
-        </KeyboardAvoidingView>
+        </AboveKeyboard>
       </Modal>
 
       {/* Overflow menu */}
@@ -1760,28 +1754,21 @@ const useReaderStyles = makeStyles(({ colors: c }, isRTL) => {
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: c.border,
     },
-    headerButton: {
-      flexShrink: 1,
+    backButton: {
       alignItems: 'center',
       justifyContent: 'center',
-      paddingHorizontal: 6,
-      paddingVertical: 4,
-      minWidth: 44,
+      width: 44,
       minHeight: 44,
-    },
-    headerButtonLabel: {
-      fontFamily: FONT.medium,
-      fontSize: 10,
-      marginTop: 2,
     },
     headerActions: {
       flexDirection: 'row',
-      alignItems: 'center',
+      flexShrink: 1,
     },
     headerTitle: {
       ...TYPE.title,
       color: c.text,
-      flex: 1,
+      flexGrow: 1,
+      flexShrink: 1,
       textAlign: 'center',
     },
     content: {

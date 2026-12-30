@@ -313,6 +313,9 @@ export default {
   "settings.readingReminder": "Promemoria di lettura",
   "settings.readingReminderOnDesc": "Ricevi una notifica se non leggi da un po'",
   "settings.readingReminderOffDesc": "Nessun promemoria di lettura",
+  "settings.notificationsOffTitle": "Le notifiche sono disattivate",
+  "settings.notificationsOffMessage": "Per ricevere il promemoria di lettura, consenti le notifiche di FeedWell nelle impostazioni di Android.",
+  "settings.openAndroidSettings": "Apri le impostazioni",
   "settings.autoScroll": "Scorrimento automatico",
   "settings.autoScrollDesc": "Scorri automaticamente l'elenco dei feed e il lettore dopo un periodo di inattività",
   "settings.keepAwake": "Mantieni schermo acceso",
@@ -682,4 +685,9 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   "whatsNew.widgetTapTitle": "Gli articoli dal widget",
   "whatsNew.widgetTapBody": "Quando tocchi un articolo nel widget, ora si apre anche se Android ha chiuso FeedWell in background. Prima FeedWell si apriva senza l'articolo.",
+  // 1.24.1: the buttons at the top fit every screen
+  "whatsNew.barTitle": "Pulsanti che ci stanno sempre",
+  "whatsNew.barBody": "I pulsanti in cima a una pagina ora ci stanno su ogni schermo e con ogni dimensione del testo. Prima, su alcuni telefoni con lo schermo stretto, potevano sparire tutti da Feed, anche Aggiungi.",
+  "whatsNew.askOnceTitle": "Una sola domanda sulle notifiche",
+  "whatsNew.askOnceBody": "FeedWell ora chiede una volta sola se può inviarti notifiche. Prima, se rifiutavi su Android 13 o versioni successive, continuava a chiederlo all'infinito e non si poteva usare.",
 };

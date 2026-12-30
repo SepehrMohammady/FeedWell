@@ -18,6 +18,7 @@ import { useAmbientSound } from '../context/AmbientSoundContext';
 import { useTranslation } from '../context/LanguageContext';
 import { formatLocalizedDate } from '../utils/formatDate';
 import SafeScreen from '../components/SafeScreen';
+import HeaderButton from '../components/HeaderButton';
 import SaveButton from '../components/SaveButton';
 
 export default function ArticleActionsScreen({ route, navigation }) {
@@ -87,28 +88,18 @@ export default function ArticleActionsScreen({ route, navigation }) {
   return (
     <SafeScreen style={ui.page}>
       <View style={styles.header}>
-        <TouchableOpacity
-          style={styles.headerButton}
+        <HeaderButton
+          style={styles.backButton}
+          icon={isRTL ? 'arrow-forward' : 'arrow-back'}
+          label={t('articleActions.back')}
           onPress={() => navigation.goBack()}
-        >
-          <Ionicons name={isRTL ? "arrow-forward" : "arrow-back"} size={20} color={colors.text} />
-          <Text style={styles.headerButtonLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('articleActions.back')}</Text>
-        </TouchableOpacity>
-        <Text style={styles.headerTitle} numberOfLines={1}>{t('articleActions.headerTitle')}</Text>
+        />
+        <Text style={styles.headerTitle} numberOfLines={1} adjustsFontSizeToFit>{t('articleActions.headerTitle')}</Text>
         <View style={styles.headerActions}>
-          <TouchableOpacity style={styles.headerButton} onPress={handleOpenInBrowser}>
-            <Ionicons name="globe-outline" size={20} color={colors.text} />
-            <Text style={styles.headerButtonLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('articleActions.browser')}</Text>
-          </TouchableOpacity>
-          <SaveButton article={article} size={20} variant="header" label={t('common.save')} />
-          <TouchableOpacity style={styles.headerButton} onPress={handleShare}>
-            <Ionicons name="share-outline" size={20} color={colors.text} />
-            <Text style={styles.headerButtonLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('articleActions.share')}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.headerButton} onPress={() => openSoundPlaylist(true)}>
-            <Ionicons name="musical-notes-outline" size={20} color={colors.text} />
-            <Text style={styles.headerButtonLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('articleActions.sounds')}</Text>
-          </TouchableOpacity>
+          <HeaderButton icon="globe-outline" label={t('articleActions.browser')} onPress={handleOpenInBrowser} />
+          <SaveButton article={article} variant="header" label={t('common.save')} />
+          <HeaderButton icon="share-outline" label={t('articleActions.share')} onPress={handleShare} />
+          <HeaderButton icon="musical-notes-outline" label={t('articleActions.sounds')} onPress={() => openSoundPlaylist(true)} />
         </View>
       </View>
 
@@ -182,30 +173,19 @@ const useStyles = makeStyles(({ colors: c }, isRTL) => {
       paddingHorizontal: 12,
       paddingVertical: 8,
     },
-    headerButton: {
-      flexShrink: 1,
-      alignItems: 'center',
-      justifyContent: 'center',
-      paddingHorizontal: 6,
-      paddingVertical: 4,
-      minWidth: 44,
-      minHeight: 44,
-    },
-    // Straight on the wash, so in the tone that reads on its glows
-    headerButtonLabel: {
-      fontFamily: FONT.medium,
-      fontSize: 10,
-      marginTop: 2,
-      color: c.textSecondaryOnWash,
+    backButton: {
+      flexShrink: 0,
     },
     headerActions: {
       flexDirection: row,
-      alignItems: 'center',
+      flexShrink: 1,
     },
     headerTitle: {
       ...TYPE.title,
-      flexShrink: 1,
       color: c.text,
+      flexGrow: 1,
+      flexShrink: 1,
+      textAlign: 'center',
     },
     content: {
       flex: 1,

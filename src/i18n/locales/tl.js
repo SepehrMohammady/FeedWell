@@ -357,6 +357,9 @@ export default {
   "settings.readingReminder": "Paalala sa Pagbabasa",
   "settings.readingReminderOnDesc": "Makatanggap ng abiso kapag matagal ka nang hindi nagbabasa",
   "settings.readingReminderOffDesc": "Walang paalala sa pagbabasa",
+  "settings.notificationsOffTitle": "Naka-off ang mga notification",
+  "settings.notificationsOffMessage": "Para matanggap ang paalala sa pagbabasa, payagan ang mga notification ng FeedWell sa mga setting ng Android.",
+  "settings.openAndroidSettings": "Buksan ang Mga Setting",
   "settings.articleAgeFilter": "Filter ayon sa Edad ng Artikulo",
   "settings.articleAgeFilterNoLimitDesc": "Walang limitasyon — ipakita ang lahat ng artikulo",
   "settings.articleAgeFilterDesc": "Ipakita lang ang mga artikulo mula sa nakaraang {period}",
@@ -727,4 +730,9 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   "whatsNew.widgetTapTitle": "Mga artikulo mula sa widget",
   "whatsNew.widgetTapBody": "Ang artikulong na-tap mo sa widget ay bumubukas na kahit isinara na ng Android ang FeedWell sa background. Dati, FeedWell lang ang bumubukas.",
+  // 1.24.1: the buttons at the top fit every screen
+  "whatsNew.barTitle": "Mga button na laging kasya",
+  "whatsNew.barBody": "Kasya na ang mga button sa itaas ng page sa bawat screen at laki ng text. Dati, sa ilang teleponong makitid ang screen, maaaring mawala ang lahat ng ito sa Mga Feed, pati ang Idagdag.",
+  "whatsNew.askOnceTitle": "Isang tanong lang tungkol sa mga notification",
+  "whatsNew.askOnceBody": "Isang beses na lang nagtatanong ang FeedWell kung puwede ka nitong padalhan ng mga notification. Dati, kapag hindi mo pinayagan ang mga ito sa Android 13 o mas bago, paulit-ulit itong nagtatanong at hindi ito magamit.",
 };

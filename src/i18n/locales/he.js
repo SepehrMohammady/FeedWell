@@ -358,6 +358,9 @@ export default {
   "settings.readingReminder": "תזכורת קריאה",
   "settings.readingReminderOnDesc": "קבלת התראה אם לא קראת כבר זמן מה",
   "settings.readingReminderOffDesc": "אין תזכורות קריאה",
+  "settings.notificationsOffTitle": "ההתראות כבויות",
+  "settings.notificationsOffMessage": "כדי לקבל את תזכורת הקריאה, צריך לאשר את ההתראות של FeedWell בהגדרות של Android.",
+  "settings.openAndroidSettings": "פתיחת ההגדרות",
   "settings.articleAgeFilter": "מסנן גיל כתבות",
   "settings.articleAgeFilterNoLimitDesc": "ללא הגבלה — הצגת כל הכתבות",
   "settings.articleAgeFilterDesc": "הצגת כתבות מהתקופה האחרונה בלבד: {period}",
@@ -737,4 +740,9 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   "whatsNew.widgetTapTitle": "כתבות מהווידג׳ט",
   "whatsNew.widgetTapBody": "הקשה על כתבה בווידג׳ט פותחת אותה עכשיו גם אם מערכת Android סגרה את FeedWell ברקע. קודם FeedWell נפתחה בלי הכתבה.",
+  // 1.24.1: the buttons at the top fit every screen
+  "whatsNew.barTitle": "כפתורים שתמיד נכנסים",
+  "whatsNew.barBody": "הכפתורים בראש העמוד נכנסים עכשיו בכל מסך ובכל גודל טקסט. קודם, בטלפונים מסוימים עם מסך צר, כולם היו עלולים להיעלם ממסך הפידים, אפילו הוספה.",
+  "whatsNew.askOnceTitle": "רק שאלה אחת על התראות",
+  "whatsNew.askOnceBody": "עכשיו FeedWell שואלת רק פעם אחת אם אפשר לשלוח לך התראות. קודם, בלי אישור ב-Android 13 ואילך, היא שאלה שוב ושוב בלי סוף ואי אפשר היה להשתמש בה.",
 };

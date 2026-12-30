@@ -357,6 +357,9 @@ export default {
   "settings.readingReminder": "독서 알림",
   "settings.readingReminderOnDesc": "한동안 읽지 않으면 알림을 받습니다",
   "settings.readingReminderOffDesc": "독서 알림을 받지 않습니다",
+  "settings.notificationsOffTitle": "알림이 꺼져 있습니다",
+  "settings.notificationsOffMessage": "독서 알림을 받으려면 Android 설정에서 FeedWell의 알림을 허용하세요.",
+  "settings.openAndroidSettings": "설정 열기",
   "settings.articleAgeFilter": "기사 기간 필터",
   "settings.articleAgeFilterNoLimitDesc": "제한 없음 — 모든 기사 표시",
   "settings.articleAgeFilterDesc": "최근 {period} 이내의 기사만 표시합니다",
@@ -718,4 +721,9 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   "whatsNew.widgetTapTitle": "위젯에서 기사 열기",
   "whatsNew.widgetTapBody": "이제 Android가 백그라운드에서 FeedWell을 종료한 뒤에도 위젯에서 기사를 누르면 그 기사가 열립니다. 전에는 기사 없이 FeedWell만 열렸습니다.",
+  // 1.24.1: the buttons at the top fit every screen
+  "whatsNew.barTitle": "항상 다 들어가는 버튼",
+  "whatsNew.barBody": "이제 페이지 위쪽 버튼이 어떤 화면과 글자 크기에서도 다 들어갑니다. 전에는 화면이 좁은 일부 휴대폰의 피드에서 추가를 포함한 모든 버튼이 사라질 수 있었습니다.",
+  "whatsNew.askOnceTitle": "알림 허용은 한 번만 묻습니다",
+  "whatsNew.askOnceBody": "이제 FeedWell은 알림을 보내도 되는지 한 번만 묻습니다. 전에는 Android 13 이상에서 허용하지 않으면 끝없이 다시 물어서 FeedWell을 쓸 수 없었습니다.",
 };

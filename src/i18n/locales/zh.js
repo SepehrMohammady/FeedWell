@@ -320,6 +320,9 @@ export default {
   "settings.readingReminder": "阅读提醒",
   "settings.readingReminderOnDesc": "如果您有一段时间没阅读，会收到通知",
   "settings.readingReminderOffDesc": "无阅读提醒",
+  "settings.notificationsOffTitle": "通知已关闭",
+  "settings.notificationsOffMessage": "如需接收阅读提醒，请在 Android 设置中允许 FeedWell 发送通知。",
+  "settings.openAndroidSettings": "打开设置",
   "settings.articleAgeFilter": "文章时效筛选",
   "settings.articleAgeFilterNoLimitDesc": "无限制 — 显示所有文章",
   "settings.articleAgeFilterDesc": "仅显示最近 {period} 内的文章",
@@ -673,4 +676,9 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   "whatsNew.widgetTapTitle": "从小组件打开文章",
   "whatsNew.widgetTapBody": "现在点按小组件中的文章，即使 Android 已在后台关闭 FeedWell，也会打开该文章。以前只会打开 FeedWell，不会打开文章。",
+  // 1.24.1: the buttons at the top fit every screen
+  "whatsNew.barTitle": "按钮始终完整显示",
+  "whatsNew.barBody": "页面顶部的按钮现在能适应任何屏幕和文字大小。以前，在一些屏幕较窄的手机上，订阅源页面的按钮可能会全部消失，包括添加按钮。",
+  "whatsNew.askOnceTitle": "通知权限只询问一次",
+  "whatsNew.askOnceBody": "FeedWell 现在只询问一次是否可以向您发送通知。以前，在 Android 13 或更高版本上，如果您不允许，它会不停地重复询问，导致应用无法使用。",
 };

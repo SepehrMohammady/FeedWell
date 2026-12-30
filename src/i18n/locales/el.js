@@ -357,6 +357,9 @@ export default {
   "settings.readingReminder": "Υπενθύμιση ανάγνωσης",
   "settings.readingReminderOnDesc": "Λάβετε ειδοποίηση αν έχετε καιρό να διαβάσετε",
   "settings.readingReminderOffDesc": "Καμία υπενθύμιση ανάγνωσης",
+  "settings.notificationsOffTitle": "Οι ειδοποιήσεις είναι απενεργοποιημένες",
+  "settings.notificationsOffMessage": "Για να λαμβάνετε την υπενθύμιση ανάγνωσης, επιτρέψτε τις ειδοποιήσεις του FeedWell στις ρυθμίσεις του Android.",
+  "settings.openAndroidSettings": "Άνοιγμα ρυθμίσεων",
   "settings.articleAgeFilter": "Φίλτρο παλαιότητας άρθρων",
   "settings.articleAgeFilterNoLimitDesc": "Χωρίς όριο — εμφάνιση όλων των άρθρων",
   "settings.articleAgeFilterDesc": "Εμφάνιση μόνο άρθρων από την τελευταία περίοδο: {period}",
@@ -727,4 +730,9 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   "whatsNew.widgetTapTitle": "Άρθρα από το widget",
   "whatsNew.widgetTapBody": "Το άρθρο που πατάτε στο widget ανοίγει τώρα ακόμη κι αν το Android έχει κλείσει το FeedWell στο παρασκήνιο. Πριν, το FeedWell άνοιγε χωρίς αυτό.",
+  // 1.24.1: the buttons at the top fit every screen
+  "whatsNew.barTitle": "Κουμπιά που χωράνε πάντα",
+  "whatsNew.barBody": "Τα κουμπιά στο πάνω μέρος μιας σελίδας χωράνε τώρα σε κάθε οθόνη και με κάθε μέγεθος κειμένου. Πριν, σε μερικά τηλέφωνα με στενή οθόνη, μπορούσαν να χαθούν όλα από τις Ροές, ακόμη και η Προσθήκη.",
+  "whatsNew.askOnceTitle": "Μόνο μία ερώτηση για τις ειδοποιήσεις",
+  "whatsNew.askOnceBody": "Το FeedWell ρωτά τώρα μόνο μία φορά αν μπορεί να σας στέλνει ειδοποιήσεις. Πριν, αν δεν τις επιτρέπατε σε Android 13 ή νεότερο, ρωτούσε ασταμάτητα και δεν μπορούσατε να το χρησιμοποιήσετε.",
 };

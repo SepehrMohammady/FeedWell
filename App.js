@@ -294,20 +294,16 @@ function AppContent() {
   useEffect(() => {
     if (!started) return undefined;
     setupNotificationChannel();
-    if (readingReminder) {
-      scheduleReminderNotification();
-    } else {
+    if (!readingReminder) {
       cancelReminderNotification();
+      return undefined;
     }
+    scheduleReminderNotification({ ask: true });
 
+    // Never ask here: closing Android's question brings the app back to the front too
     const subscription = AppState.addEventListener('change', (nextState) => {
-      if (nextState === 'active') {
-        if (readingReminder) {
-          scheduleReminderNotification();
-        }
-      }
+      if (nextState === 'active') scheduleReminderNotification();
     });
-
     return () => subscription.remove();
   }, [started, readingReminder, language]);
 

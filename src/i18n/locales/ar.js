@@ -358,6 +358,9 @@ export default {
   "settings.readingReminder": "تذكير القراءة",
   "settings.readingReminderOnDesc": "احصل على إشعار إذا لم تقرأ منذ فترة",
   "settings.readingReminderOffDesc": "بدون تذكيرات قراءة",
+  "settings.notificationsOffTitle": "الإشعارات متوقفة",
+  "settings.notificationsOffMessage": "للحصول على تذكير القراءة، اسمح بإشعارات FeedWell في إعدادات Android.",
+  "settings.openAndroidSettings": "فتح الإعدادات",
   "settings.articleAgeFilter": "تصفية عمر المقالات",
   "settings.articleAgeFilterNoLimitDesc": "بلا حد — عرض جميع المقالات",
   "settings.articleAgeFilterDesc": "عرض المقالات من آخر {period} فقط",
@@ -757,4 +760,9 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   "whatsNew.widgetTapTitle": "المقالات من الأداة",
   "whatsNew.widgetTapBody": "الضغط على مقالة في الأداة يفتحها الآن حتى لو أغلق Android تطبيق FeedWell في الخلفية. كان FeedWell يفتح من قبل دون المقالة.",
+  // 1.24.1: the buttons at the top fit every screen
+  "whatsNew.barTitle": "أزرار تظهر كلها دائمًا",
+  "whatsNew.barBody": "الأزرار في أعلى الصفحة تناسب الآن كل شاشة وكل حجم للنص. كان يمكن من قبل أن تختفي كلها من الخلاصات على بعض الهواتف ذات الشاشة الضيقة، حتى زر إضافة.",
+  "whatsNew.askOnceTitle": "سؤال واحد فقط عن الإشعارات",
+  "whatsNew.askOnceBody": "يسأل FeedWell الآن مرة واحدة فقط إن كان يمكنه إرسال إشعارات إليك. وكان من قبل، إذا لم تسمح بها على Android 13 أو أحدث، يكرر السؤال بلا نهاية فلا يمكن استخدامه.",
 };

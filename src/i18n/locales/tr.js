@@ -313,6 +313,9 @@ export default {
   "settings.readingReminder": "Okuma Hatırlatıcısı",
   "settings.readingReminderOnDesc": "Bir süredir okumadıysanız bildirim al",
   "settings.readingReminderOffDesc": "Okuma hatırlatıcısı yok",
+  "settings.notificationsOffTitle": "Bildirimler kapalı",
+  "settings.notificationsOffMessage": "Okuma hatırlatıcısını almak için Android ayarlarında FeedWell bildirimlerine izin ver.",
+  "settings.openAndroidSettings": "Ayarları Aç",
   "settings.autoScroll": "Otomatik Kaydırma",
   "settings.autoScrollDesc": "Bir süre işlem yapılmadığında akış listesini ve okuyucuyu otomatik olarak kaydır",
   "settings.keepAwake": "Ekranı Açık Tut",
@@ -682,4 +685,9 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   "whatsNew.widgetTapTitle": "Widget'taki makaleler",
   "whatsNew.widgetTapBody": "Widget'ta bir makaleye dokunduğunda, Android FeedWell'i arka planda kapatmış olsa bile makale artık açılıyor. Eskiden FeedWell makale olmadan açılıyordu.",
+  // 1.24.1: the buttons at the top fit every screen
+  "whatsNew.barTitle": "Her ekrana sığan düğmeler",
+  "whatsNew.barBody": "Sayfanın üstündeki düğmeler artık her ekrana ve her metin boyutunda sığıyor. Eskiden dar ekranlı bazı telefonlarda Akışlar'daki düğmelerin hepsi, hatta Ekle bile kaybolabiliyordu.",
+  "whatsNew.askOnceTitle": "Bildirimler için tek bir soru",
+  "whatsNew.askOnceBody": "FeedWell artık sana bildirim gönderip gönderemeyeceğini yalnızca bir kez soruyor. Eskiden Android 13 veya sonrasında izin vermediğinde durmadan yeniden soruyordu ve kullanılamıyordu.",
 };

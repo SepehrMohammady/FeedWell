@@ -357,6 +357,9 @@ export default {
   "settings.readingReminder": "Læsepåmindelse",
   "settings.readingReminderOnDesc": "Få en påmindelse, hvis du ikke har læst i et stykke tid",
   "settings.readingReminderOffDesc": "Ingen læsepåmindelser",
+  "settings.notificationsOffTitle": "Notifikationer er slået fra",
+  "settings.notificationsOffMessage": "Tillad notifikationer for FeedWell i Androids indstillinger for at få læsepåmindelsen.",
+  "settings.openAndroidSettings": "Åbn indstillinger",
   "settings.articleAgeFilter": "Filter for artiklers alder",
   "settings.articleAgeFilterNoLimitDesc": "Ingen grænse – vis alle artikler",
   "settings.articleAgeFilterDesc": "Vis kun artikler fra den seneste periode: {period}",
@@ -727,4 +730,9 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   "whatsNew.widgetTapTitle": "Artikler fra widgetten",
   "whatsNew.widgetTapBody": "Et tryk på en artikel i widgetten åbner den nu, også når Android har lukket FeedWell i baggrunden. Før åbnede FeedWell uden artiklen.",
+  // 1.24.1: the buttons at the top fit every screen
+  "whatsNew.barTitle": "Knapper, der altid er plads til",
+  "whatsNew.barBody": "Der er nu plads til knapperne øverst på en side på alle skærme og ved alle tekststørrelser. Før kunne de alle forsvinde fra Feeds på nogle telefoner med smal skærm, også Tilføj.",
+  "whatsNew.askOnceTitle": "Kun ét spørgsmål om notifikationer",
+  "whatsNew.askOnceBody": "FeedWell spørger nu kun én gang, om appen må sende dig notifikationer. Hvis du før ikke tillod dem på Android 13 eller nyere, blev appen ved med at spørge og kunne ikke bruges.",
 };

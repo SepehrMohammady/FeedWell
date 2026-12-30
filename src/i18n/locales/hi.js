@@ -330,6 +330,9 @@ export default {
   "settings.readingReminder": "पढ़ने का अनुस्मारक",
   "settings.readingReminderOnDesc": "अगर आपने कुछ समय से नहीं पढ़ा है तो सूचना पाएँ",
   "settings.readingReminderOffDesc": "कोई पढ़ने का अनुस्मारक नहीं",
+  "settings.notificationsOffTitle": "सूचनाएँ बंद हैं",
+  "settings.notificationsOffMessage": "पढ़ने का अनुस्मारक पाने के लिए Android की सेटिंग्स में FeedWell को सूचनाएँ भेजने की अनुमति दें।",
+  "settings.openAndroidSettings": "सेटिंग्स खोलें",
   "settings.autoScroll": "स्वतः स्क्रॉल",
   "settings.autoScrollDesc": "कुछ समय तक निष्क्रिय रहने पर फ़ीड सूची और रीडर अपने आप स्क्रॉल करें",
   "settings.keepAwake": "स्क्रीन चालू रखें",
@@ -702,4 +705,9 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   "whatsNew.widgetTapTitle": "विजेट से लेख",
   "whatsNew.widgetTapBody": "विजेट में किसी लेख पर टैप करने से अब वह खुलता है, भले ही Android ने FeedWell को बैकग्राउंड में बंद कर दिया हो। पहले FeedWell उस लेख के बिना खुलता था।",
+  // 1.24.1: the buttons at the top fit every screen
+  "whatsNew.barTitle": "हर स्क्रीन पर पूरे बटन",
+  "whatsNew.barBody": "पेज के ऊपर वाले बटन अब हर स्क्रीन पर और टेक्स्ट के हर आकार में पूरे आते हैं। पहले संकरी स्क्रीन वाले कुछ फ़ोन पर फ़ीड्स के सभी बटन गायब हो सकते थे, जोड़ें भी।",
+  "whatsNew.askOnceTitle": "सूचनाओं के बारे में बस एक सवाल",
+  "whatsNew.askOnceBody": "FeedWell अब सिर्फ़ एक बार पूछता है कि क्या वह आपको सूचनाएँ भेज सकता है। पहले Android 13 या उसके बाद के वर्शन पर अनुमति न देने पर वह बार-बार पूछता रहता था और इस्तेमाल नहीं हो पाता था।",
 };

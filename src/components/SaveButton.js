@@ -1,16 +1,16 @@
 import React, { useState } from 'react';
-import { TouchableOpacity, StyleSheet, View, ActivityIndicator, Text } from 'react-native';
+import { TouchableOpacity, StyleSheet, View, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../context/ThemeContext';
-import { FONT } from '../theme/type';
 import { useTranslation } from '../context/LanguageContext';
 import { useReadLater } from '../context/ReadLaterContext';
 import { withOfflineContent } from '../utils/saveForLater';
 import CustomAlert from './CustomAlert';
+import HeaderButton from './HeaderButton';
 
 export default function SaveButton({ article, size = 24, style, variant = 'default', label }) {
   const { theme } = useTheme();
-  const { t, isRTL } = useTranslation();
+  const { t } = useTranslation();
   const { addToReadLater, removeFromReadLater, isInReadLater } = useReadLater();
   const [isLoading, setIsLoading] = useState(false);
   const [alertConfig, setAlertConfig] = useState({ visible: false, title: '', message: '', buttons: [] });
@@ -92,51 +92,66 @@ export default function SaveButton({ article, size = 24, style, variant = 'defau
     }
   };
 
+  const dialog = (
+    <CustomAlert
+      visible={alertConfig.visible}
+      title={alertConfig.title}
+      message={alertConfig.message}
+      icon={alertConfig.icon}
+      buttons={alertConfig.buttons}
+      onDismiss={() => setAlertConfig(prev => ({ ...prev, visible: false }))}
+    />
+  );
+
+  if (variant === 'header') {
+    return (
+      <>
+        <HeaderButton
+          icon={isBookmarked ? 'save' : 'save-outline'}
+          label={isBookmarked ? t('saveButton.unsave') : label}
+          color={isBookmarked || isLoading ? theme.colors.mainInk : theme.colors.text}
+          loading={isLoading}
+          onPress={handlePress}
+          disabled={isLoading}
+          style={style}
+        />
+        {dialog}
+      </>
+    );
+  }
+
   return (
     <View>
       <TouchableOpacity
-      style={[
-        variant === 'header' || variant === 'simple' ? styles.headerButton : styles.button,
-        variant === 'header' || variant === 'simple' ? {} : [{ backgroundColor: theme.colors.surface }, theme.colors.hasShadows && styles.buttonShadow],
-        style
-      ]}
-      onPress={handlePress}
-      activeOpacity={0.7}
-      disabled={isLoading}
-    >
-      {isLoading ? (
-        <ActivityIndicator 
-          size={size > 20 ? "small" : size}
-          color={theme.colors.mainInk}
-        />
-      ) : (
-        <Ionicons
-          name={isBookmarked ? 'save' : 'save-outline'}
-          size={size}
-          color={isBookmarked ? theme.colors.mainInk : theme.colors.text}
-        />
-      )}
-      {label && (
-        <Text style={[styles.label, { color: theme.colors.textSecondaryOnWash, writingDirection: isRTL ? 'rtl' : 'ltr' }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
-          {isBookmarked ? t('saveButton.unsave') : label}
-        </Text>
-      )}
-    </TouchableOpacity>
-
-      <CustomAlert
-        visible={alertConfig.visible}
-        title={alertConfig.title}
-        message={alertConfig.message}
-        icon={alertConfig.icon}
-        buttons={alertConfig.buttons}
-        onDismiss={() => setAlertConfig(prev => ({ ...prev, visible: false }))}
-      />
+        style={[
+          variant === 'simple' ? styles.simpleButton : styles.button,
+          variant === 'simple' ? {} : [{ backgroundColor: theme.colors.surface }, theme.colors.hasShadows && styles.buttonShadow],
+          style
+        ]}
+        onPress={handlePress}
+        activeOpacity={0.7}
+        disabled={isLoading}
+      >
+        {isLoading ? (
+          <ActivityIndicator
+            size={size > 20 ? "small" : size}
+            color={theme.colors.mainInk}
+          />
+        ) : (
+          <Ionicons
+            name={isBookmarked ? 'save' : 'save-outline'}
+            size={size}
+            color={isBookmarked ? theme.colors.mainInk : theme.colors.text}
+          />
+        )}
+      </TouchableOpacity>
+      {dialog}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  headerButton: {
+  simpleButton: {
     padding: 8,
     justifyContent: 'center',
     alignItems: 'center',
@@ -155,11 +170,5 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 2,
-  },
-  // A header button's label, as the other header labels
-  label: {
-    fontFamily: FONT.medium,
-    fontSize: 10,
-    marginTop: 2,
   },
 });

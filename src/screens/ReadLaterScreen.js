@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   RefreshControl,
   TextInput,
+  useWindowDimensions,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme, makeStyles } from '../context/ThemeContext';
@@ -16,7 +17,9 @@ import { formatLocalizedDate } from '../utils/formatDate';
 import { useAppSettings } from '../context/AppSettingsContext';
 import { useReadLater } from '../context/ReadLaterContext';
 import { useAmbientSound } from '../context/AmbientSoundContext';
+import { inTwoLines } from '../utils/twoLines';
 import SafeScreen from '../components/SafeScreen';
+import HeaderButton from '../components/HeaderButton';
 import ArticleImage from '../components/ArticleImage';
 import CustomAlert from '../components/CustomAlert';
 import { useTourTarget } from '../context/TourContext';
@@ -26,12 +29,15 @@ export default function ReadLaterScreen({ navigation }) {
   const tourHeaderRef = useTourTarget('saved.header');
   const { t, isRTL, formatNumber, language } = useTranslation();
   const styles = useStyles(isRTL);
+  const { width, fontScale } = useWindowDimensions();
   // Sort order is persisted app-wide (like the Feeds tab) so it survives
   // navigating into an article and back.
   const { showImages, readLaterSortOrder: sortOrder, updateReadLaterSortOrder } = useAppSettings();
   const { articles, loading, clearReadLater, removeFromReadLater } = useReadLater();
   const { setShowPlaylist: openSoundPlaylist } = useAmbientSound();
   const [searchQuery, setSearchQuery] = useState('');
+  // The room in which the title turned out to need two lines
+  const [tightRoom, setTightRoom] = useState(null);
   const [alertConfig, setAlertConfig] = useState({ visible: false, title: '', message: '', buttons: [] });
 
   // Filter and sort articles
@@ -213,11 +219,21 @@ export default function ReadLaterScreen({ navigation }) {
     localeOptions: { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' },
   });
 
+  const title = t('readLater.title');
+  const clearAll = t('common.clearAll');
+  // What the title's room depends on: the screen, the text size and the Clear All button
+  const room = [title, width, fontScale, articles.length > 0].join();
+
   const renderHeader = () => (
     <View style={styles.header}>
       <View ref={tourHeaderRef} collapsable={false} style={styles.headerContent}>
-        <Text style={[styles.headerTitle, titleSpacing(t('readLater.title'))]}>
-          {t('readLater.title')}
+        <Text
+          style={[styles.headerTitle, titleSpacing(title)]}
+          numberOfLines={2}
+          adjustsFontSizeToFit
+          onTextLayout={(e) => setTightRoom(e.nativeEvent.lines.length > 1 ? room : null)}
+        >
+          {tightRoom === room ? inTwoLines(title) : title}
         </Text>
         <Text style={styles.headerSubtitle}>
           {searchQuery
@@ -226,31 +242,23 @@ export default function ReadLaterScreen({ navigation }) {
         </Text>
       </View>
       <View style={styles.headerButtons}>
-        <TouchableOpacity
-          style={styles.sortButton}
+        <HeaderButton
+          icon="musical-notes-outline"
+          label={t('readLater.sounds')}
           onPress={() => openSoundPlaylist(true)}
-        >
-          <Ionicons name="musical-notes-outline" size={20} color={theme.colors.text} />
-          <Text style={styles.headerButtonLabel}>{t('readLater.sounds')}</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={styles.sortButton}
+        />
+        <HeaderButton
+          icon={sortOrder === 'newest' ? 'arrow-down' : 'arrow-up'}
+          label={t('readLater.sort')}
           onPress={toggleSort}
-        >
-          <Ionicons
-            name={sortOrder === 'newest' ? 'arrow-down' : 'arrow-up'}
-            size={20}
-            color={theme.colors.text}
-          />
-          <Text style={styles.headerButtonLabel}>{t('readLater.sort')}</Text>
-        </TouchableOpacity>
+        />
         {articles.length > 0 && (
           <TouchableOpacity
             style={styles.clearButton}
             onPress={handleClearAll}
           >
             <Text style={styles.clearButtonText}>
-              {t('common.clearAll')}
+              {clearAll.length * fontScale > width / 35 ? inTwoLines(clearAll) : clearAll}
             </Text>
           </TouchableOpacity>
         )}
@@ -354,24 +362,11 @@ const useStyles = makeStyles(({ colors: c }, isRTL) => {
       alignItems: 'center',
       gap: 4,
     },
-    sortButton: {
-      alignItems: 'center',
-      justifyContent: 'center',
-      paddingHorizontal: 6,
-      paddingVertical: 4,
-      minWidth: 44,
-      minHeight: 44,
-    },
-    headerButtonLabel: {
-      fontFamily: FONT.medium,
-      fontSize: 10,
-      marginTop: 2,
-      color: c.textSecondaryOnWash,
-    },
     // A text button on the wash sits on a round surface pill, where red reads
     clearButton: {
       justifyContent: 'center',
       paddingHorizontal: 14,
+      paddingVertical: 4,
       minHeight: 36,
       borderRadius: RADIUS.round,
       backgroundColor: c.surface,
@@ -381,6 +376,7 @@ const useStyles = makeStyles(({ colors: c }, isRTL) => {
       ...TYPE.label,
       fontFamily: FONT.semiBold,
       color: c.error,
+      textAlign: 'center',
     },
     searchContainer: {
       flexDirection: row,

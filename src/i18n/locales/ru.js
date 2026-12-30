@@ -357,6 +357,9 @@ export default {
   "settings.readingReminder": "Напоминание о чтении",
   "settings.readingReminderOnDesc": "Получайте уведомление, если давно ничего не читали",
   "settings.readingReminderOffDesc": "Без напоминаний о чтении",
+  "settings.notificationsOffTitle": "Уведомления выключены",
+  "settings.notificationsOffMessage": "Чтобы получать напоминание о чтении, разрешите уведомления FeedWell в настройках Android.",
+  "settings.openAndroidSettings": "Открыть настройки",
   "settings.articleAgeFilter": "Фильтр по возрасту статей",
   "settings.articleAgeFilterNoLimitDesc": "Без ограничений — показывать все статьи",
   "settings.articleAgeFilterDesc": "Показывать только статьи за период: {period}",
@@ -738,4 +741,9 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   "whatsNew.widgetTapTitle": "Статьи из виджета",
   "whatsNew.widgetTapBody": "Статья, которую вы нажали в виджете, теперь открывается, даже если Android закрыл FeedWell в фоне. Раньше FeedWell открывался без неё.",
+  // 1.24.1: the buttons at the top fit every screen
+  "whatsNew.barTitle": "Кнопки, которые всегда помещаются",
+  "whatsNew.barBody": "Кнопки вверху страницы теперь помещаются на любом экране и при любом размере текста. Раньше на некоторых телефонах с узким экраном все они могли пропасть из Лент, даже кнопка Добавить.",
+  "whatsNew.askOnceTitle": "Только один вопрос об уведомлениях",
+  "whatsNew.askOnceBody": "FeedWell теперь спрашивает только один раз, можно ли присылать вам уведомления. Раньше на Android 13 и новее после отказа он спрашивал без конца, и им нельзя было пользоваться.",
 };

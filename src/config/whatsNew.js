@@ -4,11 +4,14 @@
 // locale (titles may reuse existing keys, such as the Settings row names).
 export const WHATS_NEW_RELEASES = [
   {
-    version: '1.24.0',
+    // With the news of 1.24.0, which never went out to users
+    version: '1.24.1',
     items: [
       { icon: 'phone-portrait', title: 'whatsNew.startTitle', body: 'whatsNew.startBody' },
       { icon: 'home', title: 'whatsNew.homeLogoTitle', body: 'whatsNew.homeLogoBody' },
       { icon: 'apps', title: 'whatsNew.widgetTapTitle', body: 'whatsNew.widgetTapBody' },
+      { icon: 'add-circle', title: 'whatsNew.barTitle', body: 'whatsNew.barBody' },
+      { icon: 'notifications', title: 'whatsNew.askOnceTitle', body: 'whatsNew.askOnceBody' },
     ],
   },
   {

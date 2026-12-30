@@ -357,6 +357,9 @@ export default {
   "settings.readingReminder": "Pengingat Membaca",
   "settings.readingReminderOnDesc": "Dapatkan notifikasi jika Anda sudah lama tidak membaca",
   "settings.readingReminderOffDesc": "Tanpa pengingat membaca",
+  "settings.notificationsOffTitle": "Notifikasi nonaktif",
+  "settings.notificationsOffMessage": "Untuk mendapatkan pengingat membaca, izinkan notifikasi FeedWell di pengaturan Android.",
+  "settings.openAndroidSettings": "Buka Pengaturan",
   "settings.articleAgeFilter": "Filter Usia Artikel",
   "settings.articleAgeFilterNoLimitDesc": "Tanpa batas — tampilkan semua artikel",
   "settings.articleAgeFilterDesc": "Hanya tampilkan artikel dari {period} terakhir",
@@ -718,4 +721,9 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   "whatsNew.widgetTapTitle": "Artikel dari widget",
   "whatsNew.widgetTapBody": "Artikel yang Anda ketuk di widget kini terbuka meskipun Android telah menutup FeedWell di latar belakang. Sebelumnya FeedWell terbuka tanpa artikelnya.",
+  // 1.24.1: the buttons at the top fit every screen
+  "whatsNew.barTitle": "Tombol yang selalu muat",
+  "whatsNew.barBody": "Tombol di bagian atas halaman kini muat di setiap layar dan dengan setiap ukuran teks. Sebelumnya, di beberapa ponsel berlayar sempit, semuanya bisa hilang dari Feed, bahkan Tambah.",
+  "whatsNew.askOnceTitle": "Hanya satu pertanyaan tentang notifikasi",
+  "whatsNew.askOnceBody": "FeedWell kini hanya bertanya sekali apakah boleh mengirimi Anda notifikasi. Sebelumnya, jika Anda tidak mengizinkannya di Android 13 atau yang lebih baru, FeedWell terus bertanya tanpa henti dan tidak bisa digunakan.",
 };

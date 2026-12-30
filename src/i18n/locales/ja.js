@@ -357,6 +357,9 @@ export default {
   "settings.readingReminder": "読書リマインダー",
   "settings.readingReminderOnDesc": "しばらく読んでいないときに通知を受け取ります",
   "settings.readingReminderOffDesc": "読書リマインダーはありません",
+  "settings.notificationsOffTitle": "通知がオフになっています",
+  "settings.notificationsOffMessage": "読書リマインダーを受け取るには、Android の設定で FeedWell の通知を許可してください。",
+  "settings.openAndroidSettings": "設定を開く",
   "settings.articleAgeFilter": "記事の期間フィルター",
   "settings.articleAgeFilterNoLimitDesc": "制限なし — すべての記事を表示",
   "settings.articleAgeFilterDesc": "直近{period}の記事のみ表示",
@@ -718,4 +721,9 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   "whatsNew.widgetTapTitle": "ウィジェットから記事を開く",
   "whatsNew.widgetTapBody": "ウィジェットで記事をタップすると、Android がバックグラウンドの FeedWell を閉じていても、その記事が開くようになりました。これまでは記事が開かず、FeedWell だけが開いていました。",
+  // 1.24.1: the buttons at the top fit every screen
+  "whatsNew.barTitle": "どの画面にも収まるボタン",
+  "whatsNew.barBody": "ページ上部のボタンが、どの画面でも、どの文字サイズでも収まるようになりました。これまでは、画面の幅が狭い一部のスマートフォンで、フィードのボタンが「追加」も含めてすべて消えることがありました。",
+  "whatsNew.askOnceTitle": "通知の確認は一度だけ",
+  "whatsNew.askOnceBody": "FeedWell が通知を送ってもよいかを確認するのは、一度だけになりました。これまでは、Android 13 以降で許可しないと確認が際限なく繰り返され、FeedWell を使えませんでした。",
 };

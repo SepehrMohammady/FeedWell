@@ -357,6 +357,9 @@ export default {
   "settings.readingReminder": "Kikumbusho cha Kusoma",
   "settings.readingReminderOnDesc": "Pata arifa iwapo hujasoma kwa muda",
   "settings.readingReminderOffDesc": "Hakuna vikumbusho vya kusoma",
+  "settings.notificationsOffTitle": "Arifa zimezimwa",
+  "settings.notificationsOffMessage": "Ili upate kikumbusho cha kusoma, ruhusu arifa za FeedWell kwenye mipangilio ya Android.",
+  "settings.openAndroidSettings": "Fungua Mipangilio",
   "settings.articleAgeFilter": "Kichujio cha Umri wa Makala",
   "settings.articleAgeFilterNoLimitDesc": "Hakuna kikomo — onyesha makala zote",
   "settings.articleAgeFilterDesc": "Onyesha makala za {period} iliyopita pekee",
@@ -727,4 +730,9 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   "whatsNew.widgetTapTitle": "Makala kutoka kwenye wijeti",
   "whatsNew.widgetTapBody": "Ukigusa makala kwenye wijeti, sasa hufunguka hata kama Android imefunga FeedWell chinichini. Awali FeedWell ilifunguka bila makala hiyo.",
+  // 1.24.1: the buttons at the top fit every screen
+  "whatsNew.barTitle": "Vitufe vinavyotosha daima",
+  "whatsNew.barBody": "Vitufe vilivyo juu ya ukurasa sasa vinatosha kwenye kila skrini na kwa kila ukubwa wa maandishi. Awali, kwenye baadhi ya simu zenye skrini nyembamba, vyote vingeweza kutoweka kwenye Mipasho, hata Ongeza.",
+  "whatsNew.askOnceTitle": "Swali moja tu kuhusu arifa",
+  "whatsNew.askOnceBody": "Sasa FeedWell inauliza mara moja tu kama inaweza kukutumia arifa. Awali, usipoziruhusu kwenye Android 13 au mpya zaidi, iliuliza tena na tena bila kikomo na haikuweza kutumika.",
 };

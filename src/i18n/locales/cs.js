@@ -357,6 +357,9 @@ export default {
   "settings.readingReminder": "Připomenutí čtení",
   "settings.readingReminderOnDesc": "Dostat upozornění, když jste delší dobu nečetli",
   "settings.readingReminderOffDesc": "Žádná připomenutí čtení",
+  "settings.notificationsOffTitle": "Oznámení jsou vypnutá",
+  "settings.notificationsOffMessage": "Aby vám chodilo připomenutí čtení, povolte pro FeedWell oznámení v nastavení Androidu.",
+  "settings.openAndroidSettings": "Otevřít nastavení",
   "settings.articleAgeFilter": "Filtr stáří článků",
   "settings.articleAgeFilterNoLimitDesc": "Bez omezení — zobrazit všechny články",
   "settings.articleAgeFilterDesc": "Zobrazovat jen články za poslední období: {period}",
@@ -736,4 +739,9 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   "whatsNew.widgetTapTitle": "Články z widgetu",
   "whatsNew.widgetTapBody": "Klepnutí na článek ve widgetu ho teď otevře, i když Android mezitím FeedWell na pozadí zavřel. Dřív se FeedWell otevřel bez článku.",
+  // 1.24.1: the buttons at the top fit every screen
+  "whatsNew.barTitle": "Tlačítka se vždy vejdou",
+  "whatsNew.barBody": "Tlačítka nahoře na stránce se teď vejdou na každou obrazovku a při každé velikosti textu. Dřív mohla na některých telefonech s úzkou obrazovkou z Kanálů zmizet všechna, i Přidat.",
+  "whatsNew.askOnceTitle": "Na oznámení se zeptá jen jednou",
+  "whatsNew.askOnceBody": "FeedWell se teď zeptá jen jednou, jestli vám smí posílat oznámení. Dřív se po odmítnutí na Androidu 13 a novějším ptal pořád dokola a nedal se používat.",
 };

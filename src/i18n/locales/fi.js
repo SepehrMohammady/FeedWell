@@ -357,6 +357,9 @@ export default {
   "settings.readingReminder": "Lukumuistutus",
   "settings.readingReminderOnDesc": "Saat ilmoituksen, jos et ole lukenut vähään aikaan",
   "settings.readingReminderOffDesc": "Ei lukumuistutuksia",
+  "settings.notificationsOffTitle": "Ilmoitukset ovat pois päältä",
+  "settings.notificationsOffMessage": "Salli FeedWellin ilmoitukset Androidin asetuksissa, niin saat lukumuistutuksen.",
+  "settings.openAndroidSettings": "Avaa asetukset",
   "settings.articleAgeFilter": "Artikkelien ikäsuodatin",
   "settings.articleAgeFilterNoLimitDesc": "Ei rajaa – näytä kaikki artikkelit",
   "settings.articleAgeFilterDesc": "Näytä vain artikkelit ajalta: {period}",
@@ -727,4 +730,9 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   "whatsNew.widgetTapTitle": "Artikkelit widgetistä",
   "whatsNew.widgetTapBody": "Kun napautat artikkelia widgetissä, se avautuu nyt myös silloin, kun Android on sulkenut FeedWellin taustalla. Aiemmin FeedWell avautui ilman artikkelia.",
+  // 1.24.1: the buttons at the top fit every screen
+  "whatsNew.barTitle": "Painikkeet mahtuvat aina",
+  "whatsNew.barBody": "Sivun yläreunan painikkeet mahtuvat nyt kaikille näytöille ja kaikilla tekstikoilla. Aiemmin ne kaikki saattoivat kadota Syötteistä joissakin kapeanäyttöisissä puhelimissa, jopa Lisää.",
+  "whatsNew.askOnceTitle": "Vain yksi kysymys ilmoituksista",
+  "whatsNew.askOnceBody": "FeedWell kysyy nyt vain kerran, saako se lähettää sinulle ilmoituksia. Jos et aiemmin sallinut niitä Android 13:ssa tai uudemmassa, se kysyi uudelleen loputtomasti, eikä sitä voinut käyttää.",
 };

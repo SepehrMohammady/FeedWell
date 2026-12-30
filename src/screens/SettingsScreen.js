@@ -30,6 +30,8 @@ import { useTheme, makeStyles, COLOR_THEMES } from '../context/ThemeContext';
 import { useUi, ListCard, SectionTitle, Segmented, ThemedSwitch } from '../theme/ui';
 import { FONT, TYPE, RADIUS, titleSpacing } from '../theme/type';
 import { useAppSettings } from '../context/AppSettingsContext';
+import { useReadingReminder } from '../hooks/useReadingReminder';
+import { openNotificationSettings } from '../utils/notificationService';
 import { useTranslation } from '../context/LanguageContext';
 import { APP_LANGUAGES, getAppLanguage } from '../i18n/appLanguages';
 import { tStatic } from '../i18n';
@@ -196,7 +198,7 @@ let pendingNotice = null;
 
 export default function SettingsScreen({ navigation }) {
   const { theme, isDarkMode, themeMode, setThemeMode, paletteIndex, setPalette, accentIndex, setAccent, amoledBlack, toggleAmoledBlack } = useTheme();
-  const { showImages, autoRefresh, showBookmarkIndicators, skipArticleView, showReadingPositionInFeeds, allowRotation, speechRate, readerHeaderActions, reduceMotion, readingReminder, updateShowImages, updateAutoRefresh, updateShowBookmarkIndicators, updateSkipArticleView, updateShowReadingPositionInFeeds, updateAllowRotation, updateSpeechRate, updateReaderHeaderActions, updateReduceMotion, updateReadingReminder, maxArticleAge, updateMaxArticleAge, autoScrollEnabled, autoScrollDelay, autoScrollSpeed, updateAutoScrollEnabled, updateAutoScrollDelay, updateAutoScrollSpeed, keepAwakeEnabled, updateKeepAwakeEnabled, autoTranslate, updateAutoTranslate } = useAppSettings();
+  const { showImages, autoRefresh, showBookmarkIndicators, skipArticleView, showReadingPositionInFeeds, allowRotation, speechRate, readerHeaderActions, reduceMotion, updateShowImages, updateAutoRefresh, updateShowBookmarkIndicators, updateSkipArticleView, updateShowReadingPositionInFeeds, updateAllowRotation, updateSpeechRate, updateReaderHeaderActions, updateReduceMotion, maxArticleAge, updateMaxArticleAge, autoScrollEnabled, autoScrollDelay, autoScrollSpeed, updateAutoScrollEnabled, updateAutoScrollDelay, updateAutoScrollSpeed, keepAwakeEnabled, updateKeepAwakeEnabled, autoTranslate, updateAutoTranslate } = useAppSettings();
   const { feedRegionUserSet, updateFeedRegion, translationTargetUserSet, markTranslationTargetUserSet, readingFont, updateReadingFont, motionCuesStyle, updateMotionCuesStyle } = useAppSettings();
   const { widgetSource, widgetFeedUrl, updateWidgetSource, updateWidgetFeedUrl, dimReadArticles, updateDimReadArticles, swipeRightAction, swipeLeftAction, updateSwipeRightAction, updateSwipeLeftAction } = useAppSettings();
   const { feeds, addFeeds } = useFeed();
@@ -284,6 +286,16 @@ export default function SettingsScreen({ navigation }) {
   const [showAutoScrollDelayPicker, setShowAutoScrollDelayPicker] = useState(false);
   const [showFontPicker, setShowFontPicker] = useState(false);
   const [alertConfig, setAlertConfig] = useState({ visible: false, title: '', message: '', buttons: [] });
+  const [reminderOn, changeReminder] = useReadingReminder(() => setAlertConfig({
+    visible: true,
+    title: t('settings.notificationsOffTitle'),
+    message: t('settings.notificationsOffMessage'),
+    icon: 'notifications-off-outline',
+    buttons: [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('settings.openAndroidSettings'), onPress: openNotificationSettings },
+    ],
+  }));
   // Data: busy while a file is made or read; the automatic backup's state;
   // Restore's sheet of automatic backups
   const [busy, setBusy] = useState(false);
@@ -1384,8 +1396,8 @@ export default function SettingsScreen({ navigation }) {
         <SettingItem
           findId="reminder"
           title={t('settings.readingReminder')}
-          description={readingReminder ? t('settings.readingReminderOnDesc') : t('settings.readingReminderOffDesc')}
-          rightElement={<ThemedSwitch value={readingReminder} onValueChange={updateReadingReminder} />}
+          description={reminderOn ? t('settings.readingReminderOnDesc') : t('settings.readingReminderOffDesc')}
+          rightElement={<ThemedSwitch value={reminderOn} onValueChange={changeReminder} />}
         />
       </ListCard>
 

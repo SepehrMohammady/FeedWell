@@ -357,6 +357,9 @@ export default {
   "settings.readingReminder": "Memento pentru lectură",
   "settings.readingReminderOnDesc": "Primești o notificare dacă nu ai mai citit de ceva vreme",
   "settings.readingReminderOffDesc": "Fără memento-uri pentru lectură",
+  "settings.notificationsOffTitle": "Notificările sunt dezactivate",
+  "settings.notificationsOffMessage": "Ca să primești mementoul pentru lectură, permite notificările FeedWell în setările Android.",
+  "settings.openAndroidSettings": "Deschide setările",
   "settings.articleAgeFilter": "Filtru după vechimea articolelor",
   "settings.articleAgeFilterNoLimitDesc": "Fără limită — afișează toate articolele",
   "settings.articleAgeFilterDesc": "Afișează doar articolele mai noi de {period}",
@@ -736,4 +739,9 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   "whatsNew.widgetTapTitle": "Articole din widget",
   "whatsNew.widgetTapBody": "Când atingi un articol în widget, acesta se deschide acum chiar dacă Android a închis FeedWell în fundal. Înainte, FeedWell se deschidea fără articol.",
+  // 1.24.1: the buttons at the top fit every screen
+  "whatsNew.barTitle": "Butoane care încap mereu",
+  "whatsNew.barBody": "Butoanele din partea de sus a unei pagini încap acum pe orice ecran și la orice dimensiune a textului. Înainte, pe unele telefoane cu ecran îngust, puteau dispărea toate din Fluxuri, chiar și Adaugă.",
+  "whatsNew.askOnceTitle": "O singură întrebare despre notificări",
+  "whatsNew.askOnceBody": "FeedWell întreabă acum o singură dată dacă îți poate trimite notificări. Înainte, dacă refuzai pe Android 13 sau mai nou, întreba la nesfârșit și nu putea fi folosit.",
 };

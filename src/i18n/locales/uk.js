@@ -357,6 +357,9 @@ export default {
   "settings.readingReminder": "Нагадування про читання",
   "settings.readingReminderOnDesc": "Отримувати сповіщення, якщо ви давно не читали",
   "settings.readingReminderOffDesc": "Без нагадувань про читання",
+  "settings.notificationsOffTitle": "Сповіщення вимкнено",
+  "settings.notificationsOffMessage": "Щоб отримувати нагадування про читання, дозвольте сповіщення FeedWell у налаштуваннях Android.",
+  "settings.openAndroidSettings": "Відкрити налаштування",
   "settings.articleAgeFilter": "Фільтр за віком статей",
   "settings.articleAgeFilterNoLimitDesc": "Без обмежень — показувати всі статті",
   "settings.articleAgeFilterDesc": "Показувати лише статті за період: {period}",
@@ -738,4 +741,9 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   "whatsNew.widgetTapTitle": "Статті з віджета",
   "whatsNew.widgetTapBody": "Стаття, яку ви натиснули у віджеті, тепер відкривається, навіть якщо Android закрив FeedWell у фоні. Раніше FeedWell відкривався без неї.",
+  // 1.24.1: the buttons at the top fit every screen
+  "whatsNew.barTitle": "Кнопки, які завжди вміщуються",
+  "whatsNew.barBody": "Кнопки вгорі сторінки тепер вміщуються на будь-якому екрані й за будь-якого розміру тексту. Раніше на деяких телефонах із вузьким екраном усі вони могли зникнути зі Стрічок, навіть кнопка Додати.",
+  "whatsNew.askOnceTitle": "Лише одне запитання про сповіщення",
+  "whatsNew.askOnceBody": "FeedWell тепер лише один раз запитує, чи можна надсилати вам сповіщення. Раніше на Android 13 і новіших після відмови він запитував без кінця, і ним не можна було користуватися.",
 };

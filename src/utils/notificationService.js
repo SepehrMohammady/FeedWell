@@ -1,5 +1,5 @@
 import * as Notifications from 'expo-notifications';
-import { Platform, AppState } from 'react-native';
+import { AppState, Linking, Platform, TurboModuleRegistry } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { tStatic } from '../i18n';
 import { SUPPORTED_LANGUAGES } from '../i18n/appLanguages';
@@ -32,36 +32,78 @@ Notifications.setNotificationHandler({
   }),
 });
 
-/**
- * Request notification permissions (required on Android 13+ and iOS)
- */
-export async function requestNotificationPermissions() {
+/** Whether Android lets FeedWell show notifications. Only looks, never asks. */
+export async function notificationsAllowed() {
   try {
-    const { status: existingStatus } = await Notifications.getPermissionsAsync();
-    if (existingStatus === 'granted') return true;
-
-    // Android 16 (API 36) enforces strict Background Activity Launch (BAL) restrictions.
-    // Requesting permissions while the Activity is not yet visible triggers a BAL block
-    // on Samsung OneUI 8/8.5, which destroys the Activity and appears as a crash.
-    // Only show the permission dialog when the app is confirmed active/foreground.
-    if (AppState.currentState !== 'active') return false;
-
-    const { status } = await Notifications.requestPermissionsAsync();
-    return status === 'granted';
+    return (await Notifications.getPermissionsAsync()).status === 'granted';
   } catch (error) {
-    console.error('Error requesting notification permissions:', error);
+    console.error('Error reading the notification permission:', error);
     return false;
   }
 }
 
+// One question at a time: whoever asks while it's open gets the same answer
+let question = null;
+function askAndroid() {
+  question ??= Notifications.requestPermissionsAsync().finally(() => { question = null; });
+  return question;
+}
+
+// Android remembers a first refusal, and says so here. Expo reports "denied" whether
+// somebody refused or was never asked, with canAskAgain still true after one refusal.
+async function refusedOnce() {
+  const permissions = TurboModuleRegistry.get('PermissionsAndroid');
+  return !!(await permissions?.shouldShowRequestPermissionRationale('android.permission.POST_NOTIFICATIONS'));
+}
+
+// FeedWell asks by itself (Android 13 and newer) only when nobody has been asked yet, and
+// at most once per run. A no is an answer. Asking again after one locked people out: the
+// question is a window of its own, so closing it brings the app back to the front, and
+// every return to the front asked again.
+let looked = false;
+async function askIfNeverAsked() {
+  if (looked || AppState.currentState !== 'active') return;
+  looked = true;
+  const { status, canAskAgain } = await Notifications.getPermissionsAsync();
+  if (status !== 'granted' && canAskAgain && !(await refusedOnce())) await askAndroid();
+}
+
 /**
- * Schedule a reminder notification 24h from now.
- * Cancels any previously scheduled reminder first.
+ * Asks because somebody switched the reminder on. 'blocked' means Android showed no
+ * question (after two refusals, or before Android 13), so only its settings can help.
  */
-export async function scheduleReminderNotification() {
+export async function askForNotifications() {
   try {
-    const hasPermission = await requestNotificationPermissions();
-    if (!hasPermission) return;
+    const before = await Notifications.getPermissionsAsync();
+    if (before.status === 'granted') return 'allowed';
+    const after = await askAndroid();
+    if (after.status === 'granted') return 'allowed';
+    return before.canAskAgain || after.canAskAgain ? 'refused' : 'blocked';
+  } catch (error) {
+    console.error('Error asking for notifications:', error);
+    return 'blocked';
+  }
+}
+
+/** Android's page with FeedWell's notifications, or its page about the app */
+export async function openNotificationSettings() {
+  try {
+    await Linking.sendIntent('android.settings.APP_NOTIFICATION_SETTINGS', [
+      { key: 'android.provider.extra.APP_PACKAGE', value: 'com.feedwell.app' },
+    ]);
+  } catch (error) {
+    Linking.openSettings();
+  }
+}
+
+/**
+ * Schedule a reminder notification 24h from now, if notifications are allowed.
+ * Cancels any previously scheduled reminder first. `ask` is for the start of the app only.
+ */
+export async function scheduleReminderNotification({ ask = false } = {}) {
+  try {
+    if (ask) await askIfNeverAsked();
+    if (!(await notificationsAllowed())) return;
 
     // Cancel previous reminder
     await cancelReminderNotification();

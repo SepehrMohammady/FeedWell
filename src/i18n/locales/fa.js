@@ -313,6 +313,9 @@ export default {
   "settings.readingReminder": "یادآور مطالعه",
   "settings.readingReminderOnDesc": "اگر مدتی مطالعه نکرده باشید به شما اطلاع داده می‌شود",
   "settings.readingReminderOffDesc": "بدون یادآور مطالعه",
+  "settings.notificationsOffTitle": "اعلان‌ها خاموش‌اند",
+  "settings.notificationsOffMessage": "برای دریافت یادآور مطالعه، در تنظیمات اندروید به FeedWell اجازهٔ ارسال اعلان بدهید.",
+  "settings.openAndroidSettings": "باز کردن تنظیمات",
   "settings.autoScroll": "پیمایش خودکار",
   "settings.autoScrollDesc": "پیمایش خودکار فهرست خوراک و خوانشگر پس از مدتی بدون فعالیت",
   "settings.keepAwake": "روشن نگه‌داشتن صفحه",
@@ -682,4 +685,9 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   "whatsNew.widgetTapTitle": "مقاله‌ها از ویجت",
   "whatsNew.widgetTapBody": "حالا وقتی در ویجت روی مقاله‌ای بزنید باز می‌شود، حتی اگر اندروید FeedWell را در پس‌زمینه بسته باشد. قبلاً FeedWell بدون آن مقاله باز می‌شد.",
+  // 1.24.1: the buttons at the top fit every screen
+  "whatsNew.barTitle": "دکمه‌هایی که همیشه جا می‌شوند",
+  "whatsNew.barBody": "حالا دکمه‌های بالای صفحه روی هر نمایشگر و با هر اندازهٔ متن جا می‌شوند. قبلاً در بعضی گوشی‌ها با نمایشگر باریک ممکن بود همهٔ آن‌ها از خوراک‌ها ناپدید شوند، حتی دکمهٔ افزودن.",
+  "whatsNew.askOnceTitle": "فقط یک پرسش دربارهٔ اعلان‌ها",
+  "whatsNew.askOnceBody": "حالا FeedWell فقط یک بار می‌پرسد که آیا می‌تواند برایتان اعلان بفرستد. قبلاً اگر در اندروید ۱۳ یا جدیدتر اجازه نمی‌دادید، پشت سر هم می‌پرسید و نمی‌شد از آن استفاده کرد.",
 };

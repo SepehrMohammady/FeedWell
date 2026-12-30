@@ -357,6 +357,9 @@ export default {
   "settings.readingReminder": "Leseerinnerung",
   "settings.readingReminderOnDesc": "Benachrichtigung erhalten, wenn Sie länger nicht gelesen haben",
   "settings.readingReminderOffDesc": "Keine Leseerinnerungen",
+  "settings.notificationsOffTitle": "Benachrichtigungen sind aus",
+  "settings.notificationsOffMessage": "Erlauben Sie Benachrichtigungen für FeedWell in den Einstellungen von Android, um die Leseerinnerung zu erhalten.",
+  "settings.openAndroidSettings": "Einstellungen öffnen",
   "settings.articleAgeFilter": "Artikelalter-Filter",
   "settings.articleAgeFilterNoLimitDesc": "Keine Begrenzung — alle Artikel anzeigen",
   "settings.articleAgeFilterDesc": "Nur Artikel anzeigen, die nicht älter als {period} sind",
@@ -727,4 +730,9 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   "whatsNew.widgetTapTitle": "Artikel aus dem Widget",
   "whatsNew.widgetTapBody": "Tippen Sie im Widget auf einen Artikel, öffnet er sich jetzt auch dann, wenn Android FeedWell im Hintergrund geschlossen hat. Vorher öffnete sich FeedWell ohne den Artikel.",
+  // 1.24.1: the buttons at the top fit every screen
+  "whatsNew.barTitle": "Schaltflächen, die immer passen",
+  "whatsNew.barBody": "Die Schaltflächen oben auf einer Seite passen jetzt auf jeden Bildschirm und bei jeder Textgröße. Vorher konnten bei Feeds auf manchen Telefonen mit schmalem Bildschirm alle fehlen, sogar Hinzufügen.",
+  "whatsNew.askOnceTitle": "Nur eine Frage zu Benachrichtigungen",
+  "whatsNew.askOnceBody": "FeedWell fragt jetzt nur einmal, ob es Ihnen Benachrichtigungen senden darf. Vorher fragte es ab Android 13 nach einem Nein endlos weiter und ließ sich nicht benutzen.",
 };

@@ -357,6 +357,9 @@ export default {
   "settings.readingReminder": "Läspåminnelse",
   "settings.readingReminderOnDesc": "Få en påminnelse om du inte har läst på ett tag",
   "settings.readingReminderOffDesc": "Inga läspåminnelser",
+  "settings.notificationsOffTitle": "Aviseringar är avstängda",
+  "settings.notificationsOffMessage": "Tillåt aviseringar för FeedWell i Androids inställningar för att få läspåminnelsen.",
+  "settings.openAndroidSettings": "Öppna inställningar",
   "settings.articleAgeFilter": "Filter för artikelålder",
   "settings.articleAgeFilterNoLimitDesc": "Ingen gräns – visa alla artiklar",
   "settings.articleAgeFilterDesc": "Visa bara artiklar från den senaste perioden: {period}",
@@ -727,4 +730,9 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   "whatsNew.widgetTapTitle": "Artiklar från widgeten",
   "whatsNew.widgetTapBody": "När du trycker på en artikel i widgeten öppnas den nu även om Android har stängt FeedWell i bakgrunden. Tidigare öppnades FeedWell utan artikeln.",
+  // 1.24.1: the buttons at the top fit every screen
+  "whatsNew.barTitle": "Knappar som alltid får plats",
+  "whatsNew.barBody": "Knapparna högst upp på en sida får nu plats på alla skärmar och med alla textstorlekar. Tidigare kunde alla försvinna från Flöden på vissa telefoner med smal skärm, även Lägg till.",
+  "whatsNew.askOnceTitle": "Bara en fråga om aviseringar",
+  "whatsNew.askOnceBody": "FeedWell frågar nu bara en gång om appen får skicka aviseringar till dig. Om du tidigare inte tillät dem på Android 13 eller senare frågade appen i det oändliga och gick inte att använda.",
 };

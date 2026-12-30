@@ -21,6 +21,7 @@ import { useAppSettings } from '../context/AppSettingsContext';
 import { parseRSSFeed } from '../utils/rssParser';
 import { filterByArticleAge } from '../utils/articleAge';
 import SafeScreen from '../components/SafeScreen';
+import HeaderButton from '../components/HeaderButton';
 import ArticleImage from '../components/ArticleImage';
 import SaveButton from '../components/SaveButton';
 import ReadingPositionIndicator from '../components/ReadingPositionIndicator';
@@ -1049,20 +1050,8 @@ export default function FeedListScreen({ navigation, route }) {
       <View style={styles.header}>
         {selectionMode ? (
           <View style={styles.headerButtons}>
-            <TouchableOpacity
-              style={styles.headerButton}
-              onPress={selectAllArticles}
-            >
-              <Ionicons name="checkbox" size={20} color={theme.colors.text} />
-              <Text style={styles.headerButtonLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('feedList.selectAll')}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.headerButton}
-              onPress={deselectAllArticles}
-            >
-              <Ionicons name="square-outline" size={20} color={theme.colors.text} />
-              <Text style={styles.headerButtonLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('feedList.selectNone')}</Text>
-            </TouchableOpacity>
+            <HeaderButton icon="checkbox" label={t('feedList.selectAll')} onPress={selectAllArticles} />
+            <HeaderButton icon="square-outline" label={t('feedList.selectNone')} onPress={deselectAllArticles} />
             {(() => {
               // Check if selection contains any unread articles
               const hasUnread = Array.from(selectedArticles).some(id => {
@@ -1081,53 +1070,42 @@ export default function FeedListScreen({ navigation, route }) {
               return (
                 <>
                   {showMarkRead && (
-                    <TouchableOpacity
-                      style={styles.headerButton}
+                    <HeaderButton
+                      icon="mail-open-outline"
+                      label={t('feedList.markReadLabel')}
                       onPress={markSelectedAsRead}
                       disabled={selectedArticles.size === 0 || !hasUnread}
-                    >
-                      <Ionicons name="mail-open-outline" size={20} color={selectedArticles.size === 0 || !hasUnread ? theme.colors.disabled : theme.colors.text} />
-                      <Text style={[styles.headerButtonLabel, { color: selectedArticles.size === 0 || !hasUnread ? theme.colors.disabled : theme.colors.textSecondaryOnWash }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('feedList.markReadLabel')}</Text>
-                    </TouchableOpacity>
+                    />
                   )}
                   {showMarkUnread && (
-                    <TouchableOpacity
-                      style={styles.headerButton}
+                    <HeaderButton
+                      icon="mail-unread-outline"
+                      label={t('feedList.markUnreadLabel')}
                       onPress={markSelectedAsUnread}
                       disabled={selectedArticles.size === 0 || !hasRead}
-                    >
-                      <Ionicons name="mail-unread-outline" size={20} color={selectedArticles.size === 0 || !hasRead ? theme.colors.disabled : theme.colors.text} />
-                      <Text style={[styles.headerButtonLabel, { color: selectedArticles.size === 0 || !hasRead ? theme.colors.disabled : theme.colors.textSecondaryOnWash }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('feedList.markUnreadLabel')}</Text>
-                    </TouchableOpacity>
+                    />
                   )}
                 </>
               );
             })()}
-            <TouchableOpacity
-              style={styles.headerButton}
+            <HeaderButton
+              icon="trash-outline"
+              label={t('common.remove')}
+              color={theme.colors.error}
               onPress={confirmRemoveSelected}
               disabled={selectedArticles.size === 0}
-            >
-              <Ionicons name="trash-outline" size={20} color={selectedArticles.size === 0 ? theme.colors.disabled : theme.colors.error} />
-              <Text style={[styles.headerButtonLabel, { color: selectedArticles.size === 0 ? theme.colors.disabled : theme.colors.textSecondaryOnWash }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('common.remove')}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.headerButton}
-              onPress={toggleSelectionMode}
-            >
-              <Ionicons name="close" size={20} color={theme.colors.text} />
-              <Text style={styles.headerButtonLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('common.cancel')}</Text>
-            </TouchableOpacity>
+            />
+            <HeaderButton icon="close" label={t('common.cancel')} onPress={toggleSelectionMode} />
           </View>
         ) : (
           <View style={styles.headerRightGroup}>
             <TouchableOpacity
               ref={tourFilterRef}
-              style={[styles.filterPill, styles.filterButton, filterCount > 0 && styles.filterButtonOn]}
+              style={[styles.filterButton, filterCount > 0 && styles.filterButtonOn]}
               onPress={() => setFilterSheetVisible(true)}
               accessibilityLabel={t('feedFilter.title')}
             >
-              <Text style={styles.filterButtonText}>{getFilterButtonText()}</Text>
+              <Text style={styles.filterButtonText} numberOfLines={1} adjustsFontSizeToFit>{getFilterButtonText()}</Text>
               {filterCount > 0 && (
                 <View style={styles.filterBadge}>
                   <Text style={styles.filterBadgeText}>{formatNumber(filterCount)}</Text>
@@ -1135,50 +1113,47 @@ export default function FeedListScreen({ navigation, route }) {
               )}
               <Ionicons name="chevron-down" size={14} color={theme.colors.textSecondary} />
             </TouchableOpacity>
-            <View style={styles.headerButtons}>
-              <TouchableOpacity
+            {/* 40 dp for each button to start with. They grow into the room the filter
+                leaves; when it's short, the filter and the buttons both give way. */}
+            <View style={[styles.headerButtons, styles.besideFilter, { flexBasis: 40 * (articleFilter === 'all' ? 5 : 4) }]}>
+              <HeaderButton
+                fill
                 ref={tourSoundsRef}
-                style={styles.headerButton}
+                icon="musical-notes-outline"
+                label={t('feedList.soundsLabel')}
                 onPress={() => openSoundPlaylist(true)}
-              >
-                <Ionicons name="musical-notes-outline" size={20} color={theme.colors.text} />
-                <Text style={styles.headerButtonLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('feedList.soundsLabel')}</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
+              />
+              <HeaderButton
+                fill
                 ref={tourSortRef}
-                style={styles.headerButton}
+                icon={getSortButtonIcon()}
+                label={t('feedList.sortLabel')}
                 onPress={toggleSort}
-              >
-                <Ionicons name={getSortButtonIcon()} size={20} color={theme.colors.text} />
-                <Text style={styles.headerButtonLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('feedList.sortLabel')}</Text>
-              </TouchableOpacity>
+              />
               {articleFilter !== 'read' && (
-                <TouchableOpacity
+                <HeaderButton
+                  fill
                   ref={tourReadAllRef}
-                  style={styles.headerButton}
+                  icon="checkmark-done"
+                  label={t('feedList.readAllLabel')}
                   onPress={handleMarkAllRead}
-                >
-                  <Ionicons name="checkmark-done" size={20} color={theme.colors.text} />
-                  <Text style={styles.headerButtonLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('feedList.readAllLabel')}</Text>
-                </TouchableOpacity>
+                />
               )}
               {articleFilter !== 'unread' && (
-                <TouchableOpacity
-                  style={styles.headerButton}
+                <HeaderButton
+                  fill
+                  icon="mail-unread-outline"
+                  label={t('feedList.unreadAllLabel')}
                   onPress={handleMarkAllUnread}
-                >
-                  <Ionicons name="mail-unread-outline" size={20} color={theme.colors.text} />
-                  <Text style={styles.headerButtonLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('feedList.unreadAllLabel')}</Text>
-                </TouchableOpacity>
+                />
               )}
-              <TouchableOpacity
+              <HeaderButton
+                fill
                 ref={tourAddRef}
-                style={styles.addButton}
+                icon="add"
+                label={t('common.add')}
                 onPress={() => navigation.navigate('AddFeed')}
-              >
-                <Ionicons name="add" size={20} color={theme.colors.text} />
-                <Text style={styles.headerButtonLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('common.add')}</Text>
-              </TouchableOpacity>
+              />
             </View>
           </View>
         )}
@@ -1338,7 +1313,8 @@ const useFeedListStyles = makeStyles(({ colors: c }, isRTL) => {
       flexDirection: row,
       justifyContent: 'space-between',
       alignItems: 'center',
-      paddingHorizontal: 16,
+      paddingLeft: isRTL ? 8 : 16,
+      paddingRight: isRTL ? 16 : 8,
       paddingTop: 8,
       paddingBottom: 4,
     },
@@ -1349,48 +1325,28 @@ const useFeedListStyles = makeStyles(({ colors: c }, isRTL) => {
       writingDirection,
     },
     addButton: {
-      flexShrink: 1,
       alignItems: 'center',
       justifyContent: 'center',
-      paddingHorizontal: 6,
-      paddingVertical: 4,
       minWidth: 44,
       minHeight: 44,
     },
     headerRightGroup: {
+      flex: 1,
       flexDirection: row,
       alignItems: 'center',
-      flex: 1,
-      justifyContent: 'space-between',
       gap: 8,
-    },
-    filterPill: {
-      marginRight: isRTL ? 0 : 8,
-      marginLeft: isRTL ? 8 : 0,
     },
     headerButtons: {
       flexDirection: row,
-      alignItems: 'center',
       flexShrink: 1,
     },
-    headerButton: {
-      flexShrink: 1,
-      alignItems: 'center',
-      justifyContent: 'center',
-      paddingHorizontal: 6,
-      paddingVertical: 4,
-      minWidth: 44,
-      minHeight: 44,
-    },
-    // Straight on the wash, so in the tone that reads on its glows
-    headerButtonLabel: {
-      fontFamily: FONT.medium,
-      fontSize: 10,
-      marginTop: 2,
-      color: c.textSecondaryOnWash,
+    besideFilter: {
+      flexGrow: 1,
+      justifyContent: 'flex-end',
     },
     filterButtonText: {
       ...TYPE.label,
+      flexShrink: 1,
       color: c.text,
     },
     filterButtonOn: {

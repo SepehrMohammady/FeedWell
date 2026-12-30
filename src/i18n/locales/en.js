@@ -359,6 +359,9 @@ export default {
   'settings.readingReminder': 'Reading Reminder',
   'settings.readingReminderOnDesc': "Get notified if you haven't read in a while",
   'settings.readingReminderOffDesc': 'No reading reminders',
+  'settings.notificationsOffTitle': 'Notifications are off',
+  'settings.notificationsOffMessage': "Allow notifications for FeedWell in Android's settings to get the reading reminder.",
+  'settings.openAndroidSettings': 'Open Settings',
   'settings.articleAgeFilter': 'Article Age Filter',
   'settings.articleAgeFilterNoLimitDesc': 'No limit — show all articles',
   'settings.articleAgeFilterDesc': 'Hide articles older than {period}',
@@ -729,4 +732,10 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   'whatsNew.widgetTapTitle': 'Articles from the widget',
   'whatsNew.widgetTapBody': 'A tap on an article in the widget now opens it even when Android has closed FeedWell in the background. Before, FeedWell opened without the article.',
+  // 1.24.1: the buttons at the top fit every screen
+  'whatsNew.barTitle': 'Buttons that always fit',
+  'whatsNew.barBody': 'The buttons at the top of a page now fit every screen and text size. Before, on some phones with a narrow screen, Feeds could lose all of them, even Add.',
+  // 1.24.1: FeedWell asks for notifications once, and a no is an answer
+  'whatsNew.askOnceTitle': 'Only one question about notifications',
+  'whatsNew.askOnceBody': "FeedWell now asks only once whether it may send you notifications. Before, if you didn't allow them on Android 13 or newer, it asked without end and couldn't be used.",
 };

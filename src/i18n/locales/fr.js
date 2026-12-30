@@ -357,6 +357,9 @@ export default {
   "settings.readingReminder": "Rappel de lecture",
   "settings.readingReminderOnDesc": "Recevez une notification si vous n'avez pas lu depuis un moment",
   "settings.readingReminderOffDesc": "Aucun rappel de lecture",
+  "settings.notificationsOffTitle": "Les notifications sont désactivées",
+  "settings.notificationsOffMessage": "Pour recevoir le rappel de lecture, autorisez les notifications de FeedWell dans les paramètres d'Android.",
+  "settings.openAndroidSettings": "Ouvrir les paramètres",
   "settings.articleAgeFilter": "Filtre d'ancienneté des articles",
   "settings.articleAgeFilterNoLimitDesc": "Aucune limite — afficher tous les articles",
   "settings.articleAgeFilterDesc": "Masquer les articles de plus de {period}",
@@ -727,4 +730,9 @@ export default {
   // 1.24.0: an article tapped in the widget opens after Android closed the app
   "whatsNew.widgetTapTitle": "Les articles depuis le widget",
   "whatsNew.widgetTapBody": "Un article touché dans le widget s'ouvre maintenant même si Android a fermé FeedWell en arrière-plan. Avant, FeedWell s'ouvrait sans l'article.",
+  // 1.24.1: the buttons at the top fit every screen
+  "whatsNew.barTitle": "Des boutons toujours à leur place",
+  "whatsNew.barBody": "Les boutons en haut d'une page tiennent maintenant sur tous les écrans et à toutes les tailles de texte. Avant, sur certains téléphones à écran étroit, ils pouvaient tous disparaître de Flux, même Ajouter.",
+  "whatsNew.askOnceTitle": "Une seule question sur les notifications",
+  "whatsNew.askOnceBody": "FeedWell ne demande plus qu'une seule fois s'il peut vous envoyer des notifications. Avant, après un refus sur Android 13 ou une version plus récente, il redemandait sans fin et devenait inutilisable.",
 };
