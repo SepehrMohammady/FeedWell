@@ -738,4 +738,7 @@ export default {
   // 1.24.2: Add Feed asks the site and no relay
   "whatsNew.directTitle": "Rechtstreeks van de site",
   "whatsNew.directBody": "Als je een feed toevoegt, vraagt FeedWell alleen de site zelf. De openbare relaydiensten werken niet meer.",
+  // 1.24.2: the phone's language until one is picked
+  "whatsNew.deviceLanguageTitle": "In de taal van je apparaat",
+  "whatsNew.deviceLanguageBody": "Als je nooit een taal hebt gekozen, gebruikt FeedWell nu die van je apparaat, ook voor vertalingen. Je kunt die wijzigen onder Instellingen › Weergave.",
 };

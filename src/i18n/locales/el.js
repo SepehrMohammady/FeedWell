@@ -738,4 +738,7 @@ export default {
   // 1.24.2: Add Feed asks the site and no relay
   "whatsNew.directTitle": "Απευθείας από τον ιστότοπο",
   "whatsNew.directBody": "Για μια νέα ροή το FeedWell ρωτά μόνο τον ίδιο τον ιστότοπο, όχι πια υπηρεσίες αναμετάδοσης.",
+  // 1.24.2: the phone's language until one is picked
+  "whatsNew.deviceLanguageTitle": "Στη γλώσσα της συσκευής σας",
+  "whatsNew.deviceLanguageBody": "Αν δεν έχετε επιλέξει ποτέ γλώσσα, το FeedWell χρησιμοποιεί τώρα τη γλώσσα της συσκευής σας, και στις μεταφράσεις. Μπορείτε να την αλλάξετε στις Ρυθμίσεις › Εμφάνιση.",
 };

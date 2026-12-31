@@ -729,4 +729,7 @@ export default {
   // 1.24.2: Add Feed asks the site and no relay
   "whatsNew.directTitle": "Langsung dari situsnya",
   "whatsNew.directBody": "Saat menambah feed, FeedWell kini hanya menghubungi situsnya, bukan layanan relay.",
+  // 1.24.2: the phone's language until one is picked
+  "whatsNew.deviceLanguageTitle": "Dalam bahasa perangkat Anda",
+  "whatsNew.deviceLanguageBody": "Jika Anda belum pernah memilih bahasa, FeedWell kini memakai bahasa perangkat Anda, juga untuk terjemahan. Anda bisa mengubahnya di Pengaturan › Tampilan.",
 };

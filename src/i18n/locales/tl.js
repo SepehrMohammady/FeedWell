@@ -738,4 +738,7 @@ export default {
   // 1.24.2: Add Feed asks the site and no relay
   "whatsNew.directTitle": "Diretso mula sa site",
   "whatsNew.directBody": "Kapag nagdagdag ka ng feed, ang site lang ang tinatanong ng FeedWell, hindi na mga relay.",
+  // 1.24.2: the phone's language until one is picked
+  "whatsNew.deviceLanguageTitle": "Sa wika ng device mo",
+  "whatsNew.deviceLanguageBody": "Kung hindi ka pa nakapili ng wika, ginagamit na ngayon ng FeedWell ang wika ng device mo, pati sa pagsasalin. Mapapalitan mo ito sa Mga Setting › Hitsura.",
 };

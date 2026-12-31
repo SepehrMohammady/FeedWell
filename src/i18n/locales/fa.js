@@ -693,4 +693,7 @@ export default {
   // 1.24.2: Add Feed asks the site and no relay
   "whatsNew.directTitle": "مستقیم از خود سایت",
   "whatsNew.directBody": "هنگام افزودن خوراک، FeedWell حالا فقط سراغ خود سایت می‌رود. سرویس‌های رلهٔ عمومی که قبلاً امتحان می‌کرد از کار افتاده‌اند.",
+  // 1.24.2: the phone's language until one is picked
+  "whatsNew.deviceLanguageTitle": "به زبان دستگاه شما",
+  "whatsNew.deviceLanguageBody": "اگر تا حالا زبانی انتخاب نکرده‌اید، FeedWell از این به بعد زبان دستگاه شما را به کار می‌برد، برای ترجمه هم. می‌توانید آن را در تنظیمات › ظاهر عوض کنید.",
 };

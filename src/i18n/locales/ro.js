@@ -747,4 +747,7 @@ export default {
   // 1.24.2: Add Feed asks the site and no relay
   "whatsNew.directTitle": "Direct de pe site",
   "whatsNew.directBody": "Când adaugi un flux, FeedWell întreabă acum doar site-ul. Serviciile publice de retransmitere nu mai funcționează.",
+  // 1.24.2: the phone's language until one is picked
+  "whatsNew.deviceLanguageTitle": "În limba dispozitivului tău",
+  "whatsNew.deviceLanguageBody": "Dacă nu ai ales niciodată o limbă, FeedWell o folosește acum pe cea a dispozitivului tău, și pentru traduceri. O poți schimba în Setări › Aspect.",
 };

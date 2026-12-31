@@ -768,4 +768,7 @@ export default {
   // 1.24.2: Add Feed asks the site and no relay
   "whatsNew.directTitle": "من الموقع مباشرةً",
   "whatsNew.directBody": "عند إضافة خلاصة، يتصل FeedWell الآن بالموقع نفسه فقط. أما خدمات الترحيل العامة التي كان يجربها فقد توقفت عن العمل.",
+  // 1.24.2: the phone's language until one is picked
+  "whatsNew.deviceLanguageTitle": "بلغة جهازك",
+  "whatsNew.deviceLanguageBody": "إن لم تختر لغة من قبل، يستخدم FeedWell الآن لغة جهازك، وفي الترجمة أيضًا. يمكنك تغييرها من الإعدادات › المظهر.",
 };

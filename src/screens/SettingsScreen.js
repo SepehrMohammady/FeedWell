@@ -359,6 +359,10 @@ export default function SettingsScreen({ navigation }) {
     if (!translationTargetUserSet && code !== 'en') {
       setTargetLangCode(code);
       await saveTargetLanguage(code);
+    } else {
+      // Back to English, on a phone in another language: English translations
+      // too, unless a language for them is saved
+      setTargetLangCode(await loadTargetLanguage());
     }
   };
 
@@ -571,7 +575,7 @@ export default function SettingsScreen({ navigation }) {
   }, [page, refreshAutoBackup]);
 
   // With the time: the automatic backups of one day differ only in it. Latin
-  // digits, which formatNumber writes in the language's own (Persian in Farsi,
+  // digits, which formatNumber writes in the language's own (Farsi's in Farsi,
   // Arabic-Indic in Arabic).
   const formatBackupDate = (iso) => formatLocalizedDate(iso, language, formatNumber, {
     withYear: true,

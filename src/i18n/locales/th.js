@@ -684,4 +684,7 @@ export default {
   // 1.24.2: Add Feed asks the site and no relay
   "whatsNew.directTitle": "จากเว็บไซต์โดยตรง",
   "whatsNew.directBody": "เมื่อเพิ่มฟีด ตอนนี้ FeedWell จะติดต่อเฉพาะเว็บไซต์นั้นโดยตรง บริการรีเลย์สาธารณะที่เคยลองใช้หยุดทำงานแล้ว",
+  // 1.24.2: the phone's language until one is picked
+  "whatsNew.deviceLanguageTitle": "ในภาษาของอุปกรณ์คุณ",
+  "whatsNew.deviceLanguageBody": "หากคุณไม่เคยเลือกภาษา ตอนนี้ FeedWell จะใช้ภาษาของอุปกรณ์คุณ รวมถึงการแปลด้วย เปลี่ยนได้ใน การตั้งค่า › รูปลักษณ์",
 };

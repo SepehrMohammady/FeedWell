@@ -704,4 +704,7 @@ export default {
   // 1.24.2: Add Feed asks the site and no relay
   "whatsNew.directTitle": "Prosto ze strony",
   "whatsNew.directBody": "Przy dodawaniu kanału FeedWell pyta teraz tylko samą stronę. Publiczne usługi pośredniczące, z których korzystał, przestały działać.",
+  // 1.24.2: the phone's language until one is picked
+  "whatsNew.deviceLanguageTitle": "W języku Twojego urządzenia",
+  "whatsNew.deviceLanguageBody": "Jeśli nigdy nie wybrano języka, FeedWell używa teraz języka Twojego urządzenia, także do tłumaczeń. Możesz go zmienić w Ustawienia › Wygląd.",
 };

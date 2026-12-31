@@ -738,4 +738,7 @@ export default {
   // 1.24.2: Add Feed asks the site and no relay
   "whatsNew.directTitle": "Directement depuis le site",
   "whatsNew.directBody": "À l'ajout d'un flux, FeedWell n'interroge que le site, plus aucun service relais.",
+  // 1.24.2: the phone's language until one is picked
+  "whatsNew.deviceLanguageTitle": "Dans la langue de votre appareil",
+  "whatsNew.deviceLanguageBody": "Si vous n'avez jamais choisi de langue, FeedWell utilise maintenant celle de votre appareil, y compris pour les traductions. Vous pouvez la changer dans Réglages › Apparence.",
 };

@@ -4,7 +4,8 @@
 
 import FastTranslator from 'fast-mlkit-translate-text';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Platform, NativeModules } from 'react-native';
+import { APP_LANGUAGE_KEY } from '../context/LanguageContext';
+import { phoneLanguage } from '../i18n/phoneLanguage';
 
 // Storage keys
 const TARGET_LANGUAGE_KEY = 'feedwell_translation_target_language';
@@ -376,16 +377,10 @@ export async function loadTargetLanguage() {
   try {
     const saved = await AsyncStorage.getItem(TARGET_LANGUAGE_KEY);
     if (saved) return saved;
-    // First use: detect device language
-    let deviceLang = 'en';
-    try {
-      const locale = Platform.OS === 'ios'
-        ? (NativeModules.SettingsManager?.settings?.AppleLocale || NativeModules.SettingsManager?.settings?.AppleLanguages?.[0] || 'en')
-        : NativeModules.I18nManager?.localeIdentifier || 'en';
-      deviceLang = normalizeLanguageCode(locale.split(/[-_]/)[0].toLowerCase());
-    } catch (e) { /* ignore */ }
-    // Only use if it's a supported language
-    return CODE_TO_MLKIT[deviceLang] ? deviceLang : 'en';
+    // None picked yet: the language picked for the app, or else the phone's,
+    // which may be one FeedWell translates into but doesn't speak itself
+    const code = (await AsyncStorage.getItem(APP_LANGUAGE_KEY)) || phoneLanguage();
+    return CODE_TO_MLKIT[code] ? code : 'en';
   }
   catch (error) { console.error('Error loading target language:', error); return 'en'; }
 }

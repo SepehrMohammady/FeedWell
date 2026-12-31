@@ -749,4 +749,7 @@ export default {
   // 1.24.2: Add Feed asks the site and no relay
   "whatsNew.directTitle": "Напрямую с сайта",
   "whatsNew.directBody": "При добавлении ленты FeedWell теперь обращается только к самому сайту. Публичные сервисы-посредники больше не работают.",
+  // 1.24.2: the phone's language until one is picked
+  "whatsNew.deviceLanguageTitle": "На языке вашего устройства",
+  "whatsNew.deviceLanguageBody": "Если вы ни разу не выбирали язык, FeedWell теперь использует язык вашего устройства, в том числе для перевода. Его можно сменить в разделе Настройки › Внешний вид.",
 };

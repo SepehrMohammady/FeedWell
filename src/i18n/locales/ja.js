@@ -729,4 +729,7 @@ export default {
   // 1.24.2: Add Feed asks the site and no relay
   "whatsNew.directTitle": "サイトから直接",
   "whatsNew.directBody": "フィードを追加するときに FeedWell がアクセスするのは、そのサイトだけになりました。以前使っていた公開中継サービスは、もう動いていません。",
+  // 1.24.2: the phone's language until one is picked
+  "whatsNew.deviceLanguageTitle": "端末の言語で表示",
+  "whatsNew.deviceLanguageBody": "言語を選んだことがない場合、FeedWell は端末の言語を使うようになりました。翻訳先も同じ言語になります。設定 › 外観 で変更できます。",
 };

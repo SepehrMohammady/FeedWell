@@ -7,6 +7,7 @@ export const WHATS_NEW_RELEASES = [
     // With the news of 1.24.0 and 1.24.1, which never went out to users
     version: '1.24.2',
     items: [
+      { icon: 'language', title: 'whatsNew.deviceLanguageTitle', body: 'whatsNew.deviceLanguageBody' },
       { icon: 'phone-portrait', title: 'whatsNew.startTitle', body: 'whatsNew.startBody' },
       { icon: 'home', title: 'whatsNew.homeLogoTitle', body: 'whatsNew.homeLogoBody' },
       { icon: 'apps', title: 'whatsNew.widgetTapTitle', body: 'whatsNew.widgetTapBody' },

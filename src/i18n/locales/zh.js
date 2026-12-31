@@ -684,4 +684,7 @@ export default {
   // 1.24.2: Add Feed asks the site and no relay
   "whatsNew.directTitle": "直接访问网站",
   "whatsNew.directBody": "添加订阅源时，FeedWell 现在只访问该网站本身。以前使用的公共中转服务已经停止运行。",
+  // 1.24.2: the phone's language until one is picked
+  "whatsNew.deviceLanguageTitle": "使用您设备的语言",
+  "whatsNew.deviceLanguageBody": "如果您从未选择过语言，FeedWell 现在会使用您设备的语言，翻译也是如此。可在 设置 › 外观 中更改。",
 };

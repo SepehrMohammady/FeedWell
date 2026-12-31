@@ -729,4 +729,7 @@ export default {
   // 1.24.2: Add Feed asks the site and no relay
   "whatsNew.directTitle": "Trực tiếp từ trang web",
   "whatsNew.directBody": "Khi bạn thêm nguồn cấp, FeedWell giờ chỉ hỏi chính trang web đó. Các dịch vụ chuyển tiếp công khai đã ngừng hoạt động.",
+  // 1.24.2: the phone's language until one is picked
+  "whatsNew.deviceLanguageTitle": "Theo ngôn ngữ của thiết bị",
+  "whatsNew.deviceLanguageBody": "Nếu bạn chưa từng chọn ngôn ngữ, FeedWell giờ dùng ngôn ngữ của thiết bị, cả khi dịch. Bạn có thể đổi trong Cài đặt › Giao diện.",
 };

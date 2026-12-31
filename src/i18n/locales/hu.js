@@ -738,4 +738,7 @@ export default {
   // 1.24.2: Add Feed asks the site and no relay
   "whatsNew.directTitle": "Közvetlenül a webhelyről",
   "whatsNew.directBody": "Forrás hozzáadásakor a FeedWell már csak magát a webhelyet kérdezi, közvetítőszolgáltatást nem.",
+  // 1.24.2: the phone's language until one is picked
+  "whatsNew.deviceLanguageTitle": "Az eszközöd nyelvén",
+  "whatsNew.deviceLanguageBody": "Ha még sosem választottál nyelvet, a FeedWell mostantól az eszközödét használja, a fordításhoz is. A Beállítások › Megjelenés alatt módosíthatod.",
 };

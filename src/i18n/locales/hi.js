@@ -713,4 +713,7 @@ export default {
   // 1.24.2: Add Feed asks the site and no relay
   "whatsNew.directTitle": "सीधे साइट से",
   "whatsNew.directBody": "फ़ीड जोड़ते समय FeedWell अब सिर्फ़ उसी साइट से पूछता है। पहले आज़माई जाने वाली सार्वजनिक रिले सेवाएँ बंद हो चुकी हैं।",
+  // 1.24.2: the phone's language until one is picked
+  "whatsNew.deviceLanguageTitle": "आपके डिवाइस की भाषा में",
+  "whatsNew.deviceLanguageBody": "अगर आपने कभी कोई भाषा नहीं चुनी, तो FeedWell अब आपके डिवाइस की भाषा इस्तेमाल करता है, अनुवाद के लिए भी। इसे सेटिंग्स › दिखावट में बदला जा सकता है।",
 };

@@ -748,4 +748,7 @@ export default {
   // 1.24.2: Add Feed asks the site and no relay
   "whatsNew.directTitle": "ישירות מהאתר",
   "whatsNew.directBody": "בהוספת פיד, FeedWell פונה עכשיו רק לאתר עצמו. שירותי הממסר הציבוריים שהיא ניסתה קודם הפסיקו לפעול.",
+  // 1.24.2: the phone's language until one is picked
+  "whatsNew.deviceLanguageTitle": "בשפה של המכשיר",
+  "whatsNew.deviceLanguageBody": "אם אף פעם לא נבחרה שפה, FeedWell משתמשת עכשיו בשפה של המכשיר, גם בתרגומים. אפשר לשנות אותה בהגדרות › מראה.",
 };

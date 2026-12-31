@@ -747,4 +747,7 @@ export default {
   // 1.24.2: Add Feed asks the site and no relay
   "whatsNew.directTitle": "Přímo z webu",
   "whatsNew.directBody": "Při přidávání kanálu se FeedWell teď obrací jen na samotný web. Veřejné zprostředkující služby, které dřív zkoušel, přestaly fungovat.",
+  // 1.24.2: the phone's language until one is picked
+  "whatsNew.deviceLanguageTitle": "V jazyce vašeho zařízení",
+  "whatsNew.deviceLanguageBody": "Pokud jste si jazyk nikdy nevybrali, FeedWell teď používá jazyk vašeho zařízení, i pro překlady. Změníte ho v Nastavení › Vzhled.",
 };

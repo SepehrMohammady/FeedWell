@@ -51,7 +51,7 @@ FeedWell follows the sites you choose through their RSS or Atom feeds and gather
 - Customize Home: choose which sections Home shows and in what order.
 - Home screen widget: a list or one article at a time, with a play button that moves on to the next article by itself. It can show all, unread or saved articles, from every feed or from one.
 - Look: system, light or dark, a main color and an accent color, and AMOLED black.
-- Languages: the app speaks many languages, including right-to-left Arabic, Farsi and Hebrew, and dates and numbers follow the language you pick.
+- Languages: the app speaks many languages, including right-to-left Arabic, Farsi and Hebrew. It starts in your phone's language until you pick another one, and dates and numbers follow it.
 
 ### Your data
 

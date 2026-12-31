@@ -738,4 +738,7 @@ export default {
   // 1.24.2: Add Feed asks the site and no relay
   "whatsNew.directTitle": "Moja kwa moja kutoka kwenye tovuti",
   "whatsNew.directBody": "Unapoongeza mpasho, FeedWell sasa huuliza tovuti yenyewe tu. Huduma za umma za kupitisha maombi hazifanyi kazi tena.",
+  // 1.24.2: the phone's language until one is picked
+  "whatsNew.deviceLanguageTitle": "Kwa lugha ya kifaa chako",
+  "whatsNew.deviceLanguageBody": "Ikiwa hujawahi kuchagua lugha, FeedWell sasa hutumia ya kifaa chako, hata kwa tafsiri. Unaweza kuibadilisha katika Mipangilio › Muonekano.",
 };

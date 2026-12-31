@@ -738,4 +738,7 @@ export default {
   // 1.24.2: Add Feed asks the site and no relay
   "whatsNew.directTitle": "Direkte fra hjemmesiden",
   "whatsNew.directBody": "Når du tilføjer et feed, spørger FeedWell nu kun selve hjemmesiden. De offentlige relætjenester fra før virker ikke længere.",
+  // 1.24.2: the phone's language until one is picked
+  "whatsNew.deviceLanguageTitle": "På din enheds sprog",
+  "whatsNew.deviceLanguageBody": "Hvis du aldrig har valgt et sprog, bruger FeedWell nu din enheds, også til oversættelser. Du kan ændre det under Indstillinger › Udseende.",
 };

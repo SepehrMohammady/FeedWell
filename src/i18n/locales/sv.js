@@ -738,4 +738,7 @@ export default {
   // 1.24.2: Add Feed asks the site and no relay
   "whatsNew.directTitle": "Direkt från webbplatsen",
   "whatsNew.directBody": "När du lägger till ett flöde frågar FeedWell bara webbplatsen. Offentliga relätjänster fungerar inte längre.",
+  // 1.24.2: the phone's language until one is picked
+  "whatsNew.deviceLanguageTitle": "På din enhets språk",
+  "whatsNew.deviceLanguageBody": "Om du aldrig har valt ett språk använder FeedWell nu din enhets, även för översättningar. Du kan ändra det under Inställningar › Utseende.",
 };

@@ -693,4 +693,7 @@ export default {
   // 1.24.2: Add Feed asks the site and no relay
   "whatsNew.directTitle": "Doğrudan siteden",
   "whatsNew.directBody": "Akış eklediğinde FeedWell artık yalnızca sitenin kendisine soruyor. Herkese açık aktarma hizmetleri artık çalışmıyor.",
+  // 1.24.2: the phone's language until one is picked
+  "whatsNew.deviceLanguageTitle": "Cihazınızın dilinde",
+  "whatsNew.deviceLanguageBody": "Hiç dil seçmediyseniz FeedWell artık çevirilerde de cihazınızın dilini kullanıyor. Ayarlar › Görünüm bölümünde değiştirebilirsiniz.",
 };

@@ -1,31 +1,16 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
-import { NativeModules, Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { tStatic } from '../i18n';
 import { SUPPORTED_LANGUAGES, RTL_LANGUAGES } from '../i18n/appLanguages';
+import { phoneLanguage } from '../i18n/phoneLanguage';
 import { localDigits } from '../utils/digits';
 
 export const APP_LANGUAGE_KEY = 'appLanguage';
 
-// Android still reports some languages with their pre-ISO-639 Java codes, so a
-// Hebrew device says 'iw' and an Indonesian one says 'in'.
-const LEGACY_LANGUAGE_CODES = { iw: 'he', in: 'id', ji: 'yi', jw: 'jv' };
-
-// Best-effort device language detection without adding a native dependency
-// (mirrors the approach already used in translationService.loadTargetLanguage).
+// The phone's language if FeedWell speaks it, else English
 export function detectDeviceLanguage() {
-  try {
-    const locale = Platform.OS === 'ios'
-      ? (NativeModules.SettingsManager?.settings?.AppleLocale
-        || NativeModules.SettingsManager?.settings?.AppleLanguages?.[0]
-        || 'en')
-      : (NativeModules.I18nManager?.localeIdentifier || 'en');
-    const raw = String(locale).split(/[-_]/)[0].toLowerCase();
-    const code = LEGACY_LANGUAGE_CODES[raw] || raw;
-    return SUPPORTED_LANGUAGES.includes(code) ? code : 'en';
-  } catch (e) {
-    return 'en';
-  }
+  const code = phoneLanguage();
+  return SUPPORTED_LANGUAGES.includes(code) ? code : 'en';
 }
 
 const LanguageContext = createContext(null);
@@ -74,7 +59,7 @@ export function LanguageProvider({ children }) {
   // when every consumer should re-render).
   const t = useCallback((key, vars) => tStatic(key, language, vars), [language]);
 
-  // A number FeedWell writes, in the language's digits (Persian in Farsi,
+  // A number FeedWell writes, in the language's digits (Farsi's own in Farsi,
   // Arabic-Indic in Arabic)
   const formatNumber = useCallback((value) => localDigits(String(value), language), [language]);
 

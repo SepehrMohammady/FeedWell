@@ -741,4 +741,7 @@ export default {
   // 1.24.2: Add Feed asks the site and no relay
   'whatsNew.directTitle': 'Straight from the site',
   'whatsNew.directBody': 'When you add a feed, FeedWell now asks only the site itself. The public relay services it used to try have stopped working.',
+  // 1.24.2: the phone's language until one is picked
+  'whatsNew.deviceLanguageTitle': "In your device's language",
+  'whatsNew.deviceLanguageBody': "If you never chose a language, FeedWell now uses your device's, for translations too. You can change it under Settings › Appearance.",
 };

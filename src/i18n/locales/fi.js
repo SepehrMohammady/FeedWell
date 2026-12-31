@@ -738,4 +738,7 @@ export default {
   // 1.24.2: Add Feed asks the site and no relay
   "whatsNew.directTitle": "Suoraan sivustolta",
   "whatsNew.directBody": "Kun lisäät syötteen, FeedWell kysyy sitä vain sivustolta, ei enää julkisilta välityspalveluilta.",
+  // 1.24.2: the phone's language until one is picked
+  "whatsNew.deviceLanguageTitle": "Laitteesi kielellä",
+  "whatsNew.deviceLanguageBody": "Jos et ole koskaan valinnut kieltä, FeedWell käyttää nyt laitteesi kieltä, myös käännöksissä. Voit vaihtaa sen kohdassa Asetukset › Ulkoasu.",
 };
