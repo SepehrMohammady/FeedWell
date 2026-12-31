@@ -106,6 +106,17 @@ android {
         versionName appVersionName
 
         buildConfigField "String", "REACT_NATIVE_RELEASE_LEVEL", "\"${findProperty('reactNativeReleaseLevel') ?: 'stable'}\""
+        // React Native's prefab headers sit in the Gradle cache under the
+        // builder's home folder, and their __FILE__ ends up in the native
+        // libraries (libappmodules and the codegen libraries): map that folder
+        // to "gradle", so no user name ships in the app.
+        externalNativeBuild {
+            cmake {
+                def gradleHome = gradle.gradleUserHomeDir.absolutePath.replace('\\', '/')
+                cppFlags "-ffile-prefix-map=${gradleHome}=gradle"
+                cFlags "-ffile-prefix-map=${gradleHome}=gradle"
+            }
+        }
     }
     signingConfigs {
         debug {
