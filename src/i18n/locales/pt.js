@@ -486,6 +486,7 @@ export default {
   "settings.privacyDesc": "A SeMo Lab não recolhe nada",
   "settings.sectionMoreApps": "Mais da SeMo Lab",
   "settings.appLedgerWellDesc": "Acompanhe dívidas e créditos pessoais, em várias moedas.",
+  "settings.appMatchWellDesc": "Um jogo match-3 para salvar o planeta.",
   "settings.appThinkWellDesc": "Chat de IA offline. Modelos locais, totalmente privado.",
   "settings.appWeatherWellDesc": "Previsões meteorológicas sem anúncios, com a privacidade em primeiro lugar.",
   "settings.allApps": "Todas as apps da SeMo Lab",
@@ -518,7 +519,6 @@ export default {
   "addFeed.errorNotAccessible404": "O URL do feed não está acessível (erro 404).",
   "addFeed.errorInvalidFormat": "O formato do feed é inválido ou não é suportado.",
   "addFeed.errorTimedOut": "O pedido expirou. O servidor do feed pode estar lento ou indisponível.",
-  "addFeed.errorVerifyUrlTryAgain": "Verifique se o URL do feed está correto e tente novamente.",
   "addFeed.manualAddTip": "Dica: pode tentar adicionar o feed manualmente usando o campo de URL acima.",
   "addFeed.tryManualAdd": "Tentar Adicionar Manualmente",
   "addFeed.removeConfirmWeb": "Remover \"{title}\"?\n\nIsto removerá o feed e todos os seus artigos.",
@@ -736,4 +736,7 @@ export default {
   "whatsNew.barBody": "Os botões no topo de uma página cabem agora em qualquer ecrã e com qualquer tamanho de texto. Antes, em alguns telemóveis de ecrã estreito, podiam desaparecer todos de Feeds, até Adicionar.",
   "whatsNew.askOnceTitle": "Uma só pergunta sobre as notificações",
   "whatsNew.askOnceBody": "O FeedWell pergunta agora uma só vez se pode enviar-lhe notificações. Antes, se não as permitisse no Android 13 ou posterior, a aplicação perguntava sem parar e não se podia usar.",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "Diretamente do site",
+  "whatsNew.directBody": "Ao adicionar um feed, o FeedWell contacta só o próprio site, já não serviços públicos de retransmissão.",
 };

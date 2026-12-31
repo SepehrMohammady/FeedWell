@@ -485,6 +485,7 @@ export default {
   "settings.privacyDesc": "SeMo Lab không thu thập gì cả",
   "settings.sectionMoreApps": "Thêm từ SeMo Lab",
   "settings.appLedgerWellDesc": "Theo dõi các khoản nợ và cho vay cá nhân, hỗ trợ nhiều loại tiền tệ.",
+  "settings.appMatchWellDesc": "Game ghép 3 về việc cứu hành tinh.",
   "settings.appThinkWellDesc": "Trò chuyện AI ngoại tuyến. Mô hình cục bộ, hoàn toàn riêng tư.",
   "settings.appWeatherWellDesc": "Dự báo thời tiết không quảng cáo, ưu tiên quyền riêng tư.",
   "settings.allApps": "Tất cả ứng dụng của SeMo Lab",
@@ -517,7 +518,6 @@ export default {
   "addFeed.errorNotAccessible404": "Không truy cập được URL nguồn cấp (lỗi 404).",
   "addFeed.errorInvalidFormat": "Định dạng nguồn cấp không hợp lệ hoặc không được hỗ trợ.",
   "addFeed.errorTimedOut": "Yêu cầu đã hết thời gian chờ. Máy chủ nguồn cấp có thể đang chậm hoặc không khả dụng.",
-  "addFeed.errorVerifyUrlTryAgain": "Vui lòng kiểm tra lại URL nguồn cấp cho chính xác rồi thử lại.",
   "addFeed.manualAddTip": "Mẹo: Bạn có thể thử thêm nguồn cấp thủ công bằng ô nhập URL ở trên.",
   "addFeed.tryManualAdd": "Thử thêm thủ công",
   "addFeed.removeConfirmWeb": "Gỡ “{title}”?\n\nThao tác này sẽ gỡ nguồn cấp và toàn bộ bài viết của nó.",
@@ -726,4 +726,7 @@ export default {
   "whatsNew.barBody": "Các nút ở đầu trang giờ vừa với mọi màn hình và mọi cỡ chữ. Trước đây, trên một số điện thoại có màn hình hẹp, tất cả các nút trong Nguồn cấp có thể biến mất, kể cả nút Thêm.",
   "whatsNew.askOnceTitle": "Chỉ hỏi một lần về thông báo",
   "whatsNew.askOnceBody": "FeedWell giờ chỉ hỏi một lần xem có được gửi thông báo cho bạn không. Trước đây, nếu bạn không cho phép trên Android 13 trở lên, FeedWell hỏi đi hỏi lại mãi và không thể sử dụng được.",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "Trực tiếp từ trang web",
+  "whatsNew.directBody": "Khi bạn thêm nguồn cấp, FeedWell giờ chỉ hỏi chính trang web đó. Các dịch vụ chuyển tiếp công khai đã ngừng hoạt động.",
 };

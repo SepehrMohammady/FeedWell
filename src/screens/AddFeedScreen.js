@@ -22,7 +22,6 @@ import { useTheme, makeStyles } from '../context/ThemeContext';
 import { useUi, ListCard, SectionTitle } from '../theme/ui';
 import { FONT, TYPE, RADIUS, titleSpacing } from '../theme/type';
 import { parseRSSFeed, isValidRSSUrl, discoverFeedUrl, withWebScheme } from '../utils/rssParser';
-import { parseRSSFeedWithProxy } from '../utils/corsRssParser';
 import { useAppSettings } from '../context/AppSettingsContext';
 import { useTranslation } from '../context/LanguageContext';
 import { FEED_REGIONS, getCuratedFeeds, CURATED_FEEDS } from '../data/curatedFeeds';
@@ -146,8 +145,7 @@ export default function AddFeedScreen({ navigation }) {
       } catch (error) {
         console.log('Regular parser failed, trying discovery:', error?.message || error);
         // The user most likely pasted a website address rather than a feed
-        // address: look up the site's feed the way a browser would. The public
-        // relays come last, only when that finds no other address.
+        // address: look up the site's feed the way a browser would.
         let discovered = null;
         setDiscovering(true);
         try {
@@ -164,12 +162,7 @@ export default function AddFeedScreen({ navigation }) {
           feedUrl = discovered;
           feedData = await parseRSSFeed(feedUrl, maxArticleAge);
         } else {
-          try {
-            feedData = await parseRSSFeedWithProxy(feedUrl);
-          } catch (proxyError) {
-            console.log('The relays failed too:', proxyError.message);
-            throw new Error('Unable to access this feed. Please check the URL or try a different feed.');
-          }
+          throw new Error('Unable to access this feed. Please check the URL or try a different feed.');
         }
       }
       
@@ -211,9 +204,7 @@ export default function AddFeedScreen({ navigation }) {
       const reason = String(error?.message || error || '');
       let errorMessage = t('addFeed.failedToAdd') + ' ';
 
-      if (reason.includes('CORS') || reason.includes('accessible')) {
-        errorMessage += t('addFeed.errorTemporarilyUnavailable') + ' ';
-      } else if (reason.includes('Network')) {
+      if (reason.includes('Network')) {
         errorMessage += t('addFeed.errorCheckConnection') + ' ';
       } else if (reason.includes('Failed to fetch')) {
         errorMessage += t('addFeed.errorInvalidOrUnavailable') + ' ';
@@ -251,20 +242,7 @@ export default function AddFeedScreen({ navigation }) {
             try {
               console.log('Adding categorized feed directly:', feed.name, feed.url);
 
-              // Try primary parser first
-              let feedData;
-              
-              try {
-                feedData = await parseRSSFeed(feed.url, maxArticleAge);
-              } catch (primaryError) {
-                console.log('Primary parser failed, trying CORS proxy:', primaryError.message);
-                try {
-                  feedData = await parseRSSFeedWithProxy(feed.url);
-                } catch (proxyError) {
-                  console.log('CORS proxy parser also failed:', proxyError.message);
-                  throw proxyError;
-                }
-              }
+              const feedData = await parseRSSFeed(feed.url, maxArticleAge);
 
               if (feedData) {
                 console.log('Successfully parsed feed, adding to context...');
@@ -289,29 +267,22 @@ export default function AddFeedScreen({ navigation }) {
               }
             } catch (error) {
               console.error('Error adding categorized feed:', error);
-              console.error('Error details:', {
-                name: error.name,
-                message: error.message,
-                stack: error.stack
-              });
 
+              // What went wrong, in the site's or the phone's own words. The feed library
+              // rejects with a plain string, not an Error, so read the reason either way.
+              const reason = String(error?.message || error || '');
               let errorMessage = t('addFeed.failedToAddNamed', { name: feed.name }) + ' ';
 
-              // More specific error handling
-              if (error.message.includes('Network request failed') || error.message.includes('fetch')) {
-                errorMessage += t('addFeed.errorNetworkConnection');
-              } else if (error.message.includes('CORS') || error.message.includes('accessible')) {
-                errorMessage += t('addFeed.errorTemporarilyUnavailable');
-              } else if (error.message.includes('404') || error.message.includes('Not found')) {
-                errorMessage += t('addFeed.errorNotAccessible404');
-              } else if (error.message.includes('Invalid') || error.message.includes('parse')) {
-                errorMessage += t('addFeed.errorInvalidFormat');
-              } else if (error.message.includes('timeout')) {
+              if (reason.includes('timed out')) {
                 errorMessage += t('addFeed.errorTimedOut');
-              } else if (error.message.includes('Unable to access')) {
-                errorMessage += t('addFeed.unableToAccess');
+              } else if (reason.includes('Network request')) {
+                errorMessage += t('addFeed.errorNetworkConnection');
+              } else if (reason.includes('404')) {
+                errorMessage += t('addFeed.errorNotAccessible404');
+              } else if (reason.includes('parse error') || reason.includes('RSS element')) {
+                errorMessage += t('addFeed.errorInvalidFormat');
               } else {
-                errorMessage += t('addFeed.errorVerifyUrlTryAgain');
+                errorMessage += t('addFeed.errorTemporarilyUnavailable');
               }
 
               // Add troubleshooting tip

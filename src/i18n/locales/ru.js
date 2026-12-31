@@ -485,6 +485,7 @@ export default {
   "settings.privacyDesc": "SeMo Lab ничего не собирает",
   "settings.sectionMoreApps": "Другие приложения SeMo Lab",
   "settings.appLedgerWellDesc": "Учёт личных долгов и займов в разных валютах.",
+  "settings.appMatchWellDesc": "Игра «три в ряд» о спасении планеты.",
   "settings.appThinkWellDesc": "Офлайн-чат с ИИ. Локальные модели, полная приватность.",
   "settings.appWeatherWellDesc": "Прогнозы погоды без рекламы, с заботой о приватности.",
   "settings.allApps": "Все приложения SeMo Lab",
@@ -517,7 +518,6 @@ export default {
   "addFeed.errorNotAccessible404": "URL ленты недоступен (ошибка 404).",
   "addFeed.errorInvalidFormat": "Формат ленты неверный или не поддерживается.",
   "addFeed.errorTimedOut": "Время ожидания истекло. Сервер ленты может быть медленным или недоступным.",
-  "addFeed.errorVerifyUrlTryAgain": "Убедитесь, что URL ленты верен, и попробуйте ещё раз.",
   "addFeed.manualAddTip": "Совет: попробуйте добавить ленту вручную через поле URL выше.",
   "addFeed.tryManualAdd": "Добавить вручную",
   "addFeed.removeConfirmWeb": "Удалить «{title}»?\n\nЛента и все её статьи будут удалены.",
@@ -746,4 +746,7 @@ export default {
   "whatsNew.barBody": "Кнопки вверху страницы теперь помещаются на любом экране и при любом размере текста. Раньше на некоторых телефонах с узким экраном все они могли пропасть из Лент, даже кнопка Добавить.",
   "whatsNew.askOnceTitle": "Только один вопрос об уведомлениях",
   "whatsNew.askOnceBody": "FeedWell теперь спрашивает только один раз, можно ли присылать вам уведомления. Раньше на Android 13 и новее после отказа он спрашивал без конца, и им нельзя было пользоваться.",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "Напрямую с сайта",
+  "whatsNew.directBody": "При добавлении ленты FeedWell теперь обращается только к самому сайту. Публичные сервисы-посредники больше не работают.",
 };

@@ -485,6 +485,7 @@ export default {
   "settings.privacyDesc": "SeMo Lab erfasst nichts",
   "settings.sectionMoreApps": "Mehr von SeMo Lab",
   "settings.appLedgerWellDesc": "Persönliche Schulden und Forderungen im Blick, in mehreren Währungen.",
+  "settings.appMatchWellDesc": "Match-3-Spiel zur Rettung des Planeten.",
   "settings.appThinkWellDesc": "Offline-KI-Chat. Lokale Modelle, vollständig privat.",
   "settings.appWeatherWellDesc": "Werbefreie Wettervorhersagen, Datenschutz zuerst.",
   "settings.allApps": "Alle Apps von SeMo Lab",
@@ -517,7 +518,6 @@ export default {
   "addFeed.errorNotAccessible404": "Die Feed-URL ist nicht erreichbar (Fehler 404).",
   "addFeed.errorInvalidFormat": "Das Feed-Format ist ungültig oder wird nicht unterstützt.",
   "addFeed.errorTimedOut": "Zeitüberschreitung der Anfrage. Der Feed-Server ist möglicherweise langsam oder nicht verfügbar.",
-  "addFeed.errorVerifyUrlTryAgain": "Bitte stellen Sie sicher, dass die Feed-URL korrekt ist, und versuchen Sie es erneut.",
   "addFeed.manualAddTip": "Tipp: Sie können versuchen, den Feed manuell über das URL-Eingabefeld oben hinzuzufügen.",
   "addFeed.tryManualAdd": "Manuell hinzufügen",
   "addFeed.removeConfirmWeb": "„{title}“ entfernen?\n\nDadurch werden der Feed und alle seine Artikel entfernt.",
@@ -735,4 +735,7 @@ export default {
   "whatsNew.barBody": "Die Schaltflächen oben auf einer Seite passen jetzt auf jeden Bildschirm und bei jeder Textgröße. Vorher konnten bei Feeds auf manchen Telefonen mit schmalem Bildschirm alle fehlen, sogar Hinzufügen.",
   "whatsNew.askOnceTitle": "Nur eine Frage zu Benachrichtigungen",
   "whatsNew.askOnceBody": "FeedWell fragt jetzt nur einmal, ob es Ihnen Benachrichtigungen senden darf. Vorher fragte es ab Android 13 nach einem Nein endlos weiter und ließ sich nicht benutzen.",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "Direkt von der Website",
+  "whatsNew.directBody": "Neue Feeds holt FeedWell nur noch von der Website selbst, nicht mehr über öffentliche Relay-Dienste.",
 };

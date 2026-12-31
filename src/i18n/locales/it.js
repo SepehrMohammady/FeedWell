@@ -448,6 +448,7 @@ export default {
   "settings.privacyDesc": "SeMo Lab non raccoglie nulla",
   "settings.sectionMoreApps": "Altre app di SeMo Lab",
   "settings.appLedgerWellDesc": "Tieni traccia di debiti e crediti personali, in più valute.",
+  "settings.appMatchWellDesc": "Un match-3 per salvare il pianeta.",
   "settings.appThinkWellDesc": "Chat IA offline. Modelli locali, completamente privata.",
   "settings.appWeatherWellDesc": "Previsioni meteo senza pubblicità, con la privacy al primo posto.",
   "settings.allApps": "Tutte le app di SeMo Lab",
@@ -478,7 +479,6 @@ export default {
   "addFeed.errorNotAccessible404": "L'URL del feed non è accessibile (errore 404).",
   "addFeed.errorInvalidFormat": "Il formato del feed non è valido o non è supportato.",
   "addFeed.errorTimedOut": "Richiesta scaduta. Il server del feed potrebbe essere lento o non disponibile.",
-  "addFeed.errorVerifyUrlTryAgain": "Verifica che l'URL del feed sia corretto e riprova.",
   "addFeed.manualAddTip": "Suggerimento: puoi provare ad aggiungere il feed manualmente usando il campo URL qui sopra.",
   "addFeed.tryManualAdd": "Prova l'aggiunta manuale",
   "addFeed.removeConfirmWeb": "Rimuovere \"{title}\"?\n\nQuesta operazione rimuoverà il feed e tutti i suoi articoli.",
@@ -690,4 +690,7 @@ export default {
   "whatsNew.barBody": "I pulsanti in cima a una pagina ora ci stanno su ogni schermo e con ogni dimensione del testo. Prima, su alcuni telefoni con lo schermo stretto, potevano sparire tutti da Feed, anche Aggiungi.",
   "whatsNew.askOnceTitle": "Una sola domanda sulle notifiche",
   "whatsNew.askOnceBody": "FeedWell ora chiede una volta sola se può inviarti notifiche. Prima, se rifiutavi su Android 13 o versioni successive, continuava a chiederlo all'infinito e non si poteva usare.",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "Direttamente dal sito",
+  "whatsNew.directBody": "Quando aggiungi un feed, FeedWell ora contatta solo il sito stesso. I servizi di inoltro pubblici non funzionano più.",
 };

@@ -19,8 +19,8 @@ The latest version on Google Play.
 - The FeedWell app.
 
 Services run by others, such as the sites whose feeds you read, Google Translate and the
-public relay services FeedWell can use while you add a feed, are not SeMo Lab's to fix. Please
-report problems in them to their owners.
+public relay services that versions before 1.24.2 can use while you add a feed, are not
+SeMo Lab's to fix. Please report problems in them to their owners.
 
 ## How FeedWell keeps your data safe
 

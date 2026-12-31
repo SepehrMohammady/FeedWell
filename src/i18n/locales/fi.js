@@ -485,6 +485,7 @@ export default {
   "settings.privacyDesc": "SeMo Lab ei kerää mitään",
   "settings.sectionMoreApps": "Lisää SeMo Labilta",
   "settings.appLedgerWellDesc": "Pidä kirjaa henkilökohtaisista veloista ja saatavista usealla valuutalla.",
+  "settings.appMatchWellDesc": "Pelasta planeetta match-3-pelissä.",
   "settings.appThinkWellDesc": "Offline-tekoälychat. Paikalliset mallit, täysin yksityinen.",
   "settings.appWeatherWellDesc": "Mainoksettomat sääennusteet, yksityisyys edellä.",
   "settings.allApps": "Kaikki SeMo Labin sovellukset",
@@ -517,7 +518,6 @@ export default {
   "addFeed.errorNotAccessible404": "Syötteen osoitteeseen ei saada yhteyttä (virhe 404).",
   "addFeed.errorInvalidFormat": "Syötteen muoto on virheellinen tai sitä ei tueta.",
   "addFeed.errorTimedOut": "Pyyntö aikakatkaistiin. Syötteen palvelin voi olla hidas tai poissa käytöstä.",
-  "addFeed.errorVerifyUrlTryAgain": "Varmista, että syötteen osoite on oikein, ja yritä uudelleen.",
   "addFeed.manualAddTip": "Vinkki: Voit yrittää lisätä syötteen käsin yllä olevalla osoitekentällä.",
   "addFeed.tryManualAdd": "Kokeile lisätä käsin",
   "addFeed.removeConfirmWeb": "Poistetaanko ”{title}”?\n\nSyöte ja kaikki sen artikkelit poistetaan.",
@@ -735,4 +735,7 @@ export default {
   "whatsNew.barBody": "Sivun yläreunan painikkeet mahtuvat nyt kaikille näytöille ja kaikilla tekstikoilla. Aiemmin ne kaikki saattoivat kadota Syötteistä joissakin kapeanäyttöisissä puhelimissa, jopa Lisää.",
   "whatsNew.askOnceTitle": "Vain yksi kysymys ilmoituksista",
   "whatsNew.askOnceBody": "FeedWell kysyy nyt vain kerran, saako se lähettää sinulle ilmoituksia. Jos et aiemmin sallinut niitä Android 13:ssa tai uudemmassa, se kysyi uudelleen loputtomasti, eikä sitä voinut käyttää.",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "Suoraan sivustolta",
+  "whatsNew.directBody": "Kun lisäät syötteen, FeedWell kysyy sitä vain sivustolta, ei enää julkisilta välityspalveluilta.",
 };

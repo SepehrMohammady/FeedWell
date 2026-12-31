@@ -485,6 +485,7 @@ export default {
   "settings.privacyDesc": "SeMo Lab indsamler intet",
   "settings.sectionMoreApps": "Mere fra SeMo Lab",
   "settings.appLedgerWellDesc": "Hold styr på personlig gæld og tilgodehavender, i flere valutaer.",
+  "settings.appMatchWellDesc": "Et match-3-spil om at redde planeten.",
   "settings.appThinkWellDesc": "AI-chat offline. Lokale modeller, helt privat.",
   "settings.appWeatherWellDesc": "Reklamefri vejrudsigter med privatlivet i første række.",
   "settings.allApps": "Alle apps fra SeMo Lab",
@@ -517,7 +518,6 @@ export default {
   "addFeed.errorNotAccessible404": "Feedadressen er ikke tilgængelig (fejl 404).",
   "addFeed.errorInvalidFormat": "Feedets format er ugyldigt eller understøttes ikke.",
   "addFeed.errorTimedOut": "Anmodningen tog for lang tid. Feedets server er måske langsom eller utilgængelig.",
-  "addFeed.errorVerifyUrlTryAgain": "Kontrollér, at feedadressen er korrekt, og prøv igen.",
   "addFeed.manualAddTip": "Tip: Du kan prøve at tilføje feedet manuelt med adressefeltet ovenfor.",
   "addFeed.tryManualAdd": "Prøv manuel tilføjelse",
   "addFeed.removeConfirmWeb": "Fjern »{title}«?\n\nFeedet og alle dets artikler fjernes.",
@@ -735,4 +735,7 @@ export default {
   "whatsNew.barBody": "Der er nu plads til knapperne øverst på en side på alle skærme og ved alle tekststørrelser. Før kunne de alle forsvinde fra Feeds på nogle telefoner med smal skærm, også Tilføj.",
   "whatsNew.askOnceTitle": "Kun ét spørgsmål om notifikationer",
   "whatsNew.askOnceBody": "FeedWell spørger nu kun én gang, om appen må sende dig notifikationer. Hvis du før ikke tillod dem på Android 13 eller nyere, blev appen ved med at spørge og kunne ikke bruges.",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "Direkte fra hjemmesiden",
+  "whatsNew.directBody": "Når du tilføjer et feed, spørger FeedWell nu kun selve hjemmesiden. De offentlige relætjenester fra før virker ikke længere.",
 };

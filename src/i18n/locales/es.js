@@ -465,6 +465,7 @@ export default {
   "settings.privacyDesc": "SeMo Lab no recopila nada",
   "settings.sectionMoreApps": "Más de SeMo Lab",
   "settings.appLedgerWellDesc": "Controla tus deudas y préstamos personales, en varias monedas.",
+  "settings.appMatchWellDesc": "Un match-3 para salvar el planeta.",
   "settings.appThinkWellDesc": "Chat con IA sin conexión. Modelos locales, totalmente privado.",
   "settings.appWeatherWellDesc": "Pronósticos del tiempo sin anuncios, con la privacidad primero.",
   "settings.allApps": "Todas las apps de SeMo Lab",
@@ -496,7 +497,6 @@ export default {
   "addFeed.errorNotAccessible404": "No se puede acceder a la URL de la fuente (error 404).",
   "addFeed.errorInvalidFormat": "El formato de la fuente no es válido o no es compatible.",
   "addFeed.errorTimedOut": "Se agotó el tiempo de espera de la solicitud. El servidor de la fuente puede estar lento o no disponible.",
-  "addFeed.errorVerifyUrlTryAgain": "Verifica que la URL de la fuente sea correcta e inténtalo de nuevo.",
   "addFeed.manualAddTip": "Consejo: puedes intentar añadir la fuente manualmente usando el campo de URL de arriba.",
   "addFeed.tryManualAdd": "Probar añadido manual",
   "addFeed.removeConfirmWeb": "¿Quitar \"{title}\"?\n\nEsto quitará la fuente y todos sus artículos.",
@@ -711,4 +711,7 @@ export default {
   "whatsNew.barBody": "Los botones de la parte superior de una página ahora caben en cualquier pantalla y con cualquier tamaño de texto. Antes, en algunos teléfonos de pantalla estrecha, podían desaparecer todos de Fuentes, incluso Añadir.",
   "whatsNew.askOnceTitle": "Una sola pregunta sobre las notificaciones",
   "whatsNew.askOnceBody": "FeedWell ahora pregunta una sola vez si puede enviarte notificaciones. Antes, si no las permitías en Android 13 o posterior, preguntaba sin parar y no se podía usar.",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "Directo desde el sitio",
+  "whatsNew.directBody": "Al añadir una fuente, FeedWell solo consulta el propio sitio, ya no servicios públicos de retransmisión.",
 };

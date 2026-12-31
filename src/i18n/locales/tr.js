@@ -447,7 +447,8 @@ export default {
   "settings.privacy": "Gizlilik",
   "settings.privacyDesc": "SeMo Lab hiçbir şey toplamaz",
   "settings.sectionMoreApps": "SeMo Lab'den Daha Fazlası",
-  "settings.appLedgerWellDesc": "Kişisel borç ve alacaklarını birden çok para biriminde takip et.",
+  "settings.appLedgerWellDesc": "Kişisel borç ve alacaklarınızı birden çok para biriminde takip edin.",
+  "settings.appMatchWellDesc": "Gezegeni kurtardığınız match-3 oyunu.",
   "settings.appThinkWellDesc": "Çevrimdışı yapay zekâ sohbeti. Yerel modeller, tamamen gizli.",
   "settings.appWeatherWellDesc": "Reklamsız hava durumu tahminleri, önce gizlilik.",
   "settings.allApps": "Tüm SeMo Lab uygulamaları",
@@ -478,7 +479,6 @@ export default {
   "addFeed.errorNotAccessible404": "Akış URL'sine erişilemiyor (404 hatası).",
   "addFeed.errorInvalidFormat": "Akış biçimi geçersiz veya desteklenmiyor.",
   "addFeed.errorTimedOut": "İstek zaman aşımına uğradı. Akış sunucusu yavaş veya kullanılamıyor olabilir.",
-  "addFeed.errorVerifyUrlTryAgain": "Lütfen akış URL'sinin doğru olduğunu doğrulayın ve tekrar deneyin.",
   "addFeed.manualAddTip": "İpucu: Akışı yukarıdaki URL girişini kullanarak manuel olarak eklemeyi deneyebilirsiniz.",
   "addFeed.tryManualAdd": "Manuel Eklemeyi Dene",
   "addFeed.removeConfirmWeb": "\"{title}\" kaldırılsın mı?\n\nBu işlem akışı ve tüm makalelerini kaldıracaktır.",
@@ -690,4 +690,7 @@ export default {
   "whatsNew.barBody": "Sayfanın üstündeki düğmeler artık her ekrana ve her metin boyutunda sığıyor. Eskiden dar ekranlı bazı telefonlarda Akışlar'daki düğmelerin hepsi, hatta Ekle bile kaybolabiliyordu.",
   "whatsNew.askOnceTitle": "Bildirimler için tek bir soru",
   "whatsNew.askOnceBody": "FeedWell artık sana bildirim gönderip gönderemeyeceğini yalnızca bir kez soruyor. Eskiden Android 13 veya sonrasında izin vermediğinde durmadan yeniden soruyordu ve kullanılamıyordu.",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "Doğrudan siteden",
+  "whatsNew.directBody": "Akış eklediğinde FeedWell artık yalnızca sitenin kendisine soruyor. Herkese açık aktarma hizmetleri artık çalışmıyor.",
 };

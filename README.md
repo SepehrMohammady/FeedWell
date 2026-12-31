@@ -60,7 +60,7 @@ FeedWell follows the sites you choose through their RSS or Atom feeds and gather
 
 ## Privacy
 
-Your feeds, articles, saved articles, notes and settings stay on your phone. FeedWell fetches feeds, articles and their images straight from the sites you follow. Translating online sends the article's text to Google Translate, and offline language models download from Google; in Offline only mode, translation happens on the phone. If a feed can't be reached while you add it, the app retries through public relay services. FeedWell has no account, no ads, no analytics and no tracking. The full text is in the [privacy policy](https://semo-lab.com/feedwell/privacy-policy/).
+Your feeds, articles, saved articles, notes and settings stay on your phone. FeedWell fetches feeds, articles and their images straight from the sites you follow. Translating online sends the article's text to Google Translate, and offline language models download from Google; in Offline only mode, translation happens on the phone. If a feed can't be reached while you add it, versions before 1.24.2 retry through public relay services, which see the feed's address and your IP address; from 1.24.2 on, FeedWell asks only the site itself. FeedWell has no account, no ads, no analytics and no tracking. The full text is in the [privacy policy](https://semo-lab.com/feedwell/privacy-policy/).
 
 ## Download
 

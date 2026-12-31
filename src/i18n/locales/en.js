@@ -487,6 +487,7 @@ export default {
   'settings.privacyDesc': 'SeMo Lab collects nothing',
   'settings.sectionMoreApps': 'More from SeMo Lab',
   'settings.appLedgerWellDesc': 'Track personal debts and credits, multi-currency.',
+  'settings.appMatchWellDesc': 'A match-3 game about saving the planet.',
   'settings.appThinkWellDesc': 'Offline AI chat. Local models, fully private.',
   'settings.appWeatherWellDesc': 'Ad-free weather forecasts with a privacy-first approach.',
   'settings.allApps': 'All SeMo Lab apps',
@@ -519,7 +520,6 @@ export default {
   'addFeed.errorNotAccessible404': 'The feed URL is not accessible (404 error).',
   'addFeed.errorInvalidFormat': 'The feed format is invalid or unsupported.',
   'addFeed.errorTimedOut': 'Request timed out. The feed server may be slow or unavailable.',
-  'addFeed.errorVerifyUrlTryAgain': 'Please verify the feed URL is correct and try again.',
   'addFeed.manualAddTip': 'Tip: You can try adding the feed manually using the URL input above.',
   'addFeed.tryManualAdd': 'Try Manual Add',
   'addFeed.removeConfirmWeb': 'Remove "{title}"?\n\nThis will remove the feed and all its articles.',
@@ -738,4 +738,7 @@ export default {
   // 1.24.1: FeedWell asks for notifications once, and a no is an answer
   'whatsNew.askOnceTitle': 'Only one question about notifications',
   'whatsNew.askOnceBody': "FeedWell now asks only once whether it may send you notifications. Before, if you didn't allow them on Android 13 or newer, it asked without end and couldn't be used.",
+  // 1.24.2: Add Feed asks the site and no relay
+  'whatsNew.directTitle': 'Straight from the site',
+  'whatsNew.directBody': 'When you add a feed, FeedWell now asks only the site itself. The public relay services it used to try have stopped working.',
 };

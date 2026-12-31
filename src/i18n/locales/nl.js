@@ -485,6 +485,7 @@ export default {
   "settings.privacyDesc": "SeMo Lab verzamelt niets",
   "settings.sectionMoreApps": "Meer van SeMo Lab",
   "settings.appLedgerWellDesc": "Houd persoonlijke schulden en tegoeden bij, in meerdere valuta.",
+  "settings.appMatchWellDesc": "Match-3-spel om de planeet te redden.",
   "settings.appThinkWellDesc": "Offline AI-chat. Lokale modellen, volledig privé.",
   "settings.appWeatherWellDesc": "Weersvoorspellingen zonder advertenties, met privacy voorop.",
   "settings.allApps": "Alle apps van SeMo Lab",
@@ -517,7 +518,6 @@ export default {
   "addFeed.errorNotAccessible404": "De feed-URL is niet bereikbaar (404-fout).",
   "addFeed.errorInvalidFormat": "De indeling van de feed is ongeldig of wordt niet ondersteund.",
   "addFeed.errorTimedOut": "De aanvraag duurde te lang. De feedserver is mogelijk traag of niet beschikbaar.",
-  "addFeed.errorVerifyUrlTryAgain": "Controleer of de feed-URL klopt en probeer het opnieuw.",
   "addFeed.manualAddTip": "Tip: je kunt de feed handmatig toevoegen via het URL-veld hierboven.",
   "addFeed.tryManualAdd": "Handmatig toevoegen",
   "addFeed.removeConfirmWeb": "“{title}” verwijderen?\n\nHiermee verwijder je de feed en al zijn artikelen.",
@@ -735,4 +735,7 @@ export default {
   "whatsNew.barBody": "De knoppen boven aan een pagina passen nu op elk scherm en bij elke tekstgrootte. Voorheen konden ze op sommige telefoons met een smal scherm allemaal uit Feeds verdwijnen, zelfs Toevoegen.",
   "whatsNew.askOnceTitle": "Nog maar één vraag over meldingen",
   "whatsNew.askOnceBody": "FeedWell vraagt nu maar één keer of de app je meldingen mag sturen. Als je dat voorheen op Android 13 of nieuwer niet toestond, bleef de app eindeloos vragen en was die niet te gebruiken.",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "Rechtstreeks van de site",
+  "whatsNew.directBody": "Als je een feed toevoegt, vraagt FeedWell alleen de site zelf. De openbare relaydiensten werken niet meer.",
 };

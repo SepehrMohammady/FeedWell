@@ -485,6 +485,7 @@ export default {
   "settings.privacyDesc": "SeMo Lab haikusanyi chochote",
   "settings.sectionMoreApps": "Zaidi kutoka SeMo Lab",
   "settings.appLedgerWellDesc": "Fuatilia madeni na mikopo yako binafsi, kwa sarafu nyingi.",
+  "settings.appMatchWellDesc": "Match-3 ya kuokoa sayari.",
   "settings.appThinkWellDesc": "Gumzo la AI nje ya mtandao. Miundo ya ndani, faragha kamili.",
   "settings.appWeatherWellDesc": "Utabiri wa hali ya hewa bila matangazo, faragha kwanza.",
   "settings.allApps": "Programu zote za SeMo Lab",
@@ -517,7 +518,6 @@ export default {
   "addFeed.errorNotAccessible404": "URL ya mpasho haifikiki (hitilafu 404).",
   "addFeed.errorInvalidFormat": "Muundo wa mpasho si sahihi au hautumiki.",
   "addFeed.errorTimedOut": "Muda wa ombi umeisha. Seva ya mpasho huenda ni ya polepole au haipatikani.",
-  "addFeed.errorVerifyUrlTryAgain": "Tafadhali hakikisha URL ya mpasho ni sahihi kisha ujaribu tena.",
   "addFeed.manualAddTip": "Kidokezo: Unaweza kujaribu kuongeza mpasho mwenyewe kwa kutumia sehemu ya URL iliyo hapo juu.",
   "addFeed.tryManualAdd": "Jaribu Kuongeza Mwenyewe",
   "addFeed.removeConfirmWeb": "Ondoa “{title}”?\n\nHii itaondoa mpasho na makala zake zote.",
@@ -735,4 +735,7 @@ export default {
   "whatsNew.barBody": "Vitufe vilivyo juu ya ukurasa sasa vinatosha kwenye kila skrini na kwa kila ukubwa wa maandishi. Awali, kwenye baadhi ya simu zenye skrini nyembamba, vyote vingeweza kutoweka kwenye Mipasho, hata Ongeza.",
   "whatsNew.askOnceTitle": "Swali moja tu kuhusu arifa",
   "whatsNew.askOnceBody": "Sasa FeedWell inauliza mara moja tu kama inaweza kukutumia arifa. Awali, usipoziruhusu kwenye Android 13 au mpya zaidi, iliuliza tena na tena bila kikomo na haikuweza kutumika.",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "Moja kwa moja kutoka kwenye tovuti",
+  "whatsNew.directBody": "Unapoongeza mpasho, FeedWell sasa huuliza tovuti yenyewe tu. Huduma za umma za kupitisha maombi hazifanyi kazi tena.",
 };

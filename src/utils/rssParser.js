@@ -853,114 +853,12 @@ export async function parseFeedXml(xml) {
 // maxArticleAge: the article age filter's setting (utils/articleAge: 0 = no limit)
 export async function parseRSSFeed(url, maxArticleAge = 0) {
   try {
-    let fetchUrl = url;
-    
-    // For web platform, use multiple CORS proxies to avoid CORS issues
-    if (typeof window !== 'undefined' && window.location) {
-      const corsProxies = [
-        'https://api.allorigins.me/get?url=',
-        'https://corsproxy.io/?',
-        'https://api.codetabs.com/v1/proxy?quest=',
-        'https://thingproxy.freeboard.io/fetch/',
-      ];
-      
-      for (const proxy of corsProxies) {
-        try {
-          let proxyUrl;
-          let isJsonResponse = false;
-          
-          if (proxy.includes('allorigins.me')) {
-            proxyUrl = `${proxy}${encodeURIComponent(url)}`;
-            isJsonResponse = true;
-          } else {
-            proxyUrl = `${proxy}${encodeURIComponent(url)}`;
-          }
-          
-          console.log('Trying CORS proxy:', proxy.replace(/\?.*$/, ''), 'for:', url);
-          
-          const response = await fetch(proxyUrl);
-          
-          if (!response.ok) {
-            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-          }
-          
-          let responseText;
-          if (isJsonResponse) {
-            const jsonResponse = await response.json();
-            responseText = jsonResponse.contents;
-          } else {
-            responseText = await response.text();
-          }
-          
-          if (!responseText || responseText.trim() === '') {
-            throw new Error('Empty response');
-          }
-          
-          // Successfully got content, parse it
-          const feed = await parseFeedXml(responseText);
-          
-          // CRITICAL FIX v1.0.28: Extract media URLs from raw XML
-          // The parser doesn't handle media:content/media:thumbnail
-          const media = extractMediaUrlsFromXml(responseText);
-          
-          // Process and clean articles
-          const cleanedArticles = feed.items.map((item, index) => {
-            const cleanDescription = cleanHtmlContent(item.description || '');
-            const cleanContent = cleanHtmlContent(item.content || '');
-            
-            // Try parser's extractImageUrl first, fall back to raw XML media URL
-            const rawParsedImageUrl = extractImageUrl(item);
-            const parsedImageUrl = normalizeImageUrl(rawParsedImageUrl) || rawParsedImageUrl;
-            const articleUrl = item.links?.[0]?.url || item.url || '';
-            const mediaImageUrl = media.byUrl[articleUrl] || media.byUrl[item.id] || media.byIndex[index] || null;
-            
-            return {
-              id: generateStableId(item, url, index),
-              title: decodeHtmlEntities(item.title || 'No Title'),
-              description: extractCleanText(cleanDescription),
-              content: extractCleanText(cleanContent),
-              htmlContent: cleanDescription || cleanContent,
-              url: item.links?.[0]?.url || item.url || '',
-              publishedDate: normalizePublishedDate(item.published || item.pubDate) || new Date().toISOString(),
-              authors: item.authors || [],
-              categories: item.categories || [],
-              feedUrl: url,
-              feedTitle: decodeHtmlEntities(feed.title || url),
-              feedLanguage: feed.language || '',
-              imageUrl: parsedImageUrl || mediaImageUrl,
-              isRead: false, // New articles are unread by default
-              readAt: null,
-            };
-          });
-
-          // v1.0.30: Fetch og:image for articles missing images (like TechCrunch)
-          const articlesWithImages = await fetchMissingArticleImages(cleanedArticles);
-
-          // v1.1.4: Filter out old articles based on user setting
-          const filteredArticles = filterOldArticles(articlesWithImages, maxArticleAge);
-
-          return {
-            title: decodeHtmlEntities(feed.title || url),
-            description: feed.description || '',
-            language: feed.language || '',
-            url: url,
-            articles: filteredArticles,
-          };
-        } catch (error) {
-          console.warn(`CORS proxy ${proxy.replace(/\?.*$/, '')} failed:`, error.message);
-          continue; // Try next proxy
-        }
-      }
-      
-      throw new Error('All CORS proxies failed. This feed may not be accessible from web browsers due to CORS restrictions.');
-    }
-    
-    // Direct fetch for mobile/native platforms with retry logic
+    // The site itself and nobody in between, with two more tries
     let responseText;
     const maxRetries = 2;
     for (let attempt = 0; attempt <= maxRetries; attempt++) {
       try {
-        const response = await fetch(fetchUrl, {
+        const response = await fetch(url, {
           headers: {
             'Accept': 'application/rss+xml, application/xml, text/xml, */*',
             'User-Agent': FEED_USER_AGENT,

@@ -485,6 +485,7 @@ export default {
   "settings.privacyDesc": "SeMo Lab samlar inte in något",
   "settings.sectionMoreApps": "Mer från SeMo Lab",
   "settings.appLedgerWellDesc": "Håll koll på personliga skulder och fordringar, i flera valutor.",
+  "settings.appMatchWellDesc": "Match-3-spel om att rädda planeten.",
   "settings.appThinkWellDesc": "AI-chatt offline. Lokala modeller, helt privat.",
   "settings.appWeatherWellDesc": "Reklamfria väderprognoser med integriteten i fokus.",
   "settings.allApps": "Alla appar från SeMo Lab",
@@ -517,7 +518,6 @@ export default {
   "addFeed.errorNotAccessible404": "Flödesadressen går inte att nå (fel 404).",
   "addFeed.errorInvalidFormat": "Flödets format är ogiltigt eller stöds inte.",
   "addFeed.errorTimedOut": "Begäran tog för lång tid. Flödets server kan vara långsam eller otillgänglig.",
-  "addFeed.errorVerifyUrlTryAgain": "Kontrollera att flödesadressen är korrekt och försök igen.",
   "addFeed.manualAddTip": "Tips: Du kan försöka lägga till flödet manuellt med adressfältet ovan.",
   "addFeed.tryManualAdd": "Prova att lägga till manuellt",
   "addFeed.removeConfirmWeb": "Ta bort ”{title}”?\n\nFlödet och alla dess artiklar tas bort.",
@@ -735,4 +735,7 @@ export default {
   "whatsNew.barBody": "Knapparna högst upp på en sida får nu plats på alla skärmar och med alla textstorlekar. Tidigare kunde alla försvinna från Flöden på vissa telefoner med smal skärm, även Lägg till.",
   "whatsNew.askOnceTitle": "Bara en fråga om aviseringar",
   "whatsNew.askOnceBody": "FeedWell frågar nu bara en gång om appen får skicka aviseringar till dig. Om du tidigare inte tillät dem på Android 13 eller senare frågade appen i det oändliga och gick inte att använda.",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "Direkt från webbplatsen",
+  "whatsNew.directBody": "När du lägger till ett flöde frågar FeedWell bara webbplatsen. Offentliga relätjänster fungerar inte längre.",
 };

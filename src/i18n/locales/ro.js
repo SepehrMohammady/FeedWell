@@ -485,6 +485,7 @@ export default {
   "settings.privacyDesc": "SeMo Lab nu colectează nimic",
   "settings.sectionMoreApps": "Mai multe de la SeMo Lab",
   "settings.appLedgerWellDesc": "Ține evidența datoriilor și creanțelor personale, în mai multe valute.",
+  "settings.appMatchWellDesc": "Un joc match-3 despre salvarea planetei.",
   "settings.appThinkWellDesc": "Chat AI offline. Modele locale, complet privat.",
   "settings.appWeatherWellDesc": "Prognoze meteo fără reclame, cu confidențialitatea pe primul loc.",
   "settings.allApps": "Toate aplicațiile SeMo Lab",
@@ -517,7 +518,6 @@ export default {
   "addFeed.errorNotAccessible404": "Adresa URL a fluxului nu este accesibilă (eroare 404).",
   "addFeed.errorInvalidFormat": "Formatul fluxului este nevalid sau neacceptat.",
   "addFeed.errorTimedOut": "Cererea a expirat. Serverul fluxului poate fi lent sau indisponibil.",
-  "addFeed.errorVerifyUrlTryAgain": "Verifică dacă adresa URL a fluxului este corectă și încearcă din nou.",
   "addFeed.manualAddTip": "Sfat: poți încerca să adaugi fluxul manual, folosind câmpul URL de mai sus.",
   "addFeed.tryManualAdd": "Încearcă adăugarea manuală",
   "addFeed.removeConfirmWeb": "Elimini „{title}”?\n\nAceastă acțiune va elimina fluxul și toate articolele lui.",
@@ -744,4 +744,7 @@ export default {
   "whatsNew.barBody": "Butoanele din partea de sus a unei pagini încap acum pe orice ecran și la orice dimensiune a textului. Înainte, pe unele telefoane cu ecran îngust, puteau dispărea toate din Fluxuri, chiar și Adaugă.",
   "whatsNew.askOnceTitle": "O singură întrebare despre notificări",
   "whatsNew.askOnceBody": "FeedWell întreabă acum o singură dată dacă îți poate trimite notificări. Înainte, dacă refuzai pe Android 13 sau mai nou, întreba la nesfârșit și nu putea fi folosit.",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "Direct de pe site",
+  "whatsNew.directBody": "Când adaugi un flux, FeedWell întreabă acum doar site-ul. Serviciile publice de retransmitere nu mai funcționează.",
 };

@@ -448,6 +448,7 @@ export default {
   "settings.privacyDesc": "SeMo Lab 什么都不收集",
   "settings.sectionMoreApps": "SeMo Lab 的更多应用",
   "settings.appLedgerWellDesc": "记录个人借贷往来，支持多种货币。",
+  "settings.appMatchWellDesc": "一款关于拯救地球的三消游戏。",
   "settings.appThinkWellDesc": "离线 AI 聊天。本地模型，完全私密。",
   "settings.appWeatherWellDesc": "无广告的天气预报，隐私优先。",
   "settings.allApps": "SeMo Lab 全部应用",
@@ -478,7 +479,6 @@ export default {
   "addFeed.errorNotAccessible404": "无法访问订阅源网址（404 错误）。",
   "addFeed.errorInvalidFormat": "订阅源格式无效或不受支持。",
   "addFeed.errorTimedOut": "请求超时。订阅源服务器可能较慢或不可用。",
-  "addFeed.errorVerifyUrlTryAgain": "请确认订阅源网址正确后重试。",
   "addFeed.manualAddTip": "提示：您可以尝试使用上方的网址输入框手动添加订阅源。",
   "addFeed.tryManualAdd": "尝试手动添加",
   "addFeed.removeConfirmWeb": "移除“{title}”？\n\n这将移除该订阅源及其所有文章。",
@@ -681,4 +681,7 @@ export default {
   "whatsNew.barBody": "页面顶部的按钮现在能适应任何屏幕和文字大小。以前，在一些屏幕较窄的手机上，订阅源页面的按钮可能会全部消失，包括添加按钮。",
   "whatsNew.askOnceTitle": "通知权限只询问一次",
   "whatsNew.askOnceBody": "FeedWell 现在只询问一次是否可以向您发送通知。以前，在 Android 13 或更高版本上，如果您不允许，它会不停地重复询问，导致应用无法使用。",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "直接访问网站",
+  "whatsNew.directBody": "添加订阅源时，FeedWell 现在只访问该网站本身。以前使用的公共中转服务已经停止运行。",
 };

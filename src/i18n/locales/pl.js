@@ -448,6 +448,7 @@ export default {
   "settings.privacyDesc": "SeMo Lab niczego nie zbiera",
   "settings.sectionMoreApps": "Więcej od SeMo Lab",
   "settings.appLedgerWellDesc": "Śledź osobiste długi i należności, w wielu walutach.",
+  "settings.appMatchWellDesc": "Gra match-3 o ratowaniu planety.",
   "settings.appThinkWellDesc": "Czat AI offline. Lokalne modele, pełna prywatność.",
   "settings.appWeatherWellDesc": "Prognozy pogody bez reklam, z prywatnością na pierwszym miejscu.",
   "settings.allApps": "Wszystkie aplikacje SeMo Lab",
@@ -478,7 +479,6 @@ export default {
   "addFeed.errorNotAccessible404": "Adres URL kanału jest niedostępny (błąd 404).",
   "addFeed.errorInvalidFormat": "Format kanału jest nieprawidłowy lub nieobsługiwany.",
   "addFeed.errorTimedOut": "Przekroczono limit czasu żądania. Serwer kanału może być wolny lub niedostępny.",
-  "addFeed.errorVerifyUrlTryAgain": "Sprawdź, czy adres URL kanału jest poprawny, i spróbuj ponownie.",
   "addFeed.manualAddTip": "Wskazówka: możesz spróbować dodać kanał ręcznie, używając pola adresu URL powyżej.",
   "addFeed.tryManualAdd": "Spróbuj dodać ręcznie",
   "addFeed.removeConfirmWeb": "Usunąć „{title}”?\n\nSpowoduje to usunięcie kanału i wszystkich jego artykułów.",
@@ -701,4 +701,7 @@ export default {
   "whatsNew.barBody": "Przyciski u góry strony mieszczą się teraz na każdym ekranie i przy każdym rozmiarze tekstu. Wcześniej na niektórych telefonach z wąskim ekranem wszystkie mogły zniknąć z Kanałów, nawet Dodaj.",
   "whatsNew.askOnceTitle": "Tylko jedno pytanie o powiadomienia",
   "whatsNew.askOnceBody": "FeedWell pyta teraz tylko raz, czy może wysyłać Ci powiadomienia. Wcześniej na Androidzie 13 i nowszych po odmowie pytał bez końca i nie dało się go używać.",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "Prosto ze strony",
+  "whatsNew.directBody": "Przy dodawaniu kanału FeedWell pyta teraz tylko samą stronę. Publiczne usługi pośredniczące, z których korzystał, przestały działać.",
 };

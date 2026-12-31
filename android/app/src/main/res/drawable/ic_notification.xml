@@ -3,11 +3,10 @@
   corner brackets), traced from assets/adaptive-icon.png and scaled to fill the
   24dp viewport.
 
-  Android builds notification small icons from the ALPHA CHANNEL ONLY — the
-  system picks the colour and masks everything else away — so this has to be a
-  flat single-colour silhouette. A full-colour logo is not possible here; the
-  white "background" comes from the notification accent colour, which the system
-  fills the surrounding circle with (see notification_accent in colors.xml).
+  Android builds notification small icons from the ALPHA CHANNEL ONLY: the
+  system picks the colour and masks everything else away, so this has to be a
+  flat single-colour silhouette. The circle around it is notification_accent in
+  colors.xml, and Android draws the mark on it in the notification card's colour.
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"

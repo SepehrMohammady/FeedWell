@@ -485,6 +485,7 @@ export default {
   "settings.privacyDesc": "Walang kinokolekta ang SeMo Lab",
   "settings.sectionMoreApps": "Iba pa mula sa SeMo Lab",
   "settings.appLedgerWellDesc": "Subaybayan ang personal na utang at pautang, sa iba't ibang currency.",
+  "settings.appMatchWellDesc": "Match-3 para iligtas ang planeta.",
   "settings.appThinkWellDesc": "Offline na AI chat. Mga lokal na model, ganap na pribado.",
   "settings.appWeatherWellDesc": "Walang-ad na taya ng panahon na inuuna ang privacy.",
   "settings.allApps": "Lahat ng app ng SeMo Lab",
@@ -517,7 +518,6 @@ export default {
   "addFeed.errorNotAccessible404": "Hindi ma-access ang URL ng feed (404 error).",
   "addFeed.errorInvalidFormat": "Hindi wasto o hindi suportado ang format ng feed.",
   "addFeed.errorTimedOut": "Nag-time out ang request. Maaaring mabagal o hindi available ang server ng feed.",
-  "addFeed.errorVerifyUrlTryAgain": "Pakitiyak na tama ang URL ng feed at subukan ulit.",
   "addFeed.manualAddTip": "Tip: Puwede mong subukang idagdag ang feed nang manu-mano gamit ang URL sa itaas.",
   "addFeed.tryManualAdd": "Subukan ang Manual na Pagdagdag",
   "addFeed.removeConfirmWeb": "Alisin ang “{title}”?\n\nAalisin nito ang feed at lahat ng artikulo nito.",
@@ -735,4 +735,7 @@ export default {
   "whatsNew.barBody": "Kasya na ang mga button sa itaas ng page sa bawat screen at laki ng text. Dati, sa ilang teleponong makitid ang screen, maaaring mawala ang lahat ng ito sa Mga Feed, pati ang Idagdag.",
   "whatsNew.askOnceTitle": "Isang tanong lang tungkol sa mga notification",
   "whatsNew.askOnceBody": "Isang beses na lang nagtatanong ang FeedWell kung puwede ka nitong padalhan ng mga notification. Dati, kapag hindi mo pinayagan ang mga ito sa Android 13 o mas bago, paulit-ulit itong nagtatanong at hindi ito magamit.",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "Diretso mula sa site",
+  "whatsNew.directBody": "Kapag nagdagdag ka ng feed, ang site lang ang tinatanong ng FeedWell, hindi na mga relay.",
 };

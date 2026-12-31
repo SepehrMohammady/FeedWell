@@ -32,8 +32,8 @@ export function foldForSearch(text) {
     .replace(/[֑-ׇ]/g, '') // Hebrew points
     .replace(/‌/g, '') // the Farsi half space
     .replace(TWO_WAYS, (letter) => WRITTEN_TWO_WAYS[letter])
-    .replace(/['’ʼ\-‐]/g, '') // Auto-Scroll, What's New: autoscroll, whats
-    .replace(/[\s.,:;!?()[\]"«»·•/]+/g, ' ')
+    .replace(/['’ʼ\u05F3\-‐]/g, '') // Auto-Scroll, What's New: autoscroll, whats; the Hebrew geresh too
+    .replace(/[\s.,:;!?()[\]"\u05F4«»·•/]+/g, ' ')
     .trim();
 }
 

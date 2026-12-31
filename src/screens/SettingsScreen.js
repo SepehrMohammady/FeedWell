@@ -36,7 +36,7 @@ import { useTranslation } from '../context/LanguageContext';
 import { APP_LANGUAGES, getAppLanguage } from '../i18n/appLanguages';
 import { tStatic } from '../i18n';
 import { formatLocalizedDate } from '../utils/formatDate';
-import { saleOn, saleTag, useToday } from '../services/sales';
+import { saleOn, saleTag, useStoreToday } from '../services/sales';
 import { onOpenSettingsAt } from '../utils/settingsNavigation';
 import { searchEntries } from '../utils/settingsSearch';
 import { WIDGET_SLIDE_SECONDS, DEFAULT_WIDGET_SLIDE_SECONDS, setWidgetSlideSeconds, setWidgetTallLayout } from '../utils/widgetService';
@@ -95,6 +95,7 @@ import {
 const SEMO_LAB_DEVELOPER_ID = '6449174405168948991';
 const SEMO_LAB_APPS = [
   { name: 'LedgerWell', packageName: 'com.ledgerwell.app', descKey: 'settings.appLedgerWellDesc' },
+  { name: 'MatchWell', packageName: 'com.matchwell.game', descKey: 'settings.appMatchWellDesc' },
   { name: 'ThinkWell', packageName: 'com.thinkwell.app', descKey: 'settings.appThinkWellDesc' },
   { name: 'TuneWell', packageName: 'com.tunewell.app', descKey: 'settings.appTuneWellDesc' },
   { name: 'WeatherWell', packageName: 'com.weatherwell.app', descKey: 'settings.appWeatherWellDesc' },
@@ -249,9 +250,9 @@ export default function SettingsScreen({ navigation }) {
   }, [page]);
   // A sibling's discount while its sale runs, from the first day to the last:
   // the tag beside its name in More from SeMo Lab
-  const today = useToday();
+  const storeToday = useStoreToday();
   const siblingSaleTag = (name) => {
-    const sale = saleOn(name.toLowerCase(), today);
+    const sale = saleOn(name.toLowerCase(), storeToday);
     return sale ? saleTag(sale.percent, language) : null;
   };
 

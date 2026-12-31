@@ -486,6 +486,7 @@ export default {
   "settings.privacyDesc": "SeMo Lab לא אוספת כלום",
   "settings.sectionMoreApps": "עוד מ-SeMo Lab",
   "settings.appLedgerWellDesc": "מעקב אחר חובות והלוואות אישיים, במגוון מטבעות.",
+  "settings.appMatchWellDesc": "משחק מאץ׳-3 על הצלת כדור הארץ.",
   "settings.appThinkWellDesc": "צ׳אט AI אופליין. מודלים מקומיים, פרטיות מלאה.",
   "settings.appWeatherWellDesc": "תחזיות מזג אוויר בלי פרסומות, והפרטיות קודמת לכול.",
   "settings.allApps": "כל האפליקציות של SeMo Lab",
@@ -518,7 +519,6 @@ export default {
   "addFeed.errorNotAccessible404": "כתובת הפיד לא נגישה (שגיאה 404).",
   "addFeed.errorInvalidFormat": "פורמט הפיד לא תקין או לא נתמך.",
   "addFeed.errorTimedOut": "הבקשה ארכה יותר מדי זמן. ייתכן ששרת הפיד איטי או לא זמין.",
-  "addFeed.errorVerifyUrlTryAgain": "כדאי לוודא שכתובת הפיד נכונה ולנסות שוב.",
   "addFeed.manualAddTip": "טיפ: אפשר לנסות להוסיף את הפיד ידנית בשדה הכתובת שלמעלה.",
   "addFeed.tryManualAdd": "ניסיון הוספה ידנית",
   "addFeed.removeConfirmWeb": "להסיר את \"{title}\"?\n\nהפיד וכל הכתבות שלו יוסרו.",
@@ -745,4 +745,7 @@ export default {
   "whatsNew.barBody": "הכפתורים בראש העמוד נכנסים עכשיו בכל מסך ובכל גודל טקסט. קודם, בטלפונים מסוימים עם מסך צר, כולם היו עלולים להיעלם ממסך הפידים, אפילו הוספה.",
   "whatsNew.askOnceTitle": "רק שאלה אחת על התראות",
   "whatsNew.askOnceBody": "עכשיו FeedWell שואלת רק פעם אחת אם אפשר לשלוח לך התראות. קודם, בלי אישור ב-Android 13 ואילך, היא שאלה שוב ושוב בלי סוף ואי אפשר היה להשתמש בה.",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "ישירות מהאתר",
+  "whatsNew.directBody": "בהוספת פיד, FeedWell פונה עכשיו רק לאתר עצמו. שירותי הממסר הציבוריים שהיא ניסתה קודם הפסיקו לפעול.",
 };

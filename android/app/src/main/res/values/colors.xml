@@ -3,9 +3,11 @@
   <color name="splash_background">#F6F5F3</color>
   <!-- The symbol on it: the text color -->
   <color name="logo_ink">#22272C</color>
-  <!-- Fills the circle behind the notification icon. White to match the
-       FeedWell logo's own white background. -->
-  <color name="notification_accent">#FFFFFFFF</color>
+  <!-- The circle behind the logo in a notification. Android draws the logo itself
+       in the card's color: nearly white on this dark circle, nearly black on the
+       light one in values-night. Both are plain grays, so nothing gets a tint when
+       FeedWell's own mode isn't the phone's and Android adjusts the circle. -->
+  <color name="notification_accent">#121212</color>
   <color name="colorPrimary">#023c69</color>
   <color name="colorPrimaryDark">#ffffff</color>
   <!-- Widget colors (light mode) -->

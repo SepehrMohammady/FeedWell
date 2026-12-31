@@ -486,6 +486,7 @@ export default {
   "settings.privacyDesc": "لا تجمع SeMo Lab أي شيء",
   "settings.sectionMoreApps": "المزيد من SeMo Lab",
   "settings.appLedgerWellDesc": "تتبّع الديون والمستحقات الشخصية، بعملات متعددة.",
+  "settings.appMatchWellDesc": "لعبة مطابقة ٣ عن إنقاذ الكوكب.",
   "settings.appThinkWellDesc": "دردشة ذكاء اصطناعي دون اتصال. نماذج محلية وخصوصية تامة.",
   "settings.appWeatherWellDesc": "توقعات طقس بلا إعلانات، والخصوصية أولاً.",
   "settings.allApps": "كل تطبيقات SeMo Lab",
@@ -518,7 +519,6 @@ export default {
   "addFeed.errorNotAccessible404": "رابط الخلاصة غير قابل للوصول (خطأ 404).",
   "addFeed.errorInvalidFormat": "تنسيق الخلاصة غير صالح أو غير مدعوم.",
   "addFeed.errorTimedOut": "انتهت مهلة الطلب. قد يكون خادم الخلاصة بطيئًا أو غير متاح.",
-  "addFeed.errorVerifyUrlTryAgain": "يرجى التأكد من صحة رابط الخلاصة والمحاولة مرة أخرى.",
   "addFeed.manualAddTip": "نصيحة: يمكنك محاولة إضافة الخلاصة يدويًا باستخدام حقل الرابط أعلاه.",
   "addFeed.tryManualAdd": "جرّب الإضافة اليدوية",
   "addFeed.removeConfirmWeb": "إزالة \"{title}\"؟\n\nسيؤدي هذا إلى إزالة الخلاصة وجميع مقالاتها.",
@@ -765,4 +765,7 @@ export default {
   "whatsNew.barBody": "الأزرار في أعلى الصفحة تناسب الآن كل شاشة وكل حجم للنص. كان يمكن من قبل أن تختفي كلها من الخلاصات على بعض الهواتف ذات الشاشة الضيقة، حتى زر إضافة.",
   "whatsNew.askOnceTitle": "سؤال واحد فقط عن الإشعارات",
   "whatsNew.askOnceBody": "يسأل FeedWell الآن مرة واحدة فقط إن كان يمكنه إرسال إشعارات إليك. وكان من قبل، إذا لم تسمح بها على Android 13 أو أحدث، يكرر السؤال بلا نهاية فلا يمكن استخدامه.",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "من الموقع مباشرةً",
+  "whatsNew.directBody": "عند إضافة خلاصة، يتصل FeedWell الآن بالموقع نفسه فقط. أما خدمات الترحيل العامة التي كان يجربها فقد توقفت عن العمل.",
 };

@@ -448,6 +448,7 @@ export default {
   "settings.privacyDesc": "SeMo Lab هیچ‌چیز جمع‌آوری نمی‌کند",
   "settings.sectionMoreApps": "برنامه‌های دیگر SeMo Lab",
   "settings.appLedgerWellDesc": "پیگیری بدهی‌ها و طلب‌های شخصی، با چند ارز.",
+  "settings.appMatchWellDesc": "یک بازی مچ-۳ دربارهٔ نجات سیاره.",
   "settings.appThinkWellDesc": "گفت‌وگوی آفلاین با هوش مصنوعی. مدل‌های محلی، کاملاً خصوصی.",
   "settings.appWeatherWellDesc": "پیش‌بینی آب‌وهوا بدون تبلیغ، با اولویت حریم خصوصی.",
   "settings.allApps": "همهٔ برنامه‌های SeMo Lab",
@@ -478,7 +479,6 @@ export default {
   "addFeed.errorNotAccessible404": "نشانی خوراک قابل دسترسی نیست (خطای 404).",
   "addFeed.errorInvalidFormat": "قالب خوراک نامعتبر یا پشتیبانی‌نشده است.",
   "addFeed.errorTimedOut": "زمان درخواست به پایان رسید. ممکن است سرور خوراک کند یا در دسترس نباشد.",
-  "addFeed.errorVerifyUrlTryAgain": "لطفاً مطمئن شوید که نشانی خوراک درست است و دوباره تلاش کنید.",
   "addFeed.manualAddTip": "نکته: می‌توانید خوراک را به‌صورت دستی با استفاده از ورودی نشانی بالا اضافه کنید.",
   "addFeed.tryManualAdd": "افزودن دستی را امتحان کنید",
   "addFeed.removeConfirmWeb": "«{title}» حذف شود؟\n\nاین کار خوراک و همه مقاله‌های آن را حذف می‌کند.",
@@ -498,7 +498,7 @@ export default {
   "addFeed.rssFeedUrlDescription": "نشانی یک خوراک RSS یا Atom که می‌خواهید دنبال کنید را وارد کنید",
   "addFeed.howToFind": "چگونه خوراک‌های RSS را پیدا کنیم",
   "addFeed.helpLookForLinks": "به دنبال پیوندهای RSS، XML یا feed در وب‌سایت‌ها بگردید",
-  "addFeed.helpFeedPaths": "بسیاری از سایت‌های خبری خوراک خود را در مسیر /feed، /rss یا /feed.xml دارند",
+  "addFeed.helpFeedPaths": "بسیاری از سایت‌های خبری خوراک خود را در مسیر \u200E/feed، \u200E/rss یا \u200E/feed.xml دارند",
   "addFeed.helpAdsRemoved": "همه تبلیغات و ردیابی‌ها به‌طور خودکار حذف می‌شوند",
   "addFeed.addingFeed": "در حال افزودن خوراک...",
   "addFeed.lookingForFeed": "در حال جست‌وجوی خوراک…",
@@ -690,4 +690,7 @@ export default {
   "whatsNew.barBody": "حالا دکمه‌های بالای صفحه روی هر نمایشگر و با هر اندازهٔ متن جا می‌شوند. قبلاً در بعضی گوشی‌ها با نمایشگر باریک ممکن بود همهٔ آن‌ها از خوراک‌ها ناپدید شوند، حتی دکمهٔ افزودن.",
   "whatsNew.askOnceTitle": "فقط یک پرسش دربارهٔ اعلان‌ها",
   "whatsNew.askOnceBody": "حالا FeedWell فقط یک بار می‌پرسد که آیا می‌تواند برایتان اعلان بفرستد. قبلاً اگر در اندروید ۱۳ یا جدیدتر اجازه نمی‌دادید، پشت سر هم می‌پرسید و نمی‌شد از آن استفاده کرد.",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "مستقیم از خود سایت",
+  "whatsNew.directBody": "هنگام افزودن خوراک، FeedWell حالا فقط سراغ خود سایت می‌رود. سرویس‌های رلهٔ عمومی که قبلاً امتحان می‌کرد از کار افتاده‌اند.",
 };

@@ -485,6 +485,7 @@ export default {
   "settings.privacyDesc": "SeMo Lab은 아무것도 수집하지 않습니다",
   "settings.sectionMoreApps": "SeMo Lab의 다른 앱",
   "settings.appLedgerWellDesc": "개인 채무와 채권을 여러 통화로 관리하세요.",
+  "settings.appMatchWellDesc": "지구를 구하는 매치3 게임입니다.",
   "settings.appThinkWellDesc": "오프라인 AI 채팅. 로컬 모델로 완전히 비공개.",
   "settings.appWeatherWellDesc": "광고 없는 날씨 예보, 개인정보 보호 우선.",
   "settings.allApps": "SeMo Lab의 모든 앱",
@@ -517,7 +518,6 @@ export default {
   "addFeed.errorNotAccessible404": "피드 URL에 접근할 수 없습니다(404 오류).",
   "addFeed.errorInvalidFormat": "피드 형식이 올바르지 않거나 지원되지 않습니다.",
   "addFeed.errorTimedOut": "요청 시간이 초과되었습니다. 피드 서버가 느리거나 이용할 수 없을 수 있습니다.",
-  "addFeed.errorVerifyUrlTryAgain": "피드 URL이 올바른지 확인한 뒤 다시 시도해 주세요.",
   "addFeed.manualAddTip": "팁: 위의 URL 입력란을 사용해 피드를 직접 추가해 볼 수 있습니다.",
   "addFeed.tryManualAdd": "직접 추가해 보기",
   "addFeed.removeConfirmWeb": "‘{title}’을(를) 삭제할까요?\n\n피드와 해당 피드의 모든 기사가 삭제됩니다.",
@@ -726,4 +726,7 @@ export default {
   "whatsNew.barBody": "이제 페이지 위쪽 버튼이 어떤 화면과 글자 크기에서도 다 들어갑니다. 전에는 화면이 좁은 일부 휴대폰의 피드에서 추가를 포함한 모든 버튼이 사라질 수 있었습니다.",
   "whatsNew.askOnceTitle": "알림 허용은 한 번만 묻습니다",
   "whatsNew.askOnceBody": "이제 FeedWell은 알림을 보내도 되는지 한 번만 묻습니다. 전에는 Android 13 이상에서 허용하지 않으면 끝없이 다시 물어서 FeedWell을 쓸 수 없었습니다.",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "사이트에서 바로",
+  "whatsNew.directBody": "이제 피드를 추가할 때 FeedWell은 해당 사이트에만 연결합니다. 전에 사용하던 공개 중계 서비스는 더 이상 작동하지 않습니다.",
 };

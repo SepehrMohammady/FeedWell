@@ -1,6 +1,8 @@
 <resources>
   <color name="splash_background">#101214</color>
   <color name="logo_ink">#ECEDEE</color>
+  <!-- The circle behind the logo in a notification: see values/colors.xml -->
+  <color name="notification_accent">#EDEDED</color>
   <!-- Widget colors (dark mode) -->
   <color name="widget_bg">#1C1C1E</color>
   <color name="widget_stroke">#38383A</color>

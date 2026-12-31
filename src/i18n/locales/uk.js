@@ -485,6 +485,7 @@ export default {
   "settings.privacyDesc": "SeMo Lab нічого не збирає",
   "settings.sectionMoreApps": "Інші застосунки SeMo Lab",
   "settings.appLedgerWellDesc": "Облік особистих боргів і позик у різних валютах.",
+  "settings.appMatchWellDesc": "Гра «три в ряд» про порятунок планети.",
   "settings.appThinkWellDesc": "Офлайн-чат зі ШІ. Локальні моделі, повна приватність.",
   "settings.appWeatherWellDesc": "Прогнози погоди без реклами, з турботою про приватність.",
   "settings.allApps": "Усі застосунки SeMo Lab",
@@ -517,7 +518,6 @@ export default {
   "addFeed.errorNotAccessible404": "URL стрічки недоступний (помилка 404).",
   "addFeed.errorInvalidFormat": "Формат стрічки недійсний або не підтримується.",
   "addFeed.errorTimedOut": "Час очікування вичерпано. Сервер стрічки може працювати повільно або бути недоступним.",
-  "addFeed.errorVerifyUrlTryAgain": "Переконайтеся, що URL стрічки правильний, і спробуйте ще раз.",
   "addFeed.manualAddTip": "Порада: спробуйте додати стрічку вручну через поле URL вище.",
   "addFeed.tryManualAdd": "Спробувати додати вручну",
   "addFeed.removeConfirmWeb": "Прибрати «{title}»?\n\nЦе видалить стрічку та всі її статті.",
@@ -746,4 +746,7 @@ export default {
   "whatsNew.barBody": "Кнопки вгорі сторінки тепер вміщуються на будь-якому екрані й за будь-якого розміру тексту. Раніше на деяких телефонах із вузьким екраном усі вони могли зникнути зі Стрічок, навіть кнопка Додати.",
   "whatsNew.askOnceTitle": "Лише одне запитання про сповіщення",
   "whatsNew.askOnceBody": "FeedWell тепер лише один раз запитує, чи можна надсилати вам сповіщення. Раніше на Android 13 і новіших після відмови він запитував без кінця, і ним не можна було користуватися.",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "Напряму із сайту",
+  "whatsNew.directBody": "Під час додавання стрічки FeedWell тепер звертається лише до самого сайту. Публічні сервіси-посередники вже не працюють.",
 };

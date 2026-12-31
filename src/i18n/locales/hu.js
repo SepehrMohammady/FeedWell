@@ -485,6 +485,7 @@ export default {
   "settings.privacyDesc": "A SeMo Lab semmit sem gyűjt",
   "settings.sectionMoreApps": "Továbbiak a SeMo Labtől",
   "settings.appLedgerWellDesc": "Kövesd a személyes tartozásaidat és követeléseidet, több pénznemben.",
+  "settings.appMatchWellDesc": "Match-3 játék a bolygó megmentéséről.",
   "settings.appThinkWellDesc": "Offline MI-csevegés. Helyi modellek, teljes adatvédelem.",
   "settings.appWeatherWellDesc": "Reklámmentes időjárás-előrejelzés, az adatvédelem az első.",
   "settings.allApps": "Az összes SeMo Lab-alkalmazás",
@@ -517,7 +518,6 @@ export default {
   "addFeed.errorNotAccessible404": "A forrás URL-je nem érhető el (404-es hiba).",
   "addFeed.errorInvalidFormat": "A forrás formátuma érvénytelen vagy nem támogatott.",
   "addFeed.errorTimedOut": "A kérés időtúllépés miatt megszakadt. A forrás kiszolgálója lassú vagy elérhetetlen lehet.",
-  "addFeed.errorVerifyUrlTryAgain": "Ellenőrizd, hogy a forrás URL-je helyes, és próbáld újra.",
   "addFeed.manualAddTip": "Tipp: A forrást kézzel is hozzáadhatod a fenti URL-mezővel.",
   "addFeed.tryManualAdd": "Kézi hozzáadás",
   "addFeed.removeConfirmWeb": "Eltávolítod a(z) „{title}” forrást?\n\nEzzel a forrás és az összes cikke törlődik.",
@@ -735,4 +735,7 @@ export default {
   "whatsNew.barBody": "Az oldalak tetején lévő gombok most minden képernyőn és minden szövegméretnél elférnek. Korábban néhány keskeny képernyőjű telefonon a Hírforrásokból mind eltűnhettek, még a Hozzáadás is.",
   "whatsNew.askOnceTitle": "Csak egy kérdés az értesítésekről",
   "whatsNew.askOnceBody": "A FeedWell most már csak egyszer kérdezi meg, küldhet-e neked értesítéseket. Korábban, ha Android 13-on vagy újabbon nem engedélyezted, vég nélkül újra megkérdezte, és nem lehetett használni.",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "Közvetlenül a webhelyről",
+  "whatsNew.directBody": "Forrás hozzáadásakor a FeedWell már csak magát a webhelyet kérdezi, közvetítőszolgáltatást nem.",
 };

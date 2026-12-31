@@ -485,6 +485,7 @@ export default {
   "settings.privacyDesc": "SeMo Lab tidak mengumpulkan apa pun",
   "settings.sectionMoreApps": "Lainnya dari SeMo Lab",
   "settings.appLedgerWellDesc": "Catat utang dan piutang pribadi, dalam berbagai mata uang.",
+  "settings.appMatchWellDesc": "Game match-3 penyelamat planet.",
   "settings.appThinkWellDesc": "Obrolan AI offline. Model lokal, sepenuhnya privat.",
   "settings.appWeatherWellDesc": "Prakiraan cuaca tanpa iklan, mengutamakan privasi.",
   "settings.allApps": "Semua aplikasi SeMo Lab",
@@ -517,7 +518,6 @@ export default {
   "addFeed.errorNotAccessible404": "URL feed tidak dapat diakses (kesalahan 404).",
   "addFeed.errorInvalidFormat": "Format feed tidak valid atau tidak didukung.",
   "addFeed.errorTimedOut": "Permintaan melebihi batas waktu. Server feed mungkin lambat atau tidak tersedia.",
-  "addFeed.errorVerifyUrlTryAgain": "Silakan pastikan URL feed sudah benar dan coba lagi.",
   "addFeed.manualAddTip": "Tips: Anda dapat mencoba menambahkan feed secara manual menggunakan kolom URL di atas.",
   "addFeed.tryManualAdd": "Coba Tambah Manual",
   "addFeed.removeConfirmWeb": "Hapus \"{title}\"?\n\nIni akan menghapus feed beserta semua artikelnya.",
@@ -726,4 +726,7 @@ export default {
   "whatsNew.barBody": "Tombol di bagian atas halaman kini muat di setiap layar dan dengan setiap ukuran teks. Sebelumnya, di beberapa ponsel berlayar sempit, semuanya bisa hilang dari Feed, bahkan Tambah.",
   "whatsNew.askOnceTitle": "Hanya satu pertanyaan tentang notifikasi",
   "whatsNew.askOnceBody": "FeedWell kini hanya bertanya sekali apakah boleh mengirimi Anda notifikasi. Sebelumnya, jika Anda tidak mengizinkannya di Android 13 atau yang lebih baru, FeedWell terus bertanya tanpa henti dan tidak bisa digunakan.",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "Langsung dari situsnya",
+  "whatsNew.directBody": "Saat menambah feed, FeedWell kini hanya menghubungi situsnya, bukan layanan relay.",
 };

@@ -485,6 +485,7 @@ export default {
   "settings.privacyDesc": "SeMo Lab nic neshromažďuje",
   "settings.sectionMoreApps": "Další od SeMo Lab",
   "settings.appLedgerWellDesc": "Sledujte osobní dluhy a pohledávky ve více měnách.",
+  "settings.appMatchWellDesc": "Hra typu match-3 o záchraně planety.",
   "settings.appThinkWellDesc": "Offline AI chat. Místní modely, plné soukromí.",
   "settings.appWeatherWellDesc": "Předpověď počasí bez reklam, soukromí na prvním místě.",
   "settings.allApps": "Všechny aplikace SeMo Lab",
@@ -517,7 +518,6 @@ export default {
   "addFeed.errorNotAccessible404": "Adresa kanálu není dostupná (chyba 404).",
   "addFeed.errorInvalidFormat": "Formát kanálu je neplatný nebo nepodporovaný.",
   "addFeed.errorTimedOut": "Vypršel časový limit požadavku. Server kanálu může být pomalý nebo nedostupný.",
-  "addFeed.errorVerifyUrlTryAgain": "Ověřte prosím, že je adresa kanálu správná, a zkuste to znovu.",
   "addFeed.manualAddTip": "Tip: Kanál můžete zkusit přidat ručně pomocí pole pro adresu výše.",
   "addFeed.tryManualAdd": "Zkusit ruční přidání",
   "addFeed.removeConfirmWeb": "Odebrat „{title}“?\n\nTím odeberete kanál i všechny jeho články.",
@@ -744,4 +744,7 @@ export default {
   "whatsNew.barBody": "Tlačítka nahoře na stránce se teď vejdou na každou obrazovku a při každé velikosti textu. Dřív mohla na některých telefonech s úzkou obrazovkou z Kanálů zmizet všechna, i Přidat.",
   "whatsNew.askOnceTitle": "Na oznámení se zeptá jen jednou",
   "whatsNew.askOnceBody": "FeedWell se teď zeptá jen jednou, jestli vám smí posílat oznámení. Dřív se po odmítnutí na Androidu 13 a novějším ptal pořád dokola a nedal se používat.",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "Přímo z webu",
+  "whatsNew.directBody": "Při přidávání kanálu se FeedWell teď obrací jen na samotný web. Veřejné zprostředkující služby, které dřív zkoušel, přestaly fungovat.",
 };

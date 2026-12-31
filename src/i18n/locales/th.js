@@ -448,6 +448,7 @@ export default {
   "settings.privacyDesc": "SeMo Lab ไม่เก็บรวบรวมสิ่งใดเลย",
   "settings.sectionMoreApps": "แอปอื่นจาก SeMo Lab",
   "settings.appLedgerWellDesc": "ติดตามหนี้และเงินให้ยืมส่วนตัว รองรับหลายสกุลเงิน",
+  "settings.appMatchWellDesc": "เกมจับคู่ 3 เพื่อช่วยโลก",
   "settings.appThinkWellDesc": "แชต AI แบบออฟไลน์ โมเดลในเครื่อง เป็นส่วนตัวเต็มที่",
   "settings.appWeatherWellDesc": "พยากรณ์อากาศไร้โฆษณา ให้ความสำคัญกับความเป็นส่วนตัว",
   "settings.allApps": "แอปทั้งหมดของ SeMo Lab",
@@ -478,7 +479,6 @@ export default {
   "addFeed.errorNotAccessible404": "ไม่สามารถเข้าถึง URL ของฟีดได้ (ข้อผิดพลาด 404)",
   "addFeed.errorInvalidFormat": "รูปแบบฟีดไม่ถูกต้องหรือไม่รองรับ",
   "addFeed.errorTimedOut": "คำขอหมดเวลา เซิร์ฟเวอร์ฟีดอาจช้าหรือไม่พร้อมใช้งาน",
-  "addFeed.errorVerifyUrlTryAgain": "โปรดตรวจสอบว่า URL ของฟีดถูกต้องแล้วลองอีกครั้ง",
   "addFeed.manualAddTip": "เคล็ดลับ: คุณสามารถลองเพิ่มฟีดด้วยตนเองโดยใช้ช่องป้อน URL ด้านบน",
   "addFeed.tryManualAdd": "ลองเพิ่มด้วยตนเอง",
   "addFeed.removeConfirmWeb": "นำ \"{title}\" ออกหรือไม่?\n\nการดำเนินการนี้จะนำฟีดและบทความทั้งหมดออก",
@@ -681,4 +681,7 @@ export default {
   "whatsNew.barBody": "ตอนนี้ปุ่มด้านบนของหน้าแสดงได้ครบบนทุกหน้าจอและทุกขนาดตัวอักษร ก่อนหน้านี้ ในโทรศัพท์บางรุ่นที่หน้าจอแคบ ปุ่มทั้งหมดในหน้าฟีดอาจหายไป แม้แต่ปุ่มเพิ่ม",
   "whatsNew.askOnceTitle": "ถามเรื่องการแจ้งเตือนเพียงครั้งเดียว",
   "whatsNew.askOnceBody": "ตอนนี้ FeedWell จะถามเพียงครั้งเดียวว่าส่งการแจ้งเตือนถึงคุณได้ไหม ก่อนหน้านี้ หากคุณไม่อนุญาตบน Android 13 ขึ้นไป FeedWell จะถามซ้ำไม่หยุดจนใช้งานไม่ได้",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "จากเว็บไซต์โดยตรง",
+  "whatsNew.directBody": "เมื่อเพิ่มฟีด ตอนนี้ FeedWell จะติดต่อเฉพาะเว็บไซต์นั้นโดยตรง บริการรีเลย์สาธารณะที่เคยลองใช้หยุดทำงานแล้ว",
 };

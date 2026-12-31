@@ -32,6 +32,7 @@ import { useNotes } from '../context/NotesContext';
 import { useReadLater } from '../context/ReadLaterContext';
 import { useAmbientSound } from '../context/AmbientSoundContext';
 import { cleanHtmlContent, extractArticleContent } from '../utils/rssParser';
+import { decodeHtmlEntities } from '../utils/htmlEntities';
 import { extractWithReadability, parseReadabilityContent } from '../utils/readabilityService';
 import { detectLanguage, getTextDirection, getTextAlignment, getLanguageName } from '../utils/languageDetection';
 import SafeScreen from '../components/SafeScreen';
@@ -1206,6 +1207,15 @@ function ArticleReaderScreenContent({ route, navigation }) {
     [readingFont]
   );
 
+  // The feed's name, the date and the author stand on the title's side
+  const shownTitle = isTranslated && translatedTitle ? translatedTitle : article.title;
+  const titleSide = { textAlign: getTextAlignment(shownTitle) };
+  // Some feeds break a name over lines, or write it with codes (&amp;)
+  const authorNames = (article.authors || [])
+    .map((author) => decodeHtmlEntities(author?.name).replace(/\s+/g, ' ').trim())
+    .filter(Boolean)
+    .join(', ');
+
   return (
     <SafeScreen style={styles.container}>
       <View style={[styles.header, { flexDirection: appRTL ? 'row-reverse' : 'row' }]}>
@@ -1258,8 +1268,8 @@ function ArticleReaderScreenContent({ route, navigation }) {
       >
         <View style={styles.contentInner}>
         <View style={styles.articleHeader}>
-          <Text selectable={true} style={styles.feedTitle}>{article.feedTitle}</Text>
-          <Text selectable={true} style={styles.articleDate}>{formatDate(article.publishedDate)}</Text>
+          <Text selectable={true} style={[styles.feedTitle, titleSide]}>{article.feedTitle}</Text>
+          <Text selectable={true} style={[styles.articleDate, titleSide]}>{formatDate(article.publishedDate)}</Text>
         </View>
 
         <View
@@ -1270,20 +1280,18 @@ function ArticleReaderScreenContent({ route, navigation }) {
             selectable={true}
             style={[
               styles.articleTitle,
-              titleSpacing(isTranslated && translatedTitle ? translatedTitle : article.title),
-              {
-                writingDirection: isTranslated ? getTextDirection(translatedTitle || article.title) : getTextDirection(article.title),
-                textAlign: isTranslated ? getTextAlignment(translatedTitle || article.title) : getTextAlignment(article.title),
-              }
+              titleSpacing(shownTitle),
+              { writingDirection: getTextDirection(shownTitle) },
+              titleSide,
             ]}
           >
-            {isTranslated && translatedTitle ? translatedTitle : article.title}
+            {shownTitle}
           </Text>
         </View>
 
-        {article.authors && article.authors.length > 0 && (
-          <Text selectable={true} style={styles.articleAuthor}>
-            {t('reader.byAuthor', { author: article.authors.map(author => author.name).join(', ') })}
+        {!!authorNames && (
+          <Text selectable={true} style={[styles.articleAuthor, titleSide]}>
+            {t('reader.byAuthor', { author: authorNames })}
           </Text>
         )}
 

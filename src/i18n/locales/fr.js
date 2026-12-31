@@ -485,6 +485,7 @@ export default {
   "settings.privacyDesc": "SeMo Lab ne collecte rien",
   "settings.sectionMoreApps": "Plus d'apps SeMo Lab",
   "settings.appLedgerWellDesc": "Suivez vos dettes et créances personnelles, en plusieurs devises.",
+  "settings.appMatchWellDesc": "Un match-3 pour sauver la planète.",
   "settings.appThinkWellDesc": "Chat IA hors ligne. Modèles locaux, entièrement privé.",
   "settings.appWeatherWellDesc": "Prévisions météo sans publicité, la confidentialité avant tout.",
   "settings.allApps": "Toutes les apps SeMo Lab",
@@ -517,7 +518,6 @@ export default {
   "addFeed.errorNotAccessible404": "L'URL du flux n'est pas accessible (erreur 404).",
   "addFeed.errorInvalidFormat": "Le format du flux est invalide ou non pris en charge.",
   "addFeed.errorTimedOut": "Délai d'attente dépassé. Le serveur du flux est peut-être lent ou indisponible.",
-  "addFeed.errorVerifyUrlTryAgain": "Veuillez vérifier que l'URL du flux est correcte et réessayer.",
   "addFeed.manualAddTip": "Astuce : vous pouvez essayer d'ajouter le flux manuellement à l'aide du champ URL ci-dessus.",
   "addFeed.tryManualAdd": "Essayer l'ajout manuel",
   "addFeed.removeConfirmWeb": "Retirer « {title} » ?\n\nLe flux et tous ses articles seront supprimés.",
@@ -735,4 +735,7 @@ export default {
   "whatsNew.barBody": "Les boutons en haut d'une page tiennent maintenant sur tous les écrans et à toutes les tailles de texte. Avant, sur certains téléphones à écran étroit, ils pouvaient tous disparaître de Flux, même Ajouter.",
   "whatsNew.askOnceTitle": "Une seule question sur les notifications",
   "whatsNew.askOnceBody": "FeedWell ne demande plus qu'une seule fois s'il peut vous envoyer des notifications. Avant, après un refus sur Android 13 ou une version plus récente, il redemandait sans fin et devenait inutilisable.",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "Directement depuis le site",
+  "whatsNew.directBody": "À l'ajout d'un flux, FeedWell n'interroge que le site, plus aucun service relais.",
 };

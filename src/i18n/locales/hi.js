@@ -465,6 +465,7 @@ export default {
   "settings.privacyDesc": "SeMo Lab कुछ भी एकत्र नहीं करता",
   "settings.sectionMoreApps": "SeMo Lab के और ऐप",
   "settings.appLedgerWellDesc": "निजी उधार और लेनदारी का हिसाब रखें, कई मुद्राओं में।",
+  "settings.appMatchWellDesc": "ग्रह को बचाने पर एक मैच-3 गेम।",
   "settings.appThinkWellDesc": "ऑफ़लाइन AI चैट। लोकल मॉडल, पूरी तरह निजी।",
   "settings.appWeatherWellDesc": "बिना विज्ञापन मौसम पूर्वानुमान, निजता सबसे पहले।",
   "settings.allApps": "SeMo Lab के सभी ऐप",
@@ -496,7 +497,6 @@ export default {
   "addFeed.errorNotAccessible404": "फ़ीड URL सुलभ नहीं है (404 त्रुटि)।",
   "addFeed.errorInvalidFormat": "फ़ीड प्रारूप अमान्य या असमर्थित है।",
   "addFeed.errorTimedOut": "अनुरोध का समय समाप्त हो गया। फ़ीड सर्वर धीमा या अनुपलब्ध हो सकता है।",
-  "addFeed.errorVerifyUrlTryAgain": "कृपया सत्यापित करें कि फ़ीड URL सही है और फिर कोशिश करें।",
   "addFeed.manualAddTip": "सुझाव: आप ऊपर दिए गए URL इनपुट का उपयोग करके फ़ीड मैन्युअल रूप से जोड़ने की कोशिश कर सकते हैं।",
   "addFeed.tryManualAdd": "मैन्युअल रूप से जोड़ने की कोशिश करें",
   "addFeed.removeConfirmWeb": "\"{title}\" हटाएँ?\n\nयह फ़ीड और उसके सभी लेख हटा देगा।",
@@ -710,4 +710,7 @@ export default {
   "whatsNew.barBody": "पेज के ऊपर वाले बटन अब हर स्क्रीन पर और टेक्स्ट के हर आकार में पूरे आते हैं। पहले संकरी स्क्रीन वाले कुछ फ़ोन पर फ़ीड्स के सभी बटन गायब हो सकते थे, जोड़ें भी।",
   "whatsNew.askOnceTitle": "सूचनाओं के बारे में बस एक सवाल",
   "whatsNew.askOnceBody": "FeedWell अब सिर्फ़ एक बार पूछता है कि क्या वह आपको सूचनाएँ भेज सकता है। पहले Android 13 या उसके बाद के वर्शन पर अनुमति न देने पर वह बार-बार पूछता रहता था और इस्तेमाल नहीं हो पाता था।",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "सीधे साइट से",
+  "whatsNew.directBody": "फ़ीड जोड़ते समय FeedWell अब सिर्फ़ उसी साइट से पूछता है। पहले आज़माई जाने वाली सार्वजनिक रिले सेवाएँ बंद हो चुकी हैं।",
 };

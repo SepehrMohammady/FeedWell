@@ -485,6 +485,7 @@ export default {
   "settings.privacyDesc": "SeMo Lab は何も収集しません",
   "settings.sectionMoreApps": "SeMo Lab のほかのアプリ",
   "settings.appLedgerWellDesc": "個人の貸し借りを複数通貨で記録。",
+  "settings.appMatchWellDesc": "地球を救うマッチ3ゲーム。",
   "settings.appThinkWellDesc": "オフラインの AI チャット。ローカルモデルで完全にプライベート。",
   "settings.appWeatherWellDesc": "広告なしの天気予報。プライバシーを最優先。",
   "settings.allApps": "SeMo Lab のすべてのアプリ",
@@ -517,7 +518,6 @@ export default {
   "addFeed.errorNotAccessible404": "フィードの URL にアクセスできません（404エラー）。",
   "addFeed.errorInvalidFormat": "フィードの形式が無効か、サポートされていません。",
   "addFeed.errorTimedOut": "リクエストがタイムアウトしました。フィードのサーバーが遅いか、利用できない可能性があります。",
-  "addFeed.errorVerifyUrlTryAgain": "フィードの URL が正しいか確認して、もう一度お試しください。",
   "addFeed.manualAddTip": "ヒント: 上の URL 入力欄を使って手動でフィードを追加することもできます。",
   "addFeed.tryManualAdd": "手動で追加してみる",
   "addFeed.removeConfirmWeb": "「{title}」を削除しますか？\n\nフィードとそのすべての記事が削除されます。",
@@ -726,4 +726,7 @@ export default {
   "whatsNew.barBody": "ページ上部のボタンが、どの画面でも、どの文字サイズでも収まるようになりました。これまでは、画面の幅が狭い一部のスマートフォンで、フィードのボタンが「追加」も含めてすべて消えることがありました。",
   "whatsNew.askOnceTitle": "通知の確認は一度だけ",
   "whatsNew.askOnceBody": "FeedWell が通知を送ってもよいかを確認するのは、一度だけになりました。これまでは、Android 13 以降で許可しないと確認が際限なく繰り返され、FeedWell を使えませんでした。",
+  // 1.24.2: Add Feed asks the site and no relay
+  "whatsNew.directTitle": "サイトから直接",
+  "whatsNew.directBody": "フィードを追加するときに FeedWell がアクセスするのは、そのサイトだけになりました。以前使っていた公開中継サービスは、もう動いていません。",
 };

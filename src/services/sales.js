@@ -28,7 +28,7 @@ const dayKeyOf = (date) => `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-$
 // A debug build can pretend to be another day, to check the cards and tags
 // without touching the phone's clock: open feedwell://debug/today/2027-04-16
 // (feedwell://debug/today/clear goes back to the phone's date). Release
-// builds always use the phone's date.
+// builds always use the real date.
 let debugToday = null;
 let debugDaysSet = 0;
 const debugListeners = new Set();
@@ -64,17 +64,29 @@ export function onDebugToday(listener) {
   return () => debugListeners.delete(listener);
 }
 
-/** Today as the calendar reads it: the phone's local date */
+/** Today for the cards: the phone's local date */
 export function todayKey() {
   if (__DEV__ && debugToday) return debugToday;
   return dayKeyOf(new Date());
 }
 
-/** Today, again whenever the app comes back to the front (and, in debug builds, when the pretend day changes) */
-export function useToday() {
-  const [today, setToday] = useState(todayKey);
+/**
+ * Today for the siblings' tags, as Google Play counts a sale's days: the UTC
+ * date. A sale ends at 23:59:59 UTC on its last day in every country, so by
+ * the phone's date its tag would stay for hours after it in America and come
+ * hours before it in Asia. The cards keep the phone's date: a day is
+ * celebrated where people are.
+ */
+export function storeToday() {
+  if (__DEV__ && debugToday) return debugToday;
+  return new Date().toISOString().slice(0, 10);
+}
+
+/** Google Play's today, again whenever the app comes back to the front (and, in debug builds, when the pretend day changes) */
+export function useStoreToday() {
+  const [today, setToday] = useState(storeToday);
   useEffect(() => {
-    const refresh = () => setToday(todayKey());
+    const refresh = () => setToday(storeToday());
     const subscription = AppState.addEventListener('change', (state) => {
       if (state === 'active') refresh();
     });
@@ -90,7 +102,7 @@ export function useToday() {
 // ---- Discounts
 
 /** The sale an app runs on a day, if any: from its first day to its last, both included */
-export function saleOn(app, today = todayKey()) {
+export function saleOn(app, today) {
   return CALENDAR[app]?.sales.find((sale) => sale.start <= today && today <= sale.end) ?? null;
 }
 
