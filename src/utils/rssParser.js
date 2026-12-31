@@ -556,6 +556,10 @@ function generateStableId(item, url, index) {
 // from here for the callers that import it from the parser.
 export { decodeHtmlEntities };
 
+// A title on one line: some feeds put spaces around theirs or break it in the
+// middle. No-break spaces stay, French has them before ? and :
+const titleText = (text) => decodeHtmlEntities(text).replace(/[ \t\r\n]+/g, ' ').trim();
+
 // Clean HTML content by removing ads and unnecessary elements
 export function cleanHtmlContent(html) {
   if (!html) return '';
@@ -904,7 +908,7 @@ export async function parseRSSFeed(url, maxArticleAge = 0) {
       
       return {
         id: generateStableId(item, url, index),
-        title: decodeHtmlEntities(item.title || 'No Title'),
+        title: titleText(item.title) || 'No Title',
         description: extractCleanText(cleanDescription),
         content: extractCleanText(cleanContent),
         htmlContent: cleanDescription || cleanContent,
@@ -913,7 +917,7 @@ export async function parseRSSFeed(url, maxArticleAge = 0) {
         authors: item.authors || [],
         categories: item.categories || [],
         feedUrl: url,
-        feedTitle: decodeHtmlEntities(feed.title || url),
+        feedTitle: titleText(feed.title) || url,
         feedLanguage: feed.language || '',
         imageUrl: parsedImageUrl || mediaImageUrl,
         isRead: false, // New articles are unread by default
@@ -928,7 +932,7 @@ export async function parseRSSFeed(url, maxArticleAge = 0) {
     const filteredArticles = filterOldArticles(articlesWithImages, maxArticleAge);
 
     return {
-      title: decodeHtmlEntities(feed.title || url),
+      title: titleText(feed.title) || url,
       description: feed.description || '',
       language: feed.language || '',
       url: url,

@@ -2,7 +2,10 @@
 // Each region maps to an array of categories; each category has a categoryKey
 // (resolved to a localized title via t('category.<key>')) and 5 {name, url} feeds.
 // Non-English feeds were live-verified (HTTP 200 + valid RSS/Atom, free/non-paywalled).
-// Farsi feeds are independent / international Persian outlets only (no IRI state media).
+// Every address is the publisher's own, or that of the feed service the publisher uses:
+// no public mirror in between, whose operator would see who reads what. And no sites
+// that hand out films, games or programs.
+// Farsi feeds are from independent or international outlets only (no IRI state media).
 
 // Global first, then alphabetical by English language name (standard ordering).
 export const FEED_REGIONS = [
@@ -98,9 +101,9 @@ export const CURATED_FEEDS = {
     ]},
   ],
 
-  // Persian/Farsi — independent / international / diaspora outlets only (NO Islamic
-  // Republic state media). Some categories have fewer than 5 because independent
-  // non-state Persian feeds are scarce there; padding with state media is not allowed.
+  // Farsi: independent, international and diaspora outlets only (NO Islamic Republic
+  // state media). Some categories have fewer than 5 because independent feeds are
+  // scarce there; padding with state media is not allowed.
   fa: [
     { categoryKey: 'technology', feeds: [
       { name: 'Zoomit', url: 'https://www.zoomit.ir/feed/' },
@@ -117,12 +120,13 @@ export const CURATED_FEEDS = {
       { name: 'IranWire', url: 'https://iranwire.com/fa/feed/' },
     ]},
     { categoryKey: 'sports', feeds: [
-      { name: 'Varzesh3', url: 'https://www.varzesh3.com/rss/all' },
-      { name: 'Khabar Varzeshi', url: 'https://www.khabarvarzeshi.com/rss' },
+      { name: 'Varzesh3', url: 'https://www.varzesh3.ir/rss/all' },
+      { name: 'RFI Farsi - Sports', url: 'https://www.rfi.fr/fa/%D9%88%D8%B1%D8%B2%D8%B4/rss' },
+      { name: 'Euronews Persian - Sports', url: 'https://parsi.euronews.com/rss?level=theme&name=sport' },
     ]},
     { categoryKey: 'entertainment', feeds: [
       { name: 'DW Persian - Culture & Arts', url: 'https://rss.dw.com/xml/rss-per-cul' },
-      { name: 'Film2Movie', url: 'https://film2movie.asia/feed' },
+      { name: 'RFI Farsi - Culture', url: 'https://www.rfi.fr/fa/%D9%81%D8%B1%D9%87%D9%86%DA%AF/rss' },
     ]},
     { categoryKey: 'gaming', feeds: [
       { name: 'Gamefa', url: 'https://gamefa.com/feed/' },
@@ -501,11 +505,9 @@ export const CURATED_FEEDS = {
     ]},
   ],
 
-  // Chinese (Simplified). Native feeds are listed first; a few use public RSSHub
-  // mirrors (rsshub.rssforever.com / hub.slarker.me / rsshub.ktachibana.party)
-  // because the native sites expose no reachable RSS from outside China — those
-  // may be less reliable. Sports/science/lifestyle are short of 5 (mainland RSS
-  // is scarce internationally).
+  // Chinese (Simplified). The publishers' own feeds only: eleven came from public
+  // RSSHub mirrors up to 1.23.0. Few mainland sites have a feed that can be reached
+  // from abroad, so there is no sports category, and lifestyle is short.
   zh: [
     { categoryKey: 'technology', feeds: [
       { name: '少数派', url: 'https://sspai.com/feed' },
@@ -519,40 +521,37 @@ export const CURATED_FEEDS = {
       { name: '德国之声', url: 'https://rss.dw.com/rdf/rss-chi-all' },
       { name: 'RFI 法广', url: 'https://www.rfi.fr/cn/rss' },
       { name: '界面新闻', url: 'https://a.jiemian.com/index.php?m=article&a=rss' },
-      { name: '澎湃新闻', url: 'https://rsshub.rssforever.com/thepaper/featured' },
-    ]},
-    { categoryKey: 'sports', feeds: [
-      { name: '虎扑', url: 'https://rsshub.rssforever.com/hupu/all' },
+      { name: '纽约时报中文网', url: 'https://cn.nytimes.com/rss/' },
     ]},
     { categoryKey: 'entertainment', feeds: [
       { name: '豆瓣影评', url: 'https://www.douban.com/feed/review/movie' },
       { name: '豆瓣书评', url: 'https://www.douban.com/feed/review/book' },
       { name: '豆瓣乐评', url: 'https://www.douban.com/feed/review/music' },
-      { name: '豆瓣·正在热映', url: 'https://rsshub.ktachibana.party/douban/movie/playing' },
-      { name: '游民星空·娱乐', url: 'https://hub.slarker.me/gamersky/ent' },
+      { name: 'IGN中国·电影', url: 'https://www.ign.com.cn/movies.xml' },
+      { name: '德国之声·文化', url: 'https://rss.dw.com/rdf/rss-chi-cul' },
     ]},
     { categoryKey: 'gaming', feeds: [
       { name: '机核 Gcores', url: 'https://www.gcores.com/rss' },
       { name: '触乐', url: 'https://www.chuapp.com/feed' },
-      { name: '游民星空', url: 'https://hub.slarker.me/gamersky/news' },
-      { name: 'indienova', url: 'https://rsshub.ktachibana.party/indienova/news' },
-      { name: '3DMGame', url: 'https://rsshub.ktachibana.party/3dmgame/news' },
+      { name: 'IGN中国', url: 'https://www.ign.com.cn/feed.xml' },
+      { name: 'indienova', url: 'https://indienova.com/feed/' },
     ]},
     { categoryKey: 'business', feeds: [
       { name: '雪球', url: 'https://xueqiu.com/hots/topic/rss' },
       { name: '钛媒体', url: 'https://www.tmtpost.com/rss.xml' },
       { name: '36氪·快讯', url: 'https://36kr.com/feed-newsflash' },
       { name: 'FT中文网', url: 'https://www.ftchinese.com/rss/news' },
-      { name: '华尔街见闻', url: 'https://rsshub.rssforever.com/wallstreetcn/live/global' },
+      { name: '华尔街见闻', url: 'https://dedicated.wallstreetcn.com/rss.xml' },
     ]},
     { categoryKey: 'science', feeds: [
       { name: 'Solidot', url: 'https://www.solidot.org/index.rss' },
       { name: '量子位', url: 'https://www.qbitai.com/feed' },
-      { name: '果壳·科学人', url: 'https://rsshub.rssforever.com/guokr/scientific' },
+      { name: 'RFI 法广·科技与文化', url: 'https://www.rfi.fr/cn/%E7%A7%91%E6%8A%80%E4%B8%8E%E6%96%87%E5%8C%96/rss' },
+      { name: 'RFI 法广·生态', url: 'https://www.rfi.fr/cn/%E7%94%9F%E6%80%81/rss' },
     ]},
     { categoryKey: 'lifestyle', feeds: [
-      { name: '少数派 Matrix', url: 'https://rsshub.rssforever.com/sspai/matrix' },
-      { name: '知乎日报', url: 'https://hub.slarker.me/zhihu/daily' },
+      { name: '理想生活实验室', url: 'https://www.toodaylab.com/feed' },
+      { name: 'FT中文网·生活时尚', url: 'https://www.ftchinese.com/rss/lifestyle' },
     ]},
   ],
 
@@ -1094,56 +1093,56 @@ export const CURATED_FEEDS = {
       { name: 'Українська правда', url: 'https://www.pravda.com.ua/rss/' },
       { name: 'Суспільне Новини', url: 'https://suspilne.media/rss/all.rss' },
       { name: 'УНІАН', url: 'https://www.unian.ua/rss' },
-      { name: 'Укрінформ — Останні новини', url: 'https://www.ukrinform.ua/rss/block-lastnews' },
+      { name: 'Укрінформ - Останні новини', url: 'https://www.ukrinform.ua/rss/block-lastnews' },
       { name: 'Радіо Свобода', url: 'https://www.radiosvoboda.org/api/zrqiteuuir' },
     ]},
     { categoryKey: 'sports', feeds: [
-      { name: 'ТСН — Спорт', url: 'https://tsn.ua/rss/sport' },
+      { name: 'ТСН - Спорт', url: 'https://tsn.ua/rss/sport' },
       { name: 'Sport.ua', url: 'https://sport.ua/uk/rss/all' },
       { name: 'Champion', url: 'https://www.champion.com.ua/rss' },
       { name: 'Футбол 24', url: 'https://football24.ua/rss/all.xml' },
-      { name: 'Укрінформ — Спорт', url: 'https://www.ukrinform.ua/rss/rubric-sports' },
+      { name: 'Укрінформ - Спорт', url: 'https://www.ukrinform.ua/rss/rubric-sports' },
     ]},
     { categoryKey: 'entertainment', feeds: [
-      { name: 'Кіно-Театр — Новини', url: 'https://kino-teatr.ua/uk/news_rss.phtml' },
-      { name: 'Кіно-Театр — Серіали', url: 'https://kino-teatr.ua/uk/serials_rss.phtml' },
-      { name: 'ТСН — Гламур', url: 'https://tsn.ua/rss/glamur.rss' },
-      { name: 'Укрінформ — Культура', url: 'https://www.ukrinform.ua/rss/rubric-culture' },
+      { name: 'Кіно-Театр - Новини', url: 'https://kino-teatr.ua/uk/news_rss.phtml' },
+      { name: 'Кіно-Театр - Серіали', url: 'https://kino-teatr.ua/uk/serials_rss.phtml' },
+      { name: 'ТСН - Гламур', url: 'https://tsn.ua/rss/glamur.rss' },
+      { name: 'Укрінформ - Культура', url: 'https://www.ukrinform.ua/rss/rubric-culture' },
       { name: 'Читомо', url: 'https://chytomo.com/feed/' },
     ]},
     { categoryKey: 'gaming', feeds: [
-      { name: 'PlayUA — Новини', url: 'https://playua.net/novyny/feed/' },
-      { name: 'PlayUA — Огляди', url: 'https://playua.net/oglyady/feed/' },
-      { name: 'PlayUA — Статті', url: 'https://playua.net/statti/feed/' },
+      { name: 'PlayUA - Новини', url: 'https://playua.net/novyny/feed/' },
+      { name: 'PlayUA - Огляди', url: 'https://playua.net/oglyady/feed/' },
+      { name: 'PlayUA - Статті', url: 'https://playua.net/statti/feed/' },
       { name: 'DOU Gamedev', url: 'https://gamedev.dou.ua/feed/' },
-      { name: 'Google Новини — Відеоігри', url: 'https://news.google.com/rss/search?q=%D0%B2%D1%96%D0%B4%D0%B5%D0%BE%D1%96%D0%B3%D1%80%D0%B8&hl=uk&gl=UA&ceid=UA:uk' },
+      { name: 'Google Новини - Відеоігри', url: 'https://news.google.com/rss/search?q=%D0%B2%D1%96%D0%B4%D0%B5%D0%BE%D1%96%D0%B3%D1%80%D0%B8&hl=uk&gl=UA&ceid=UA:uk' },
     ]},
     { categoryKey: 'business', feeds: [
       { name: 'Економічна правда', url: 'https://www.epravda.com.ua/rss/' },
       { name: 'ЛІГА.Бізнес', url: 'https://biz.liga.net/ua/all/rss.xml' },
-      { name: 'Інтерфакс-Україна — Економіка', url: 'https://interfax.com.ua/news/economic.rss' },
-      { name: 'Укрінформ — Економіка', url: 'https://www.ukrinform.ua/rss/rubric-economy' },
-      { name: 'Суспільне — Економіка', url: 'https://suspilne.media/rss/economy.rss' },
+      { name: 'Інтерфакс-Україна - Економіка', url: 'https://interfax.com.ua/news/economic.rss' },
+      { name: 'Укрінформ - Економіка', url: 'https://www.ukrinform.ua/rss/rubric-economy' },
+      { name: 'Суспільне - Економіка', url: 'https://suspilne.media/rss/economy.rss' },
     ]},
     { categoryKey: 'science', feeds: [
       { name: 'Куншт', url: 'https://kunsht.com.ua/feed' },
       { name: 'Universe Space Tech', url: 'https://universemagazine.com/feed/' },
-      { name: 'Укрінформ — Технології', url: 'https://www.ukrinform.ua/rss/rubric-technology' },
-      { name: 'Суспільне — Наука', url: 'https://suspilne.media/rss/science.rss' },
-      { name: 'Google Новини — Наука', url: 'https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=uk&gl=UA&ceid=UA:uk' },
+      { name: 'Укрінформ - Технології', url: 'https://www.ukrinform.ua/rss/rubric-technology' },
+      { name: 'Суспільне - Наука', url: 'https://suspilne.media/rss/science.rss' },
+      { name: 'Google Новини - Наука', url: 'https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=uk&gl=UA&ceid=UA:uk' },
     ]},
     { categoryKey: 'lifestyle', feeds: [
       { name: 'Українська правда. Життя', url: 'https://life.pravda.com.ua/rss/' },
       { name: 'ЛІГА.Життя', url: 'https://life.liga.net/all/rss.xml' },
-      { name: 'Суспільне — Лайфстайл', url: 'https://suspilne.media/rss/lifestyle.rss' },
+      { name: 'Суспільне - Лайфстайл', url: 'https://suspilne.media/rss/lifestyle.rss' },
       { name: 'WoMo', url: 'https://womo.ua/feed/' },
-      { name: 'Укрінформ — Туризм', url: 'https://www.ukrinform.ua/rss/rubric-tourism' },
+      { name: 'Укрінформ - Туризм', url: 'https://www.ukrinform.ua/rss/rubric-tourism' },
     ]},
   ],
   nl: [
     { categoryKey: 'technology', feeds: [
       { name: 'Tweakers', url: 'https://tweakers.net/feeds/mixed.xml' },
-      { name: 'NU.nl — Tech', url: 'https://www.nu.nl/rss/Tech' },
+      { name: 'NU.nl - Tech', url: 'https://www.nu.nl/rss/Tech' },
       { name: 'NOS Tech', url: 'https://feeds.nos.nl/nosnieuwstech' },
       { name: 'Security.NL', url: 'https://www.security.nl/rss/headlines.xml' },
       { name: 'Bright', url: 'https://www.bright.nl/rss' },
@@ -1152,21 +1151,21 @@ export const CURATED_FEEDS = {
       { name: 'NOS Nieuws', url: 'https://feeds.nos.nl/nosnieuwsalgemeen' },
       { name: 'NU.nl', url: 'https://www.nu.nl/rss' },
       { name: 'NRC', url: 'https://www.nrc.nl/rss/' },
-      { name: 'de Volkskrant — Voorpagina', url: 'https://www.volkskrant.nl/voorpagina/rss.xml' },
-      { name: 'AD — Nieuws', url: 'https://www.ad.nl/home/rss.xml' },
+      { name: 'de Volkskrant - Voorpagina', url: 'https://www.volkskrant.nl/voorpagina/rss.xml' },
+      { name: 'AD - Nieuws', url: 'https://www.ad.nl/home/rss.xml' },
     ]},
     { categoryKey: 'sports', feeds: [
       { name: 'NOS Sport', url: 'https://feeds.nos.nl/nossportalgemeen' },
-      { name: 'NU.nl — Sport', url: 'https://www.nu.nl/rss/Sport' },
+      { name: 'NU.nl - Sport', url: 'https://www.nu.nl/rss/Sport' },
       { name: 'Voetbal International', url: 'https://www.vi.nl/rss' },
       { name: 'WielerFlits', url: 'https://www.wielerflits.nl/feed/' },
       { name: 'Formule1.nl', url: 'https://www.formule1.nl/feed/' },
     ]},
     { categoryKey: 'entertainment', feeds: [
-      { name: 'NU.nl — Entertainment', url: 'https://www.nu.nl/rss/Entertainment' },
+      { name: 'NU.nl - Entertainment', url: 'https://www.nu.nl/rss/Entertainment' },
       { name: 'NOS Cultuur & Media', url: 'https://feeds.nos.nl/nosnieuwscultuurenmedia' },
-      { name: 'AD — Show', url: 'https://www.ad.nl/show/rss.xml' },
-      { name: 'de Volkskrant — Cultuur & Media', url: 'https://www.volkskrant.nl/cultuur-media/rss.xml' },
+      { name: 'AD - Show', url: 'https://www.ad.nl/show/rss.xml' },
+      { name: 'de Volkskrant - Cultuur & Media', url: 'https://www.volkskrant.nl/cultuur-media/rss.xml' },
       { name: 'Showbizzsite', url: 'https://www.showbizzsite.nl/feed/' },
     ]},
     { categoryKey: 'gaming', feeds: [
@@ -1174,19 +1173,19 @@ export const CURATED_FEEDS = {
       { name: 'PlaySense', url: 'https://www.playsense.nl/feed/' },
       { name: 'Gamekings', url: 'https://gamekings.tv/feed/' },
       { name: 'Daily Nintendo', url: 'https://www.dailynintendo.nl/feed/' },
-      { name: 'PU.nl (Power Unlimited)', url: 'https://www.pu.nl/rss' },
+      { name: 'NWTV', url: 'https://nwtv.nl/feed/' },
     ]},
     { categoryKey: 'business', feeds: [
       { name: 'Het Financieele Dagblad', url: 'https://fd.nl/?rss' },
-      { name: 'NU.nl — Economie', url: 'https://www.nu.nl/rss/Economie' },
+      { name: 'NU.nl - Economie', url: 'https://www.nu.nl/rss/Economie' },
       { name: 'NOS Economie', url: 'https://feeds.nos.nl/nosnieuwseconomie' },
-      { name: 'NRC — Economie', url: 'https://www.nrc.nl/rss/economie/' },
+      { name: 'NRC - Economie', url: 'https://www.nrc.nl/rss/economie/' },
       { name: 'Emerce', url: 'https://www.emerce.nl/nieuws/rss' },
     ]},
     { categoryKey: 'science', feeds: [
       { name: 'Scientias.nl', url: 'https://www.scientias.nl/feed/' },
       { name: 'New Scientist NL', url: 'https://www.newscientist.nl/feed/' },
-      { name: 'NU.nl — Wetenschap', url: 'https://www.nu.nl/rss/Wetenschap' },
+      { name: 'NU.nl - Wetenschap', url: 'https://www.nu.nl/rss/Wetenschap' },
       { name: 'KIJK Magazine', url: 'https://www.kijkmagazine.nl/feed/' },
       { name: 'Astroblogs', url: 'https://www.astroblogs.nl/feed/' },
     ]},
@@ -1200,31 +1199,31 @@ export const CURATED_FEEDS = {
   ],
   tl: [
     { categoryKey: 'technology', feeds: [
-      { name: 'Remate Online – Tech Trend', url: 'https://www.remate.ph/category/tchtrnd/feed/' },
+      { name: 'Remate Online - Tech Trend', url: 'https://www.remate.ph/category/tchtrnd/feed/' },
       { name: 'YugaTech', url: 'https://www.yugatech.com/feed/' },
       { name: 'Gadget Pilipinas', url: 'https://gadgetpilipinas.net/feed/' },
       { name: 'Unbox PH', url: 'https://www.unbox.ph/feed/' },
       { name: 'Pinoy Techno Guide', url: 'https://www.pinoytechnoguide.com/feed' },
     ]},
     { categoryKey: 'news', feeds: [
-      { name: 'Pilipino Star Ngayon – Bansa', url: 'https://www.philstar.com/rss/pilipino-star-ngayon/bansa' },
-      { name: 'Pilipino Star Ngayon – Metro', url: 'https://www.philstar.com/rss/pilipino-star-ngayon/metro' },
+      { name: 'Pilipino Star Ngayon - Bansa', url: 'https://www.philstar.com/rss/pilipino-star-ngayon/bansa' },
+      { name: 'Pilipino Star Ngayon - Metro', url: 'https://www.philstar.com/rss/pilipino-star-ngayon/metro' },
       { name: 'Pang-masa', url: 'https://www.philstar.com/rss/pang-masa' },
-      { name: 'Remate Online – Nationwide', url: 'https://www.remate.ph/category/lcl/feed/' },
+      { name: 'Remate Online - Nationwide', url: 'https://www.remate.ph/category/lcl/feed/' },
       { name: 'Saksi Ngayon', url: 'https://www.saksingayon.com/feed' },
     ]},
     { categoryKey: 'sports', feeds: [
-      { name: 'Pilipino Star Ngayon – Palaro', url: 'https://www.philstar.com/rss/pilipino-star-ngayon/palaro' },
-      { name: 'Remate Online – Sports', url: 'https://www.remate.ph/category/sports/feed/' },
-      { name: 'Philstar.com – Sports', url: 'https://www.philstar.com/rss/sports' },
+      { name: 'Pilipino Star Ngayon - Palaro', url: 'https://www.philstar.com/rss/pilipino-star-ngayon/palaro' },
+      { name: 'Remate Online - Sports', url: 'https://www.remate.ph/category/sports/feed/' },
+      { name: 'Philstar.com - Sports', url: 'https://www.philstar.com/rss/sports' },
       { name: 'Inquirer Sports', url: 'https://sports.inquirer.net/feed' },
       { name: 'Tiebreaker Times', url: 'https://tiebreakertimes.com.ph/feed' },
     ]},
     { categoryKey: 'entertainment', feeds: [
       { name: 'Bandera', url: 'https://bandera.inquirer.net/feed/' },
-      { name: 'Pilipino Star Ngayon – Showbiz', url: 'https://www.philstar.com/rss/pilipino-star-ngayon/showbiz' },
-      { name: 'Remate Online – Showbiz', url: 'https://www.remate.ph/category/showbiz/feed/' },
-      { name: 'Philstar.com – Entertainment', url: 'https://www.philstar.com/rss/entertainment' },
+      { name: 'Pilipino Star Ngayon - Showbiz', url: 'https://www.philstar.com/rss/pilipino-star-ngayon/showbiz' },
+      { name: 'Remate Online - Showbiz', url: 'https://www.remate.ph/category/showbiz/feed/' },
+      { name: 'Philstar.com - Entertainment', url: 'https://www.philstar.com/rss/entertainment' },
       { name: 'Inquirer Entertainment', url: 'https://entertainment.inquirer.net/feed' },
     ]},
     { categoryKey: 'gaming', feeds: [
@@ -1235,24 +1234,24 @@ export const CURATED_FEEDS = {
       { name: 'Enduins', url: 'https://www.enduins.com/feed' },
     ]},
     { categoryKey: 'business', feeds: [
-      { name: 'Philstar.com – Business', url: 'https://www.philstar.com/rss/business' },
+      { name: 'Philstar.com - Business', url: 'https://www.philstar.com/rss/business' },
       { name: 'Inquirer Business', url: 'https://business.inquirer.net/feed' },
       { name: 'BusinessMirror', url: 'https://businessmirror.com.ph/feed/' },
       { name: 'BusinessWorld', url: 'https://www.bworldonline.com/feed/' },
-      { name: 'Rappler – Business', url: 'https://www.rappler.com/business/feed/' },
+      { name: 'Rappler - Business', url: 'https://www.rappler.com/business/feed/' },
     ]},
     { categoryKey: 'science', feeds: [
-      { name: 'Rappler – Science', url: 'https://www.rappler.com/science/feed/' },
-      { name: 'Rappler – Environment', url: 'https://www.rappler.com/environment/feed/' },
-      { name: 'BusinessMirror – Science', url: 'https://businessmirror.com.ph/category/science/feed/' },
-      { name: 'BusinessMirror – Green', url: 'https://businessmirror.com.ph/category/green/feed/' },
-      { name: 'DOST – Department of Science and Technology', url: 'https://www.dost.gov.ph/index.php?format=feed&type=rss' },
+      { name: 'Rappler - Science', url: 'https://www.rappler.com/science/feed/' },
+      { name: 'Rappler - Environment', url: 'https://www.rappler.com/environment/feed/' },
+      { name: 'BusinessMirror - Science', url: 'https://businessmirror.com.ph/category/science/feed/' },
+      { name: 'BusinessMirror - Green', url: 'https://businessmirror.com.ph/category/green/feed/' },
+      { name: 'DOST - Department of Science and Technology', url: 'https://www.dost.gov.ph/index.php?format=feed&type=rss' },
     ]},
     { categoryKey: 'lifestyle', feeds: [
-      { name: 'Remate Online – Lifestyle', url: 'https://www.remate.ph/category/lifestyle/feed/' },
-      { name: 'Philstar.com – Lifestyle', url: 'https://www.philstar.com/rss/lifestyle' },
+      { name: 'Remate Online - Lifestyle', url: 'https://www.remate.ph/category/lifestyle/feed/' },
+      { name: 'Philstar.com - Lifestyle', url: 'https://www.philstar.com/rss/lifestyle' },
       { name: 'Inquirer Lifestyle', url: 'https://lifestyle.inquirer.net/feed' },
-      { name: 'Rappler – Life and Style', url: 'https://www.rappler.com/life-and-style/feed/' },
+      { name: 'Rappler - Life and Style', url: 'https://www.rappler.com/life-and-style/feed/' },
       { name: 'Out of Town Blog', url: 'https://outoftownblog.com/feed/' },
     ]},
   ],
@@ -1284,7 +1283,7 @@ export const CURATED_FEEDS = {
       { name: 'Arena IT', url: 'https://arenait.net/feed' },
       { name: 'Gadget.ro', url: 'https://www.gadget.ro/feed' },
       { name: 'MOBzine.ro', url: 'https://www.mobzine.ro/feed' },
-      { name: 'Adevărul – Tech', url: 'https://adevarul.ro/rss/tech' },
+      { name: 'Adevărul - Tech', url: 'https://adevarul.ro/rss/tech' },
     ]},
     { categoryKey: 'news', feeds: [
       { name: 'Digi24', url: 'https://www.digi24.ro/rss' },
@@ -1302,36 +1301,36 @@ export const CURATED_FEEDS = {
     ]},
     { categoryKey: 'entertainment', feeds: [
       { name: 'VIVA!', url: 'https://www.viva.ro/feed' },
-      { name: 'Libertatea – Entertainment', url: 'https://www.libertatea.ro/entertainment/feed' },
-      { name: 'Adevărul – Entertainment', url: 'https://adevarul.ro/rss/entertainment' },
+      { name: 'Libertatea - Entertainment', url: 'https://www.libertatea.ro/entertainment/feed' },
+      { name: 'Adevărul - Entertainment', url: 'https://adevarul.ro/rss/entertainment' },
       { name: 'TVmania.ro', url: 'https://www.tvmania.ro/feed' },
       { name: 'MovieNews.ro', url: 'https://www.movienews.ro/feed' },
     ]},
     { categoryKey: 'gaming', feeds: [
       { name: 'Gamereactor România', url: 'https://www.gamereactor.ro/rss/rss.php' },
-      { name: 'Gamereactor România – Previzualizări', url: 'https://www.gamereactor.ro/rss/rss.php?texttype=2' },
+      { name: 'Gamereactor România - Previzualizări', url: 'https://www.gamereactor.ro/rss/rss.php?texttype=2' },
       { name: 'Go4Games', url: 'https://www.go4games.ro/rss/' },
       { name: 'First Play', url: 'https://www.firstplay.ro/feed' },
-      { name: 'connect România – Gaming', url: 'https://www.connect.ro/stiri/gaming/feed' },
+      { name: 'connect România - Gaming', url: 'https://www.connect.ro/stiri/gaming/feed' },
     ]},
     { categoryKey: 'business', feeds: [
       { name: 'Ziarul Financiar (ZF)', url: 'https://www.zf.ro/rss' },
       { name: 'Profit.ro', url: 'https://www.profit.ro/rss' },
       { name: 'Economedia.ro', url: 'https://economedia.ro/feed' },
-      { name: 'Digi24 – Economie', url: 'https://www.digi24.ro/rss/economie' },
+      { name: 'Digi24 - Economie', url: 'https://www.digi24.ro/rss/economie' },
       { name: 'StartupCafe', url: 'https://www.startupcafe.ro/rss' },
     ]},
     { categoryKey: 'science', feeds: [
-      { name: 'Descoperă – Știință', url: 'https://www.descopera.ro/stiinta/rss' },
-      { name: 'Descoperă – Natură', url: 'https://www.descopera.ro/natura/rss' },
+      { name: 'Descoperă - Știință', url: 'https://www.descopera.ro/stiinta/rss' },
+      { name: 'Descoperă - Natură', url: 'https://www.descopera.ro/natura/rss' },
       { name: 'Scientia.ro', url: 'https://www.scientia.ro/index.php?format=feed&type=rss' },
       { name: 'Știință & Tehnică', url: 'https://www.stiintasitehnica.com/feed' },
-      { name: 'Digi24 – Sci-tech', url: 'https://www.digi24.ro/rss/sci-tech' },
+      { name: 'Digi24 - Sci-tech', url: 'https://www.digi24.ro/rss/sci-tech' },
     ]},
     { categoryKey: 'lifestyle', feeds: [
       { name: 'ELLE România', url: 'https://www.elle.ro/feed' },
       { name: 'Unica.ro', url: 'https://www.unica.ro/feed' },
-      { name: 'CSID – Ce se întâmplă Doctore?', url: 'https://www.csid.ro/feed' },
+      { name: 'CSID - Ce se întâmplă Doctore?', url: 'https://www.csid.ro/feed' },
       { name: 'Libertatea pentru femei', url: 'https://www.libertateapentrufemei.ro/feed' },
       { name: 'SmartLiving', url: 'https://smartliving.ro/feed' },
     ]},
@@ -1341,7 +1340,7 @@ export const CURATED_FEEDS = {
       { name: 'Lupa.cz', url: 'https://www.lupa.cz/rss/clanky/' },
       { name: 'Root.cz', url: 'https://www.root.cz/rss/clanky/' },
       { name: 'Živě.cz', url: 'https://www.zive.cz/rss/sc-47/' },
-      { name: 'iDNES – Technet', url: 'https://servis.idnes.cz/rss.aspx?c=technet' },
+      { name: 'iDNES - Technet', url: 'https://servis.idnes.cz/rss.aspx?c=technet' },
       { name: 'Svět Androida', url: 'https://www.svetandroida.cz/feed/' },
     ]},
     { categoryKey: 'news', feeds: [
@@ -1354,28 +1353,28 @@ export const CURATED_FEEDS = {
     { categoryKey: 'sports', feeds: [
       { name: 'Sport.cz', url: 'https://www.sport.cz/rss' },
       { name: 'iSport.cz', url: 'https://isport.blesk.cz/rss' },
-      { name: 'ČT24 – Sport', url: 'https://ct24.ceskatelevize.cz/rss/sport' },
-      { name: 'Novinky.cz – Sport', url: 'https://www.novinky.cz/rss/sport' },
-      { name: 'iDNES – Sport', url: 'https://servis.idnes.cz/rss.aspx?c=sport' },
+      { name: 'ČT24 - Sport', url: 'https://ct24.ceskatelevize.cz/rss/sport' },
+      { name: 'Novinky.cz - Sport', url: 'https://www.novinky.cz/rss/sport' },
+      { name: 'iDNES - Sport', url: 'https://servis.idnes.cz/rss.aspx?c=sport' },
     ]},
     { categoryKey: 'entertainment', feeds: [
-      { name: 'iDNES – Kultura', url: 'https://servis.idnes.cz/rss.aspx?c=kultura' },
-      { name: 'Novinky.cz – Kultura', url: 'https://www.novinky.cz/rss/kultura' },
+      { name: 'iDNES - Kultura', url: 'https://servis.idnes.cz/rss.aspx?c=kultura' },
+      { name: 'Novinky.cz - Kultura', url: 'https://www.novinky.cz/rss/kultura' },
       { name: 'Super.cz', url: 'https://www.super.cz/rss' },
-      { name: 'Blesk – Celebrity', url: 'https://www.blesk.cz/rss/celebrity' },
+      { name: 'Blesk - Celebrity', url: 'https://www.blesk.cz/rss/celebrity' },
       { name: 'MovieZone', url: 'https://www.moviezone.cz/rss' },
     ]},
     { categoryKey: 'gaming', feeds: [
       { name: 'Hrej.cz', url: 'https://www.hrej.cz/rss' },
       { name: 'Zing.cz', url: 'https://www.zing.cz/feed/' },
       { name: 'Doupě.cz', url: 'https://www.doupe.cz/rss' },
-      { name: 'iDNES – Bonusweb', url: 'https://servis.idnes.cz/rss.aspx?c=bonusweb' },
+      { name: 'iDNES - Bonusweb', url: 'https://servis.idnes.cz/rss.aspx?c=bonusweb' },
       { name: 'Gamereactor CZ', url: 'https://www.gamereactor.cz/rss/rss.php' },
     ]},
     { categoryKey: 'business', feeds: [
       { name: 'E15.cz', url: 'https://www.e15.cz/rss' },
-      { name: 'iDNES – Ekonomika', url: 'https://servis.idnes.cz/rss.aspx?c=ekonomika' },
-      { name: 'Novinky.cz – Ekonomika', url: 'https://www.novinky.cz/rss/ekonomika' },
+      { name: 'iDNES - Ekonomika', url: 'https://servis.idnes.cz/rss.aspx?c=ekonomika' },
+      { name: 'Novinky.cz - Ekonomika', url: 'https://www.novinky.cz/rss/ekonomika' },
       { name: 'Peníze.cz', url: 'https://www.penize.cz/rss' },
       { name: 'Podnikatel.cz', url: 'https://www.podnikatel.cz/rss/clanky/' },
     ]},
@@ -1383,13 +1382,13 @@ export const CURATED_FEEDS = {
       { name: 'OSEL.cz', url: 'https://www.osel.cz/rss/rss.php' },
       { name: 'Vesmír', url: 'https://vesmir.cz/cz/rss.html' },
       { name: '21. století', url: 'https://21stoleti.cz/feed/' },
-      { name: 'iDNES – Věda', url: 'https://servis.idnes.cz/rss.aspx?c=veda' },
+      { name: 'iDNES - Věda', url: 'https://servis.idnes.cz/rss.aspx?c=veda' },
       { name: 'ScienceWorld', url: 'https://www.scienceworld.cz/feed/' },
     ]},
     { categoryKey: 'lifestyle', feeds: [
       { name: 'Vitalia.cz', url: 'https://www.vitalia.cz/rss/clanky/' },
       { name: 'ProŽeny', url: 'https://www.prozeny.cz/rss' },
-      { name: 'Novinky.cz – Žena', url: 'https://www.novinky.cz/rss/zena' },
+      { name: 'Novinky.cz - Žena', url: 'https://www.novinky.cz/rss/zena' },
       { name: 'Žena.cz', url: 'https://www.zena.cz/rss' },
       { name: 'Apetit', url: 'https://www.apetitonline.cz/feed' },
     ]},
@@ -1413,8 +1412,8 @@ export const CURATED_FEEDS = {
       { name: 'Gazzetta', url: 'https://www.gazzetta.gr/rss' },
       { name: 'Sportime', url: 'https://www.sportime.gr/feed/' },
       { name: 'Novasports', url: 'https://www.novasports.gr/feed/' },
-      { name: 'in.gr – Αθλητικά', url: 'https://www.in.gr/sports/feed/' },
-      { name: 'Newsbeast – Sports', url: 'https://www.newsbeast.gr/sports/feed' },
+      { name: 'in.gr - Αθλητικά', url: 'https://www.in.gr/sports/feed/' },
+      { name: 'Newsbeast - Sports', url: 'https://www.newsbeast.gr/sports/feed' },
     ]},
     { categoryKey: 'entertainment', feeds: [
       { name: 'LiFO', url: 'https://www.lifo.gr/rss.xml' },
@@ -1428,7 +1427,7 @@ export const CURATED_FEEDS = {
       { name: 'GameOver.gr', url: 'https://www.gameover.gr/feed/' },
       { name: 'Ragequit.gr', url: 'https://www.ragequit.gr/feed' },
       { name: 'Geekdom.gr', url: 'https://www.geekdom.gr/feed/' },
-      { name: 'Techmaniacs – Gaming', url: 'https://www.techmaniacs.gr/category/gaming/feed/' },
+      { name: 'Techmaniacs - Gaming', url: 'https://www.techmaniacs.gr/category/gaming/feed/' },
     ]},
     { categoryKey: 'business', feeds: [
       { name: 'Ναυτεμπορική', url: 'https://www.naftemporiki.gr/feed/' },
@@ -1456,7 +1455,7 @@ export const CURATED_FEEDS = {
     { categoryKey: 'technology', feeds: [
       { name: 'Rakéta', url: 'https://raketa.hu/feed' },
       { name: 'Bitport', url: 'https://bitport.hu/rss' },
-      { name: 'Index – Tech', url: 'https://index.hu/tech/rss/' },
+      { name: 'Index - Tech', url: 'https://index.hu/tech/rss/' },
       { name: 'IT Business', url: 'https://itbusiness.hu/feed/' },
       { name: 'Android Portál', url: 'https://www.androidportal.hu/feed/' },
     ]},
@@ -1468,15 +1467,15 @@ export const CURATED_FEEDS = {
       { name: '24.hu', url: 'https://24.hu/feed/' },
     ]},
     { categoryKey: 'sports', feeds: [
-      { name: 'HVG – Sport', url: 'https://hvg.hu/rss/sport' },
-      { name: 'Origo – Sport', url: 'https://www.origo.hu/contentpartner/rss/sport/origo.xml' },
-      { name: 'Index – Sport', url: 'https://index.hu/sport/rss/' },
-      { name: 'Telex – Sport', url: 'https://telex.hu/rss/sport' },
+      { name: 'HVG - Sport', url: 'https://hvg.hu/rss/sport' },
+      { name: 'Origo - Sport', url: 'https://www.origo.hu/contentpartner/rss/sport/origo.xml' },
+      { name: 'Index - Sport', url: 'https://index.hu/sport/rss/' },
+      { name: 'Telex - Sport', url: 'https://telex.hu/rss/sport' },
       { name: 'Rangadó', url: 'https://www.rangado.hu/feed' },
     ]},
     { categoryKey: 'entertainment', feeds: [
-      { name: 'Telex – Kult', url: 'https://telex.hu/rss/kult' },
-      { name: 'Index – Kultúr', url: 'https://index.hu/kultur/rss/' },
+      { name: 'Telex - Kult', url: 'https://telex.hu/rss/kult' },
+      { name: 'Index - Kultúr', url: 'https://index.hu/kultur/rss/' },
       { name: 'Filmtekercs', url: 'https://www.filmtekercs.hu/feed' },
       { name: 'Mafab.hu', url: 'https://www.mafab.hu/rss' },
       { name: 'Recorder', url: 'https://recorder.blog.hu/rss' },
@@ -1490,14 +1489,14 @@ export const CURATED_FEEDS = {
     ]},
     { categoryKey: 'business', feeds: [
       { name: 'Portfolio', url: 'https://www.portfolio.hu/rss/all.xml' },
-      { name: 'HVG – Gazdaság', url: 'https://hvg.hu/rss/gazdasag' },
+      { name: 'HVG - Gazdaság', url: 'https://hvg.hu/rss/gazdasag' },
       { name: 'Világgazdaság', url: 'https://www.vg.hu/feed/' },
       { name: 'Privátbankár', url: 'https://privatbankar.hu/rss' },
-      { name: 'Index – Gazdaság', url: 'https://index.hu/gazdasag/rss/' },
+      { name: 'Index - Gazdaság', url: 'https://index.hu/gazdasag/rss/' },
     ]},
     { categoryKey: 'science', feeds: [
       { name: 'Qubit', url: 'https://qubit.hu/feed' },
-      { name: 'Index – Tudomány', url: 'https://index.hu/tudomany/rss/' },
+      { name: 'Index - Tudomány', url: 'https://index.hu/tudomany/rss/' },
       { name: 'MTA', url: 'https://mta.hu/rss' },
       { name: 'Csillagászat.hu', url: 'https://www.csillagaszat.hu/feed/' },
       { name: 'Élet és Tudomány', url: 'https://www.eletestudomany.hu/feed' },
@@ -1514,8 +1513,8 @@ export const CURATED_FEEDS = {
     { categoryKey: 'technology', feeds: [
       { name: 'Geektime', url: 'https://www.geektime.co.il/feed/' },
       { name: 'Techtime', url: 'https://techtime.co.il/feed/' },
-      { name: 'גלובס – טכנולוגיה', url: 'https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=594' },
-      { name: 'Ynet – דיגיטל', url: 'https://www.ynet.co.il/Integration/StoryRss544.xml' },
+      { name: 'גלובס - טכנולוגיה', url: 'https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=594' },
+      { name: 'Ynet - דיגיטל', url: 'https://www.ynet.co.il/Integration/StoryRss544.xml' },
       { name: 'וואלה TECH', url: 'https://rss.walla.co.il/feed/4000' },
     ]},
     { categoryKey: 'news', feeds: [
@@ -1526,17 +1525,17 @@ export const CURATED_FEEDS = {
       { name: 'סרוגים', url: 'https://www.srugim.co.il/feed' },
     ]},
     { categoryKey: 'sports', feeds: [
-      { name: 'Ynet – ספורט', url: 'https://www.ynet.co.il/Integration/StoryRss3.xml' },
+      { name: 'Ynet - ספורט', url: 'https://www.ynet.co.il/Integration/StoryRss3.xml' },
       { name: 'ONE', url: 'https://www.one.co.il/rss' },
-      { name: 'וואלה ספורט – כדורגל ישראלי', url: 'https://rss.walla.co.il/feed/156' },
-      { name: 'וואלה ספורט – כדורסל', url: 'https://rss.walla.co.il/feed/151' },
+      { name: 'וואלה ספורט - כדורגל ישראלי', url: 'https://rss.walla.co.il/feed/156' },
+      { name: 'וואלה ספורט - כדורסל', url: 'https://rss.walla.co.il/feed/151' },
     ]},
     { categoryKey: 'entertainment', feeds: [
-      { name: 'Ynet – תרבות ובידור', url: 'https://www.ynet.co.il/Integration/StoryRss538.xml' },
-      { name: 'וואלה תרבות – טלוויזיה', url: 'https://rss.walla.co.il/feed/271' },
+      { name: 'Ynet - תרבות ובידור', url: 'https://www.ynet.co.il/Integration/StoryRss538.xml' },
+      { name: 'וואלה תרבות - טלוויזיה', url: 'https://rss.walla.co.il/feed/271' },
       { name: 'וואלה סלבס', url: 'https://rss.walla.co.il/feed/3601' },
-      { name: 'וואלה תרבות – קולנוע', url: 'https://rss.walla.co.il/feed/270' },
-      { name: 'וואלה תרבות – מוזיקה', url: 'https://rss.walla.co.il/feed/221' },
+      { name: 'וואלה תרבות - קולנוע', url: 'https://rss.walla.co.il/feed/270' },
+      { name: 'וואלה תרבות - מוזיקה', url: 'https://rss.walla.co.il/feed/221' },
     ]},
     { categoryKey: 'gaming', feeds: [
       { name: 'GamePro', url: 'https://www.gamepro.co.il/feed' },
@@ -1545,20 +1544,20 @@ export const CURATED_FEEDS = {
     { categoryKey: 'business', feeds: [
       { name: 'גלובס', url: 'https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=2' },
       { name: 'TheMarker', url: 'https://www.themarker.com/srv/tm-all-articles' },
-      { name: 'Ynet – כלכלה', url: 'https://www.ynet.co.il/Integration/StoryRss6.xml' },
+      { name: 'Ynet - כלכלה', url: 'https://www.ynet.co.il/Integration/StoryRss6.xml' },
       { name: 'וואלה כסף', url: 'https://rss.walla.co.il/feed/557' },
-      { name: 'גלובס – שוק ההון', url: 'https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=585' },
+      { name: 'גלובס - שוק ההון', url: 'https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=585' },
     ]},
     { categoryKey: 'science', feeds: [
       { name: 'הידען', url: 'https://www.hayadan.org.il/feed' },
       { name: 'זווית', url: 'https://www.zavit.org.il/feed/' },
-      { name: 'Ynet – מדע', url: 'https://www.ynet.co.il/Integration/StoryRss2142.xml' },
+      { name: 'Ynet - מדע', url: 'https://www.ynet.co.il/Integration/StoryRss2142.xml' },
       { name: 'החברה להגנת הטבע', url: 'https://www.teva.org.il/feed' },
     ]},
     { categoryKey: 'lifestyle', feeds: [
       { name: 'און לייף', url: 'https://www.onlife.co.il/feed' },
       { name: 'פודי', url: 'https://www.foody.co.il/feed' },
-      { name: 'Ynet – בריאות', url: 'https://www.ynet.co.il/Integration/StoryRss1208.xml' },
+      { name: 'Ynet - בריאות', url: 'https://www.ynet.co.il/Integration/StoryRss1208.xml' },
       { name: 'וואלה אוכל', url: 'https://rss.walla.co.il/feed/905' },
       { name: 'וואלה אופנה', url: 'https://rss.walla.co.il/feed/2121' },
     ]},
@@ -1576,7 +1575,7 @@ export const CURATED_FEEDS = {
       { name: 'Dagens Nyheter', url: 'https://www.dn.se/rss/' },
       { name: 'Svenska Dagbladet', url: 'https://www.svd.se/feed/articles.rss' },
       { name: 'Aftonbladet', url: 'https://rss.aftonbladet.se/rss2/small/pages/sections/senastenytt/' },
-      { name: 'Ekot – Sveriges Radio', url: 'https://api.sr.se/api/rss/program/83' },
+      { name: 'Ekot - Sveriges Radio', url: 'https://api.sr.se/api/rss/program/83' },
     ]},
     { categoryKey: 'sports', feeds: [
       { name: 'SVT Sport', url: 'https://www.svt.se/sport/rss.xml' },
@@ -1594,9 +1593,9 @@ export const CURATED_FEEDS = {
     ]},
     { categoryKey: 'gaming', feeds: [
       { name: 'FZ.se', url: 'https://www.fz.se/feeds/nyheter' },
-      { name: 'FZ.se – Recensioner', url: 'https://www.fz.se/feeds/recensioner' },
+      { name: 'FZ.se - Recensioner', url: 'https://www.fz.se/feeds/recensioner' },
       { name: 'Gamereactor Sverige', url: 'https://www.gamereactor.se/rss/rss.php' },
-      { name: 'Feber – Spel', url: 'https://feber.se/spel/rss/' },
+      { name: 'Feber - Spel', url: 'https://feber.se/spel/rss/' },
     ]},
     { categoryKey: 'business', feeds: [
       { name: 'Dagens industri', url: 'https://www.di.se/rss' },
